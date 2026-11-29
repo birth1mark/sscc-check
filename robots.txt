@@ -1,5 +1,14 @@
 User-agent: *
 Allow: /
+Disallow: /v1/
+Disallow: /validate
+Disallow: /generate
+Disallow: /extract
+Disallow: /range
+Disallow: /prefix
+Disallow: /admin
+Disallow: /00/
+Disallow: /*?sscc=
 
 Sitemap: https://ssccapi.com/sitemap.xml
 # AI Agent & LLM Context Documentation

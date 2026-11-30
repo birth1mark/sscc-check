@@ -66,7 +66,7 @@
                 {
                     "@type": "HowToStep",
                     "name": "Produkte multiplizieren und addieren",
-                    "text": "Multiplizieren Sie jede Ziffer mit ihrem Gewicht (3 oder 1) und addieren Sie alle Produkte — oder summieren Sie zuerst alle ×3-Ziffern, multiplizieren die Summe mit 3 und addieren alle ×1-Ziffern."
+                    "text": "Multiplizieren Sie jede Ziffer mit ihrem Gewicht (3 oder 1) und addieren Sie alle Produkte: oder summieren Sie zuerst alle ×3-Ziffern, multiplizieren die Summe mit 3 und addieren alle ×1-Ziffern."
                 },
                 {
                     "@type": "HowToStep",
@@ -116,7 +116,7 @@
                     "name": "Kann man eine GTIN-14 oder EAN-13 wieder in einen 12-stelligen UPC-A umrechnen?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Ja — beginnt eine EAN-13 mit 0 oder eine GTIN-14 mit 00, liefert das Entfernen der führenden Nullen den exakten 12-stelligen UPC-A mit identischer Prüfziffer. Beginnt eine GTIN-14 mit einem Indikator 1 bis 8 gefolgt von 0, entfernen Sie die ersten beiden Ziffern und berechnen die Prüfziffer für die 11 Nutzziffern neu."
+                        "text": "Ja: beginnt eine EAN-13 mit 0 oder eine GTIN-14 mit 00, liefert das Entfernen der führenden Nullen den exakten 12-stelligen UPC-A mit identischer Prüfziffer. Beginnt eine GTIN-14 mit einem Indikator 1 bis 8 gefolgt von 0, entfernen Sie die ersten beiden Ziffern und berechnen die Prüfziffer für die 11 Nutzziffern neu."
                     }
                 }
             ]
@@ -1207,7 +1207,7 @@
 
             <div class="calc-input-box">
                 <label>
-                    <span id="type-label">SSCC-18 / NVE (Paletten) — ohne abschließende Prüfziffer:</span>
+                    <span id="type-label">SSCC-18 / NVE (Paletten): ohne abschließende Prüfziffer:</span>
                     <span id="len-label" style="color:var(--primary);">17 Ziffern</span>
                 </label>
                 <div class="input-row">
@@ -1252,7 +1252,7 @@
                 <!-- Practice Quiz Panel -->
                 <div id="quiz-box" class="quiz-box">
                     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-                        <span style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--success);">🧠 Praxis-Test — Berechnen Sie die Prüfziffer selbst!</span>
+                        <span style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--success);">🧠 Praxis-Test: Berechnen Sie die Prüfziffer selbst!</span>
                         <span id="quiz-streak" style="font-family:var(--font-mono);font-size:11px;color:var(--primary);font-weight:700;">Serie: 0</span>
                     </div>
                     <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">Nutzen Sie die <strong>×3</strong>- (Bernstein) und <strong>×1</strong>-Kacheln (Cyan) unten, bestimmen Sie die Differenz zum nächsten Vielfachen von 10 und wählen Sie Ihre Antwort:</p>
@@ -1334,14 +1334,14 @@
                 <!-- Step 4: Interactive Error-Detection / Typo Simulator -->
                 <div class="typo-box" id="typo-box">
                     <div class="typo-head">
-                        <span class="typo-title">🧪 Warum Prüfziffern entscheidend sind — Interaktiver Fehlererkennungstest</span>
+                        <span class="typo-title">🧪 Warum Prüfziffern entscheidend sind: Interaktiver Fehlererkennungstest</span>
                         <div class="typo-actions">
                             <button type="button" class="typo-btn" onclick="simulateTypo('single')">1-Ziffer-Tippfehler simulieren</button>
                             <button type="button" class="typo-btn" onclick="simulateTypo('swap')">Zahlendreher simulieren</button>
                             <button type="button" class="typo-btn" onclick="clearTypo()" style="border-color:var(--border);color:var(--text-muted);">Zurücksetzen</button>
                         </div>
                     </div>
-                    <div class="typo-result" id="typo-result">Testen Sie, wie Scanner Eingabefehler abfangen: Klicken Sie oben auf eine Simulation, um eine Ziffer zu ändern oder zwei Nachbarziffern zu vertauschen — die Modulo-10-Prüfsumme schlägt sofort an.</div>
+                    <div class="typo-result" id="typo-result">Testen Sie, wie Scanner Eingabefehler abfangen: Klicken Sie oben auf eine Simulation, um eine Ziffer zu ändern oder zwei Nachbarziffern zu vertauschen: die Modulo-10-Prüfsumme schlägt sofort an.</div>
                 </div>
 
                 <!-- Classic Compact Math Table -->
@@ -1400,15 +1400,15 @@
                     <input type="text" id="conv-input" class="conv-input" inputmode="numeric" value="012345678905" placeholder="UPC-A, EAN-13 oder GTIN-14 einfügen..." oninput="updateGtinConverter()">
                     <label for="conv-ind" style="font-family:var(--font-mono);font-size:11.5px;color:var(--text-muted);">GTIN-14 Indikator:</label>
                     <select id="conv-ind" class="conv-select" onchange="updateGtinConverter()">
-                        <option value="0" selected>0 — Basiseinheit (gleiche PZ)</option>
-                        <option value="1">1 — Karton / Verpackungsebene 1</option>
-                        <option value="2">2 — Karton / Verpackungsebene 2</option>
-                        <option value="3">3 — Karton / Verpackungsebene 3</option>
-                        <option value="4">4 — Karton / Verpackungsebene 4</option>
-                        <option value="5">5 — Karton / Verpackungsebene 5</option>
-                        <option value="6">6 — Karton / Verpackungsebene 6</option>
-                        <option value="7">7 — Karton / Verpackungsebene 7</option>
-                        <option value="8">8 — Karton / Verpackungsebene 8</option>
+                        <option value="0" selected>0: Basiseinheit (gleiche PZ)</option>
+                        <option value="1">1: Karton / Verpackungsebene 1</option>
+                        <option value="2">2: Karton / Verpackungsebene 2</option>
+                        <option value="3">3: Karton / Verpackungsebene 3</option>
+                        <option value="4">4: Karton / Verpackungsebene 4</option>
+                        <option value="5">5: Karton / Verpackungsebene 5</option>
+                        <option value="6">6: Karton / Verpackungsebene 6</option>
+                        <option value="7">7: Karton / Verpackungsebene 7</option>
+                        <option value="8">8: Karton / Verpackungsebene 8</option>
                     </select>
                 </div>
                 <div class="conv-grid" id="conv-results"></div>
@@ -1431,7 +1431,7 @@
             </section>
 
             <section class="faq-list" aria-labelledby="faq-heading">
-                <h2 id="faq-heading" style="margin-bottom:4px;">5. Häufige Fragen — GS1 Prüfziffer & GTIN-Konvertierung</h2>
+                <h2 id="faq-heading" style="margin-bottom:4px;">5. Häufige Fragen: GS1 Prüfziffer & GTIN-Konvertierung</h2>
                 <details class="faq-item" open>
                     <summary>Wie berechnet man eine GS1 Prüfziffer für GTIN, EAN-13, UPC, GLN oder SSCC/NVE?</summary>
                     <p>Beginnen Sie bei der letzten Ziffer vor der Prüfziffer und weisen Sie von rechts nach links abwechselnd die Gewichte <strong>3</strong> und <strong>1</strong> zu. Summieren Sie alle gewichteten Produkte und ermitteln Sie die Differenz zum nächsten Vielfachen von 10 mittels <code>PZ = (10 − (Summe mod 10)) mod 10</code>.</p>
@@ -1450,7 +1450,7 @@
                 </details>
                 <details class="faq-item">
                     <summary>Kann man eine GTIN-14 oder EAN-13 wieder in einen 12-stelligen UPC-A umrechnen?</summary>
-                    <p>Ja — beginnt eine EAN-13 mit <code>0</code> oder eine GTIN-14 mit <code>00</code>, liefert das Entfernen der führenden Nullen den exakten 12-stelligen UPC-A mit identischer Prüfziffer. Beginnt eine GTIN-14 mit einem Indikator <code>1</code>–<code>8</code> gefolgt von <code>0</code>, entfernen Sie die ersten beiden Ziffern und berechnen die Prüfziffer für die 11 Nutzziffern neu.</p>
+                    <p>Ja: beginnt eine EAN-13 mit <code>0</code> oder eine GTIN-14 mit <code>00</code>, liefert das Entfernen der führenden Nullen den exakten 12-stelligen UPC-A mit identischer Prüfziffer. Beginnt eine GTIN-14 mit einem Indikator <code>1</code>–<code>8</code> gefolgt von <code>0</code>, entfernen Sie die ersten beiden Ziffern und berechnen die Prüfziffer für die 11 Nutzziffern neu.</p>
                 </details>
             </section>
         </article>
@@ -1473,7 +1473,7 @@
 
 <script src="https://unpkg.com/lucide@0.453.0/dist/umd/lucide.min.js"></script>
 <script>
-const I18N = {"excl":"ohne abschließende Prüfziffer:","digits":"Ziffern","lenNote":"Hinweis: {len} Ziffern eingegeben (Standard-Nutzlänge für {type} ist {exp}).","badge0":"ÜBERSICHT","badge1":"SCHRITT 1 / 4","badge2":"SCHRITT 2 / 4","badge3":"SCHRITT 3 / 4","badge4":"SCHRITT 4 / 4","s0Quiz":"<strong>Quiz aktiv:</strong> Die Gewichte wechseln von rechts nach links zwischen <strong>×3</strong> (Bernstein) und <strong>×1</strong> (Cyan). Summieren Sie die Produkte und bestimmen Sie den Abstand zum nächsten Vielfachen von 10!","s0Show":"<strong>Vollständiger Nachweis:</strong> Jede Ziffer von rechts nach links abwechselnd mit <strong>×3</strong> und <strong>×1</strong> multiplizieren → Summe = <strong>{sum}</strong> → Abstand zum nächsten Zehner (<strong>{next10}</strong>) ergibt Prüfziffer <strong style=\"color:var(--success);\">{cd}</strong>.","s1":"<strong>Gewichte von rechts nach links (←):</strong> Starten Sie bei der letzten Nutzziffer <strong>P{n}</strong> mit <strong style=\"color:var(--primary);\">×3</strong> und wechseln Sie <strong style=\"color:var(--cyan);\">×1</strong>, <strong style=\"color:var(--primary);\">×3</strong>… Deshalb funktioniert das Verfahren identisch für 8-, 12-, 13-, 14- und 18-stellige GS1-Schlüssel!","s2":"<strong>Gruppen-Abkürzung:</strong> Summe aller <strong style=\"color:var(--primary);\">×3-Ziffern</strong> ({sum3d}) × 3 = <strong>{sum3t}</strong>, plus alle <strong style=\"color:var(--cyan);\">×1-Ziffern</strong> = <strong>{sum1t}</strong> → Gewichtete Gesamtsumme = <strong>{sum}</strong>.","s3Quiz":"<strong>Modulo-10-Sprung:</strong> Bestimmen Sie die kleinste Ziffer (0–9), die Ihre gewichtete Summe auf ein Vielfaches von 10 ergänzt.","s3Show":"<strong>Sprung zum nächsten Vielfachen von 10:</strong> Ab <strong>{sum}</strong> ist das nächsthöhere oder gleiche Vielfache von 10 genau <strong>{next10}</strong>. Differenz: <code>{next10} − {sum} = </code><strong style=\"color:var(--success);\">{cd}</strong>{exact}","s3Exact":" (bereits ein Vielfaches von 10 — Prüfziffer ist 0!)","s4":"<strong>Prüfen &amp; Fehler abfangen:</strong> Mit angehängter Prüfziffer <strong>{cd}</strong> (Gewicht ×1) ergibt der volle Code <strong>{next10}</strong> (<code>{next10} mod 10 = 0</code>). Testen Sie unten den violetten <strong>Fehlererkennungstest</strong> für Tippfehler oder Zahlendreher!","tileTitle":"Position P{p} (#{rtl} von rechts): {d} × {w} = {prod}","cdTileTitle":"Abschließende GS1-Prüfziffer (Gewicht ×1 bei Vollprüfung)","cdTileTop":"PRÜF","cdTileShort":"PZ","cdGuess":"raten","inspTip":"<span><strong>Tipp:</strong> Fahren oder tippen Sie auf eine Ziffernkachel oben, um Position, Gewicht &amp; Anteil an der Summe zu prüfen.</span><span style=\"color:var(--cyan);\">Letzte Nutzziffer P{p} = <strong>{d} × 3 = {prod}</strong></span>","inspFocus":"<span>Analyse <strong>Position P{p}</strong> (#{rtl} von rechts → {parity} Stelle): Ziffer <strong>{d}</strong> × Gewicht <strong style=\"color:{col};\">{w}</strong> = <strong>{prod}</strong></span><span style=\"color:var(--text-dim);\">{right}</span>","odd":"ungerade","even":"gerade","quizHintHidden":"Hinweis im Quiz-Modus ausgeblendet","shareSum":"{share} % der gewichteten Summe ({sum})","b3Hide":"Ziffern: ({list}) — addieren, dann mit <strong>3</strong> multiplizieren","b1Hide":"Ziffern: ({list}) — direkt addieren (<strong>×1</strong>)","gaugeQuizEq":"Lösen Sie das Quiz oben, um den Modulo-10-Sprung anzuzeigen!","gaugeQuizSvg":"Quiz-Modus — Zahlenstrahl bis zur Antwort ausgeblendet","gaugeEq":"{target} − {sum} = {cd}  (Prüfziffer)","gaugePlus":"+{cd} (Prüfziffer)","gaugeZero":"Bereits Vielfaches von 10 → PZ = 0","gaugeSum":"Summe={sum}","tblPos":"Pos","tblDig":"Ziffer","tblW":"Gewicht (×)","tblProd":"Produkt","play":"Durchlauf","stop":"Stopp","typoChanged":"P{p} geändert von <strong>{orig}</strong> → <strong style=\"color:var(--danger);\">{mut}</strong>","typoSwapped":"P{p1} &amp; P{p2} vertauscht: <strong>{a}{b}</strong> → <strong style=\"color:var(--danger);\">{b}{a}</strong>","typoCaught":"<span style=\"color:#fca5a5;font-weight:700;\">✗ FEHLER SOFORT ERKANNT!</span> {desc}.<br>Neue gewichtete Summe ({newSum}) + ursprüngliche Prüfziffer ({cd}) = <strong>{tot}</strong> → <code>{tot} mod 10 = {rem} ≠ 0</code>. Scanner weist den fehlerhaften Code ab!","typoBlind":"<span style=\"color:var(--primary);font-weight:700;\">⚠ SELTENER GRENZFALL ENTDECKT!</span> {desc}. Da |a − b| = 5 gilt <code>5 × (3 − 1) = 10</code>, sodass mod 10 unverändert bleibt — der klassische mathematische Sonderfall von Modulo 10!","typoDefault":"Testen Sie, wie Scanner Eingabefehler abfangen: Klicken Sie oben auf eine Simulation, um eine Ziffer zu ändern oder zwei Nachbarziffern zu vertauschen — die Modulo-10-Prüfsumme schlägt sofort an.","quizStreakLbl":"Serie","quizWin":"<span style=\"color:var(--success);font-weight:700;\">✓ Volltreffer!</span> Gewichtete Summe = <strong>{sum}</strong> → nächstes Vielfaches von 10 ist <strong>{next10}</strong> → <strong>{next10} − {sum} = {cd}</strong>.","quizLose":"<span style=\"color:#fca5a5;\">✗ Nicht {guess}.</span> Tipp: Klicken Sie auf <strong>Hinweis</strong> für die ×3- und ×1-Zwischensummen und bestimmen Sie den Abstand zum nächsten Zehner.","copyBtn":"Vollständigen Code kopieren","copied":"Kopiert!","convEmpty":"Geben Sie 11–14 Ziffern ein (UPC-A, EAN-13 oder GTIN-14) für die sofortige Umrechnung.","convNotUpc":"Kein UPC-A-Bereich","convUpcMeta":"12 Ziffern · Einzelhandel Nordamerika","convNonUpcMeta":"EAN-Präfix ≠ 0 (kein UPC-Präfix)","convEanMeta":"13 Ziffern · Globaler Handels-Barcode","convG14Title":"GTIN-14 (Indikator {ind})","convG14Same":"Basiseinheit · Prüfziffer unverändert","convG14Recalc":"Karton / Gebinde · Prüfziffer neu berechnet","convCopy":"Kopieren","convInspect":"Prüfen ↑","resLabelTop":"GEPRÜFTER VOLLSTÄNDIGER CODE:","resLabelQuiz":"ÜBUNGSAUFGABE (FINDEN SIE DAS ?):","prefix":"400","typeLabels":{"gtin12":"GTIN-12 / UPC-A","gtin13":"GTIN-13 / EAN-13","gtin14":"GTIN-14 (Kartons)"}};
+const I18N = {"excl":"ohne abschließende Prüfziffer:","digits":"Ziffern","lenNote":"Hinweis: {len} Ziffern eingegeben (Standard-Nutzlänge für {type} ist {exp}).","badge0":"ÜBERSICHT","badge1":"SCHRITT 1 / 4","badge2":"SCHRITT 2 / 4","badge3":"SCHRITT 3 / 4","badge4":"SCHRITT 4 / 4","s0Quiz":"<strong>Quiz aktiv:</strong> Die Gewichte wechseln von rechts nach links zwischen <strong>×3</strong> (Bernstein) und <strong>×1</strong> (Cyan). Summieren Sie die Produkte und bestimmen Sie den Abstand zum nächsten Vielfachen von 10!","s0Show":"<strong>Vollständiger Nachweis:</strong> Jede Ziffer von rechts nach links abwechselnd mit <strong>×3</strong> und <strong>×1</strong> multiplizieren → Summe = <strong>{sum}</strong> → Abstand zum nächsten Zehner (<strong>{next10}</strong>) ergibt Prüfziffer <strong style=\"color:var(--success);\">{cd}</strong>.","s1":"<strong>Gewichte von rechts nach links (←):</strong> Starten Sie bei der letzten Nutzziffer <strong>P{n}</strong> mit <strong style=\"color:var(--primary);\">×3</strong> und wechseln Sie <strong style=\"color:var(--cyan);\">×1</strong>, <strong style=\"color:var(--primary);\">×3</strong>… Deshalb funktioniert das Verfahren identisch für 8-, 12-, 13-, 14- und 18-stellige GS1-Schlüssel!","s2":"<strong>Gruppen-Abkürzung:</strong> Summe aller <strong style=\"color:var(--primary);\">×3-Ziffern</strong> ({sum3d}) × 3 = <strong>{sum3t}</strong>, plus alle <strong style=\"color:var(--cyan);\">×1-Ziffern</strong> = <strong>{sum1t}</strong> → Gewichtete Gesamtsumme = <strong>{sum}</strong>.","s3Quiz":"<strong>Modulo-10-Sprung:</strong> Bestimmen Sie die kleinste Ziffer (0–9), die Ihre gewichtete Summe auf ein Vielfaches von 10 ergänzt.","s3Show":"<strong>Sprung zum nächsten Vielfachen von 10:</strong> Ab <strong>{sum}</strong> ist das nächsthöhere oder gleiche Vielfache von 10 genau <strong>{next10}</strong>. Differenz: <code>{next10} − {sum} = </code><strong style=\"color:var(--success);\">{cd}</strong>{exact}","s3Exact":" (bereits ein Vielfaches von 10: Prüfziffer ist 0!)","s4":"<strong>Prüfen &amp; Fehler abfangen:</strong> Mit angehängter Prüfziffer <strong>{cd}</strong> (Gewicht ×1) ergibt der volle Code <strong>{next10}</strong> (<code>{next10} mod 10 = 0</code>). Testen Sie unten den violetten <strong>Fehlererkennungstest</strong> für Tippfehler oder Zahlendreher!","tileTitle":"Position P{p} (#{rtl} von rechts): {d} × {w} = {prod}","cdTileTitle":"Abschließende GS1-Prüfziffer (Gewicht ×1 bei Vollprüfung)","cdTileTop":"PRÜF","cdTileShort":"PZ","cdGuess":"raten","inspTip":"<span><strong>Tipp:</strong> Fahren oder tippen Sie auf eine Ziffernkachel oben, um Position, Gewicht &amp; Anteil an der Summe zu prüfen.</span><span style=\"color:var(--cyan);\">Letzte Nutzziffer P{p} = <strong>{d} × 3 = {prod}</strong></span>","inspFocus":"<span>Analyse <strong>Position P{p}</strong> (#{rtl} von rechts → {parity} Stelle): Ziffer <strong>{d}</strong> × Gewicht <strong style=\"color:{col};\">{w}</strong> = <strong>{prod}</strong></span><span style=\"color:var(--text-dim);\">{right}</span>","odd":"ungerade","even":"gerade","quizHintHidden":"Hinweis im Quiz-Modus ausgeblendet","shareSum":"{share} % der gewichteten Summe ({sum})","b3Hide":"Ziffern: ({list}): addieren, dann mit <strong>3</strong> multiplizieren","b1Hide":"Ziffern: ({list}): direkt addieren (<strong>×1</strong>)","gaugeQuizEq":"Lösen Sie das Quiz oben, um den Modulo-10-Sprung anzuzeigen!","gaugeQuizSvg":"Quiz-Modus: Zahlenstrahl bis zur Antwort ausgeblendet","gaugeEq":"{target} − {sum} = {cd}  (Prüfziffer)","gaugePlus":"+{cd} (Prüfziffer)","gaugeZero":"Bereits Vielfaches von 10 → PZ = 0","gaugeSum":"Summe={sum}","tblPos":"Pos","tblDig":"Ziffer","tblW":"Gewicht (×)","tblProd":"Produkt","play":"Durchlauf","stop":"Stopp","typoChanged":"P{p} geändert von <strong>{orig}</strong> → <strong style=\"color:var(--danger);\">{mut}</strong>","typoSwapped":"P{p1} &amp; P{p2} vertauscht: <strong>{a}{b}</strong> → <strong style=\"color:var(--danger);\">{b}{a}</strong>","typoCaught":"<span style=\"color:#fca5a5;font-weight:700;\">✗ FEHLER SOFORT ERKANNT!</span> {desc}.<br>Neue gewichtete Summe ({newSum}) + ursprüngliche Prüfziffer ({cd}) = <strong>{tot}</strong> → <code>{tot} mod 10 = {rem} ≠ 0</code>. Scanner weist den fehlerhaften Code ab!","typoBlind":"<span style=\"color:var(--primary);font-weight:700;\">⚠ SELTENER GRENZFALL ENTDECKT!</span> {desc}. Da |a − b| = 5 gilt <code>5 × (3 − 1) = 10</code>, sodass mod 10 unverändert bleibt: der klassische mathematische Sonderfall von Modulo 10!","typoDefault":"Testen Sie, wie Scanner Eingabefehler abfangen: Klicken Sie oben auf eine Simulation, um eine Ziffer zu ändern oder zwei Nachbarziffern zu vertauschen: die Modulo-10-Prüfsumme schlägt sofort an.","quizStreakLbl":"Serie","quizWin":"<span style=\"color:var(--success);font-weight:700;\">✓ Volltreffer!</span> Gewichtete Summe = <strong>{sum}</strong> → nächstes Vielfaches von 10 ist <strong>{next10}</strong> → <strong>{next10} − {sum} = {cd}</strong>.","quizLose":"<span style=\"color:#fca5a5;\">✗ Nicht {guess}.</span> Tipp: Klicken Sie auf <strong>Hinweis</strong> für die ×3- und ×1-Zwischensummen und bestimmen Sie den Abstand zum nächsten Zehner.","copyBtn":"Vollständigen Code kopieren","copied":"Kopiert!","convEmpty":"Geben Sie 11–14 Ziffern ein (UPC-A, EAN-13 oder GTIN-14) für die sofortige Umrechnung.","convNotUpc":"Kein UPC-A-Bereich","convUpcMeta":"12 Ziffern · Einzelhandel Nordamerika","convNonUpcMeta":"EAN-Präfix ≠ 0 (kein UPC-Präfix)","convEanMeta":"13 Ziffern · Globaler Handels-Barcode","convG14Title":"GTIN-14 (Indikator {ind})","convG14Same":"Basiseinheit · Prüfziffer unverändert","convG14Recalc":"Karton / Gebinde · Prüfziffer neu berechnet","convCopy":"Kopieren","convInspect":"Prüfen ↑","resLabelTop":"GEPRÜFTER VOLLSTÄNDIGER CODE:","resLabelQuiz":"ÜBUNGSAUFGABE (FINDEN SIE DAS ?):","prefix":"400","typeLabels":{"gtin12":"GTIN-12 / UPC-A","gtin13":"GTIN-13 / EAN-13","gtin14":"GTIN-14 (Kartons)"}};
 function fmt(tpl, vars) {
     return String(tpl).replace(/\{(\w+)\}/g, (_, k) => (k in vars ? vars[k] : ''));
 }
@@ -1517,7 +1517,7 @@ function setType(btnEl, type, reqLen, typeName, sampleVal) {
     document.querySelectorAll('.type-btn').forEach(btn => btn.classList.remove('active'));
     if (btnEl) btnEl.classList.add('active');
 
-    document.getElementById('type-label').textContent = typeName + ' — ' + I18N.excl;
+    document.getElementById('type-label').textContent = typeName + ': ' + I18N.excl;
     document.getElementById('len-label').textContent = reqLen + ' ' + I18N.digits;
     document.getElementById('calc-input').value = sampleVal;
     focusedIndex = null;

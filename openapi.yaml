@@ -1,6 +1,6 @@
 openapi: 3.1.0
 info:
-  title: SSCCAPI — Validation, EDI & GS1 Pallet Label API
+  title: SSCCAPI: Validation, EDI & GS1 Pallet Label API
   version: 5.9.0
   description: |
     Enterprise-grade Cloudflare Edge APIs for Serial Shipping Container Code (SSCC-18) validation,
@@ -16,11 +16,11 @@ info:
     url: https://github.com/birth1mark/sscc-check/blob/main/LICENSE
 servers:
   - url: https://ssccapi.com
-    description: Official SSCCAPI.com Edge Endpoint — GS1 Labels, Barcodes, ZPL, 2D QR & Validation API
+    description: Official SSCCAPI.com Edge Endpoint: GS1 Labels, Barcodes, ZPL, 2D QR & Validation API
   - url: https://sscc-labels.birth1mark.workers.dev
-    description: Cloudflare Direct Edge Mirror — Labels, Barcodes & 2D QR Engine
+    description: Cloudflare Direct Edge Mirror: Labels, Barcodes & 2D QR Engine
   - url: https://sscc.birth1mark.workers.dev
-    description: Cloudflare Direct Edge Mirror — Free Validation & EDI Extraction API
+    description: Cloudflare Direct Edge Mirror: Free Validation & EDI Extraction API
 
 paths:
   /validate:

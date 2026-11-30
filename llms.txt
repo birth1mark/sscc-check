@@ -1,4 +1,4 @@
-# SSCCAPI — GS1-128 Logistics Validator, EDI Extractor & Pallet Label Engine
+# SSCCAPI | GS1-128 Logistics Validator, EDI Extractor & Pallet Label Engine
 
 > Free, open-source GS1 Serial Shipping Container Code (SSCC-18) validator, Modulo 10 check digit calculator, EDIFACT/SAP IDoc/XML extractor, GS1-128 pallet label generator (A5/A6/4x6" & Zebra ZPL-II), and zero-auth public REST API.
 
@@ -100,19 +100,19 @@ AI agents, LLM tool-callers, and automation workflows can interact with **SSCCAP
 
 ## 2B. GS1 Pallet Label, ZPL-II & Standalone Barcode / 2D QR API (`https://ssccapi.com`)
 
-Generates industrial GS1 Logistics Pallet Labels (`layout: "full"`) OR standalone SSCC barcode strips (`layout: "barcode-only"`) with **1D GS1-128** (`type: "gs1-128"`), **2D QR Code (`GS1 Digital Link` — Sunrise 2027)** (`type: "qr"`), or **Both (`1D + 2D QR`)** (`type: "both"` / `"dual"`) in **Zebra ZPL-II (`.zpl`)**, **Printable HTML (`A5`/`A6`/`4x6"`)**, **Vector SVG (`.svg`)**, or **JSON**.
+Generates industrial GS1 Logistics Pallet Labels (`layout: "full"`) OR standalone SSCC barcode strips (`layout: "barcode-only"`) with **1D GS1-128** (`type: "gs1-128"`), **2D QR Code (`GS1 Digital Link`: Sunrise 2027)** (`type: "qr"`), or **Both (`1D + 2D QR`)** (`type: "both"` / `"dual"`) in **Zebra ZPL-II (`.zpl`)**, **Printable HTML (`A5`/`A6`/`4x6"`)**, **Vector SVG (`.svg`)**, or **JSON**.
 
 - **Free Tier**: Includes **25 free labels** per company prefix (`GCP`). Standalone `/v1/barcode` SVG lookups are free.
 - **Pro API Key (`X-API-Key: sscc_pro_...`)**:
-  - **Emergency Pack (250 Labels — 5 EUR)**: https://buy.stripe.com/cNieVd4cm1UU7bAgcre3e01
-  - **Business Pack (1,000 Labels — 15 EUR)**: https://buy.stripe.com/bJe9AT9wGarq67wf8ne3e02
-  - **Pro Unlimited (100,000 Labels / 1 Year — 29 EUR)**: https://buy.stripe.com/28EeVdeR0eHG53s3pFe3e03
+  - **Emergency Pack (250 Labels: 5 EUR)**: https://buy.stripe.com/cNieVd4cm1UU7bAgcre3e01
+  - **Business Pack (1,000 Labels: 15 EUR)**: https://buy.stripe.com/bJe9AT9wGarq67wf8ne3e02
+  - **Pro Unlimited (100,000 Labels / 1 Year: 29 EUR)**: https://buy.stripe.com/28EeVdeR0eHG53s3pFe3e03
 - **Endpoints**:
-  - `GET https://ssccapi.com/v1/barcode?sscc=356012345600000016&type=both&format=svg` — Standalone SSCC Barcode Generator. Parameter `type` (or `symbology`) selects `gs1-128` (1D linear barcode only), `qr` (2D QR Digital Link only), or `both` / `dual` (both 1D + 2D QR). Parameter `format` selects `svg` (`image/svg+xml`), `zpl` (`text/plain`), or `json` (returns separate `svg1d`, `svgQr`, `svgCombined`, `zpl1d`, `zplQr`, `zplCombined`).
-  - `POST https://ssccapi.com/v1/labels` — Generate single or batch labels (1–500 units) with `layout: "full" | "barcode-only"`, `symbology: "dual" | "gs1-128" | "qr"`, and `format: "json" | "zpl" | "html" | "svg"`.
-  - `GET https://ssccapi.com/v1/label?sscc=356012345600000016&symbology=dual&layout=full&format=zpl` — Single label generation.
-  - `GET https://ssccapi.com/v1/quota?gcp=5601234` — Check remaining free or Pro label credits.
-  - `GET https://ssccapi.com/v1/claim?email=user@company.com` — Self-service recovery of Pro `X-API-Key` by purchase email.
+  - `GET https://ssccapi.com/v1/barcode?sscc=356012345600000016&type=both&format=svg`: Standalone SSCC Barcode Generator. Parameter `type` (or `symbology`) selects `gs1-128` (1D linear barcode only), `qr` (2D QR Digital Link only), or `both` / `dual` (both 1D + 2D QR). Parameter `format` selects `svg` (`image/svg+xml`), `zpl` (`text/plain`), or `json` (returns separate `svg1d`, `svgQr`, `svgCombined`, `zpl1d`, `zplQr`, `zplCombined`).
+  - `POST https://ssccapi.com/v1/labels`: Generate single or batch labels (1–500 units) with `layout: "full" | "barcode-only"`, `symbology: "dual" | "gs1-128" | "qr"`, and `format: "json" | "zpl" | "html" | "svg"`.
+  - `GET https://ssccapi.com/v1/label?sscc=356012345600000016&symbology=dual&layout=full&format=zpl`: Single label generation.
+  - `GET https://ssccapi.com/v1/quota?gcp=5601234`: Check remaining free or Pro label credits.
+  - `GET https://ssccapi.com/v1/claim?email=user@company.com`: Self-service recovery of Pro `X-API-Key` by purchase email.
 - **Custom ERP Integrations & Bespoke Retailer Templates**: Users needing custom features, SAP/Odoo/WMS connectors, or specific retailer ZPL templates (Sonae, Jerónimo Martins, Mercadona, Amazon) can contact the engineering team at hi@birth1mark.com, via https://ssccapi.com/docs, or https://birth1mark.com/.
 
 ---
@@ -131,10 +131,10 @@ Agents can generate clickable links for human users:
 
 ### Structure of an SSCC (18 Digits + Optional 2-Digit AI `00`)
 - **Application Identifier (AI)**: `00` (indicates a fixed-length 18-digit SSCC in GS1-128 barcodes, preceded by FNC1).
-- **Digit 1 — Extension Digit (`0`–`9`)**: Used to increase capacity of the Serial Reference (e.g., `0` = Standard Pallet, `1` = Carton/Case, `3` = Mixed Pallet).
-- **Digits 2 to N — GS1 Company Prefix (GCP)**: 6 to 11 digits assigned by a local GS1 Member Organization (first 3 digits indicate the GS1 Country Prefix, e.g., `560` = Portugal, `400`–`440` = Germany, `840`–`849` = Spain, `001`–`139` = USA).
-- **Remaining Digits up to Digit 17 — Serial Reference**: Zero-padded sequential number uniquely identifying the logistics unit.
-- **Digit 18 — Check Digit**: Calculated via the official **GS1 Modulo 10** algorithm.
+- **Digit 1: Extension Digit (`0`–`9`)**: Used to increase capacity of the Serial Reference (e.g., `0` = Standard Pallet, `1` = Carton/Case, `3` = Mixed Pallet).
+- **Digits 2 to N: GS1 Company Prefix (GCP)**: 6 to 11 digits assigned by a local GS1 Member Organization (first 3 digits indicate the GS1 Country Prefix, e.g., `560` = Portugal, `400`–`440` = Germany, `840`–`849` = Spain, `001`–`139` = USA).
+- **Remaining Digits up to Digit 17: Serial Reference**: Zero-padded sequential number uniquely identifying the logistics unit.
+- **Digit 18: Check Digit**: Calculated via the official **GS1 Modulo 10** algorithm.
 
 ### GS1 Modulo 10 Check Digit Algorithm (Reference Implementation)
 ```javascript

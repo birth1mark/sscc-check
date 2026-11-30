@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SSCCAPI Docs — REST API &amp; Interactive Swagger Sandbox</title>
+    <title>SSCCAPI Docs | REST API &amp; Interactive Swagger Sandbox</title>
     <meta name="description" content="Interactive OpenAPI 3.1 Swagger sandbox &amp; ERP integration docs for SSCC validation, EDI extraction, GS1-128 &amp; 2D QR Digital Link barcodes and Zebra ZPL-II.">
     <meta name="keywords" content="SSCC API, GS1 pallet label API, Zebra ZPL API, GS1 Digital Link QR API, SSCC validation API, EDIFACT SSCC extract, Swagger sandbox">
     <meta name="author" content="SSCCAPI">
@@ -16,18 +16,18 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="SSCCAPI">
     <meta property="og:url" content="https://ssccapi.com/docs">
-    <meta property="og:title" content="SSCCAPI — Developer Portal &amp; Interactive API Sandbox">
+    <meta property="og:title" content="SSCCAPI | Developer Portal &amp; Interactive API Sandbox">
     <meta property="og:description" content="Live Swagger-style API sandbox, architecture diagrams and ERP manuals for GS1-128, 2D QR Digital Link and Zebra ZPL pallet labels.">
     <meta property="og:image" content="https://ssccapi.com/og-image.png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="SSCCAPI Docs — REST API &amp; Interactive Swagger Sandbox">
+    <meta name="twitter:title" content="SSCCAPI Docs: REST API &amp; Interactive Swagger Sandbox">
     <meta name="twitter:description" content="Live Swagger sandbox &amp; ERP docs for SSCC validation, GS1-128, 2D QR Digital Link and Zebra ZPL-II labels.">
     <meta name="twitter:image" content="https://ssccapi.com/og-image.png">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "TechArticle",
-      "headline": "SSCCAPI — Developer Portal, Interactive API Sandbox & ERP Integration Manual",
+      "headline": "SSCCAPI | Developer Portal, Interactive API Sandbox & ERP Integration Manual",
       "description": "Complete technical documentation and live sandbox for SSCC-18 validation, EDI extraction, GS1-128 & 2D QR Digital Link pallet labels, and Zebra ZPL-II generation.",
       "url": "https://ssccapi.com/docs"
     }
@@ -970,7 +970,7 @@
                                 <select id="sb-lbl-sym" class="param-select" onchange="updateLabelsCode()">
                                     <option value="dual" selected>dual (1D GS1-128 + 2D QR Digital Link)</option>
                                     <option value="gs1-128">gs1-128 (Classic 1D Only)</option>
-                                    <option value="qr">qr (2D QR Digital Link Only — Sunrise 2027)</option>
+                                    <option value="qr">qr (2D QR Digital Link Only: Sunrise 2027)</option>
                                 </select>
                             </td>
                             <td>Barcode symbology mode on label</td>
@@ -1483,7 +1483,7 @@ async function executeLabelsSandbox() {
             }
             // Truncate bulky HTML string inside JSON display for readability
             const displayJson = { ...data };
-            if (displayJson.printHtml) displayJson.printHtml = `[HTML Document — ${displayJson.printHtml.length} bytes rendered above]`;
+            if (displayJson.printHtml) displayJson.printHtml = `[HTML Document: ${displayJson.printHtml.length} bytes rendered above]`;
             bodyEl.innerHTML = syntaxHighlight(displayJson);
         }
         checkSandboxQuota(false);

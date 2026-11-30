@@ -35,7 +35,7 @@ const LOCALES = {
         schemaHowToDesc: 'Visual step-by-step explanation of the GS1 Modulo 10 check digit calculation for GTIN, UPC, EAN, GLN, and SSCC.',
         howToSteps: [
             { name: 'Assign Alternating Weights Right-to-Left', text: 'Starting from the rightmost payload digit (immediately before the check digit), assign alternating weights of 3 and 1 moving from right to left.' },
-            { name: 'Multiply and Sum Products', text: 'Multiply each digit by its weight (3 or 1) and add all products together — or sum all x3 digits first, multiply by 3, then add all x1 digits.' },
+            { name: 'Multiply and Sum Products', text: 'Multiply each digit by its weight (3 or 1) and add all products together, or sum all x3 digits first, multiply by 3, then add all x1 digits.' },
             { name: 'Jump to the Next Multiple of 10', text: 'Subtract the total sum from the nearest equal or higher multiple of 10: Check Digit = (10 - (Sum % 10)) % 10.' }
         ],
         h1Pre: 'GS1 ',
@@ -65,7 +65,7 @@ const LOCALES = {
         btnStudio: 'Generate Barcode / Pallet Label',
         btnCopy: 'Copy Full Code',
         btnCopied: 'Copied!',
-        quizTitle: '🧠 Practice Challenge — Compute the Check Digit yourself!',
+        quizTitle: '🧠 Practice Challenge: Compute the Check Digit yourself!',
         quizStreak: 'Streak',
         quizIntro: 'Use the <strong>×3</strong> (amber) and <strong>×1</strong> (cyan) tiles below, find the jump to the next multiple of 10, and tap your answer:',
         btnHint: 'Hint',
@@ -81,7 +81,7 @@ const LOCALES = {
         b1Head: '● ×1 WEIGHT GROUP (EVEN FROM RIGHT)',
         gaugeTitle: 'Visual Modulo-10 Jump to Next Multiple of 10',
         gaugeAria: 'Modulo 10 number line showing distance from weighted sum to next multiple of 10',
-        typoTitle: '🧪 Why Check Digits Matter — Interactive Error-Detection Test',
+        typoTitle: '🧪 Why Check Digits Matter: Interactive Error-Detection Test',
         typoSingle: 'Simulate 1-Digit Typo',
         typoSwap: 'Simulate Adjacent Swap',
         typoReset: 'Reset',
@@ -111,15 +111,15 @@ const LOCALES = {
         convPlaceholder: 'Paste UPC-A, EAN-13, or GTIN-14...',
         convIndLabel: 'GTIN-14 Indicator:',
         convIndOptions: [
-            '0 — Base unit (same CD)',
-            '1 — Case / Carton Level 1',
-            '2 — Case / Carton Level 2',
-            '3 — Case / Carton Level 3',
-            '4 — Case / Carton Level 4',
-            '5 — Case / Carton Level 5',
-            '6 — Case / Carton Level 6',
-            '7 — Case / Carton Level 7',
-            '8 — Case / Carton Level 8'
+            '0: Base unit (same CD)',
+            '1: Case / Carton Level 1',
+            '2: Case / Carton Level 2',
+            '3: Case / Carton Level 3',
+            '4: Case / Carton Level 4',
+            '5: Case / Carton Level 5',
+            '6: Case / Carton Level 6',
+            '7: Case / Carton Level 7',
+            '8: Case / Carton Level 8'
         ],
         refAria: 'GS1 Key Lengths and Check Digit Reference',
         refHeaders: ['GS1 Key', 'Total Digits', 'Payload', 'Position 1 Weight', 'Primary Use'],
@@ -156,7 +156,7 @@ const LOCALES = {
             {
                 q: 'Can you convert a GTIN-14 or EAN-13 back to a 12-digit UPC-A?',
                 aText: 'Yes, whenever an EAN-13 starts with 0 or a GTIN-14 starts with 00, stripping those leading zeros yields the exact 12-digit UPC-A with the same check digit. If a GTIN-14 starts with a packaging indicator 1 through 8 followed by 0, remove the first two digits and recalculate the check digit for the 11-digit UPC payload.',
-                aHtml: 'Yes — whenever an EAN-13 starts with <code>0</code> or a GTIN-14 starts with <code>00</code>, stripping those leading zeros yields the exact 12-digit UPC-A with the same check digit. If a GTIN-14 starts with a packaging indicator <code>1</code>–<code>8</code> followed by <code>0</code>, remove the first two digits and recalculate the check digit for the 11-digit UPC payload.'
+                aHtml: 'Yes: whenever an EAN-13 starts with <code>0</code> or a GTIN-14 starts with <code>00</code>, stripping those leading zeros yields the exact 12-digit UPC-A with the same check digit. If a GTIN-14 starts with a packaging indicator <code>1</code>–<code>8</code> followed by <code>0</code>, remove the first two digits and recalculate the check digit for the 11-digit UPC payload.'
             }
         ],
         footerGuide: 'GS1 Guide',
@@ -189,10 +189,10 @@ const LOCALES = {
             even: 'even',
             quizHintHidden: 'Hint hidden in Quiz mode',
             shareSum: '{share}% of weighted sum ({sum})',
-            b3Hide: 'Digits: ({list}) — sum them, then multiply by <strong>3</strong>',
-            b1Hide: 'Digits: ({list}) — add them directly (<strong>×1</strong>)',
+            b3Hide: 'Digits: ({list}), sum them, then multiply by <strong>3</strong>',
+            b1Hide: 'Digits: ({list}), add them directly (<strong>×1</strong>)',
             gaugeQuizEq: 'Solve the quiz above to reveal the Modulo-10 jump!',
-            gaugeQuizSvg: 'Quiz Mode — Number-line answer hidden until you submit or reveal',
+            gaugeQuizSvg: 'Quiz Mode: Number-line answer hidden until you submit or reveal',
             gaugeEq: '{target} − {sum} = {cd}  (Check Digit)',
             gaugePlus: '+{cd} (Check Digit)',
             gaugeZero: 'Already multiple of 10 → CD = 0',
@@ -206,7 +206,7 @@ const LOCALES = {
             typoChanged: 'Changed P{p} from <strong>{orig}</strong> → <strong style="color:var(--danger);">{mut}</strong>',
             typoSwapped: 'Swapped P{p1} &amp; P{p2}: <strong>{a}{b}</strong> → <strong style="color:var(--danger);">{b}{a}</strong>',
             typoCaught: '<span style="color:#fca5a5;font-weight:700;">✗ ERROR CAUGHT INSTANTLY!</span> {desc}.<br>New weighted sum ({newSum}) + original check digit ({cd}) = <strong>{tot}</strong> → <code>{tot} mod 10 = {rem} ≠ 0</code>. Scanner rejects the corrupted code!',
-            typoBlind: '<span style="color:var(--primary);font-weight:700;">⚠ RARE BLIND SPOT FOUND!</span> {desc}. Because |a − b| = 5, <code>5 × (3 − 1) = 10</code>, leaving mod 10 unchanged — the classic mathematical edge case of Modulo 10!',
+            typoBlind: '<span style="color:var(--primary);font-weight:700;">⚠ RARE BLIND SPOT FOUND!</span> {desc}. Because |a − b| = 5, <code>5 × (3 − 1) = 10</code>, leaving mod 10 unchanged: the classic mathematical edge case of Modulo 10!',
             typoDefault: 'Test how scanners catch human mistakes: click a simulation button above to alter a digit or swap two neighbors and watch the Modulo-10 checksum break instantly.',
             quizStreakLbl: 'Streak',
             quizWin: '<span style="color:var(--success);font-weight:700;">✓ Spot on!</span> Weighted sum = <strong>{sum}</strong> → next multiple of 10 is <strong>{next10}</strong> → <strong>{next10} − {sum} = {cd}</strong>.',
@@ -244,7 +244,7 @@ const LOCALES = {
         schemaHowToDesc: 'Explicação visual passo a passo do algoritmo oficial GS1 Módulo 10 aplicável a GTIN, EAN-13, UPC-A, GLN-13 e SSCC-18.',
         howToSteps: [
             { name: 'Atribuir pesos alternados da direita para a esquerda', text: 'A partir do último dígito do corpo do código (imediatamente antes do dígito de controlo), atribua pesos alternados de 3 e 1 da direita para a esquerda.' },
-            { name: 'Multiplicar e somar os produtos', text: 'Multiplique cada dígito pelo respetivo peso (3 ou 1) e some todos os produtos — ou some primeiro todos os dígitos com peso ×3, multiplique o total por 3 e adicione a soma dos dígitos ×1.' },
+            { name: 'Multiplicar e somar os produtos', text: 'Multiplique cada dígito pelo respetivo peso (3 ou 1) e some todos os produtos, ou some primeiro todos os dígitos com peso ×3, multiplique o total por 3 e adicione a soma dos dígitos ×1.' },
             { name: 'Calcular a diferença até ao múltiplo de 10 seguinte', text: 'Subtraia a soma ponderada ao múltiplo de 10 igual ou imediatamente superior: Dígito de Controlo = (10 - (Soma % 10)) % 10.' }
         ],
         h1Pre: 'LABORATÓRIO VISUAL · ',
@@ -274,7 +274,7 @@ const LOCALES = {
         btnStudio: 'Gerar Código de Barras / Etiqueta',
         btnCopy: 'Copiar Código Completo',
         btnCopied: 'Copiado!',
-        quizTitle: '🧠 Desafio Prático — Calcule o Dígito de Controlo!',
+        quizTitle: '🧠 Desafio Prático: Calcule o Dígito de Controlo!',
         quizStreak: 'Série',
         quizIntro: 'Use os blocos <strong>×3</strong> (âmbar) e <strong>×1</strong> (ciano) abaixo, encontre a distância até ao múltiplo de 10 seguinte e selecione a sua resposta:',
         btnHint: 'Dica',
@@ -290,7 +290,7 @@ const LOCALES = {
         b1Head: '● GRUPO PESO ×1 (POSIÇÕES PARES DA DIREITA)',
         gaugeTitle: 'Salto Visual Módulo 10 até ao Múltiplo de 10 Seguinte',
         gaugeAria: 'Reta numérica Módulo 10 que mostra a distância da soma ponderada ao múltiplo de 10 seguinte',
-        typoTitle: '🧪 Porque Existem Dígitos de Controlo — Simulador de Deteção de Erros',
+        typoTitle: '🧪 Porque Existem Dígitos de Controlo: Simulador de Deteção de Erros',
         typoSingle: 'Simular Erro de 1 Dígito',
         typoSwap: 'Simular Troca Adjacente',
         typoReset: 'Repor',
@@ -320,15 +320,15 @@ const LOCALES = {
         convPlaceholder: 'Cole um código UPC-A, EAN-13 ou GTIN-14...',
         convIndLabel: 'Indicador GTIN-14:',
         convIndOptions: [
-            '0 — Unidade base (mesmo DC)',
-            '1 — Caixa / Embalagem Nível 1',
-            '2 — Caixa / Embalagem Nível 2',
-            '3 — Caixa / Embalagem Nível 3',
-            '4 — Caixa / Embalagem Nível 4',
-            '5 — Caixa / Embalagem Nível 5',
-            '6 — Caixa / Embalagem Nível 6',
-            '7 — Caixa / Embalagem Nível 7',
-            '8 — Caixa / Embalagem Nível 8'
+            '0: Unidade base (mesmo DC)',
+            '1: Caixa / Embalagem Nível 1',
+            '2: Caixa / Embalagem Nível 2',
+            '3: Caixa / Embalagem Nível 3',
+            '4: Caixa / Embalagem Nível 4',
+            '5: Caixa / Embalagem Nível 5',
+            '6: Caixa / Embalagem Nível 6',
+            '7: Caixa / Embalagem Nível 7',
+            '8: Caixa / Embalagem Nível 8'
         ],
         refAria: 'Tabela de referência de comprimentos e pesos das chaves GS1',
         refHeaders: ['Chave GS1', 'Total de Dígitos', 'Corpo (Payload)', 'Peso na Posição 1', 'Utilização Principal'],
@@ -340,7 +340,7 @@ const LOCALES = {
             ['GTIN-14 (ITF-14)', '14', '13', '×3', 'Caixas, cartões e unidades comerciais'],
             ['SSCC-18', '18', '17', '×3', 'Paletes logísticas e etiquetas GS1-128']
         ],
-        faqHeading: '5. Perguntas Frequentes — Dígito de Controlo GS1 e Conversão GTIN',
+        faqHeading: '5. Perguntas Frequentes: Dígito de Controlo GS1 e Conversão GTIN',
         faqs: [
             {
                 q: 'Como se calcula o dígito de controlo (dígito verificador) GS1 para GTIN, EAN, UPC, GLN ou SSCC?',
@@ -364,8 +364,8 @@ const LOCALES = {
             },
             {
                 q: 'É possível converter um GTIN-14 ou EAN-13 de volta para UPC-A (12 dígitos)?',
-                aText: 'Sim — sempre que um EAN-13 começa por 0 ou um GTIN-14 começa por 00, basta remover os zeros iniciais para recuperar o UPC-A de 12 dígitos com o mesmo dígito de controlo. Se o GTIN-14 começar por um indicador de 1 a 8 seguido de 0, remova os dois primeiros dígitos e recalcule o dígito de controlo sobre o corpo UPC de 11 dígitos.',
-                aHtml: 'Sim — sempre que um EAN-13 começa por <code>0</code> ou um GTIN-14 começa por <code>00</code>, basta remover os zeros iniciais para recuperar o UPC-A de 12 dígitos com o mesmo dígito de controlo. Se o GTIN-14 começar por um indicador de <code>1</code> a <code>8</code> seguido de <code>0</code>, remova os dois primeiros dígitos e recalcule o dígito de controlo sobre o corpo UPC de 11 dígitos.'
+                aText: 'Sim: sempre que um EAN-13 começa por 0 ou um GTIN-14 começa por 00, basta remover os zeros iniciais para recuperar o UPC-A de 12 dígitos com o mesmo dígito de controlo. Se o GTIN-14 começar por um indicador de 1 a 8 seguido de 0, remova os dois primeiros dígitos e recalcule o dígito de controlo sobre o corpo UPC de 11 dígitos.',
+                aHtml: 'Sim: sempre que um EAN-13 começa por <code>0</code> ou um GTIN-14 começa por <code>00</code>, basta remover os zeros iniciais para recuperar o UPC-A de 12 dígitos com o mesmo dígito de controlo. Se o GTIN-14 começar por um indicador de <code>1</code> a <code>8</code> seguido de <code>0</code>, remova os dois primeiros dígitos e recalcule o dígito de controlo sobre o corpo UPC de 11 dígitos.'
             }
         ],
         footerGuide: 'Guia GS1',
@@ -398,10 +398,10 @@ const LOCALES = {
             even: 'par',
             quizHintHidden: 'Dica oculta em modo Quiz',
             shareSum: '{share}% da soma ponderada ({sum})',
-            b3Hide: 'Dígitos: ({list}) — some-os e multiplique por <strong>3</strong>',
-            b1Hide: 'Dígitos: ({list}) — some-os diretamente (<strong>×1</strong>)',
+            b3Hide: 'Dígitos: ({list}): some-os e multiplique por <strong>3</strong>',
+            b1Hide: 'Dígitos: ({list}): some-os diretamente (<strong>×1</strong>)',
             gaugeQuizEq: 'Resolva o quiz acima para revelar o salto Módulo 10!',
-            gaugeQuizSvg: 'Modo Quiz — Reta numérica oculta até responder ou revelar',
+            gaugeQuizSvg: 'Modo Quiz: Reta numérica oculta até responder ou revelar',
             gaugeEq: '{target} − {sum} = {cd}  (Dígito de Controlo)',
             gaugePlus: '+{cd} (Controlo)',
             gaugeZero: 'Já é múltiplo de 10 → DC = 0',
@@ -415,7 +415,7 @@ const LOCALES = {
             typoChanged: 'Alterou P{p} de <strong>{orig}</strong> → <strong style="color:var(--danger);">{mut}</strong>',
             typoSwapped: 'Trocou P{p1} e P{p2}: <strong>{a}{b}</strong> → <strong style="color:var(--danger);">{b}{a}</strong>',
             typoCaught: '<span style="color:#fca5a5;font-weight:700;">✗ ERRO DETETADO DE IMEDIATO!</span> {desc}.<br>Nova soma ponderada ({newSum}) + dígito de controlo original ({cd}) = <strong>{tot}</strong> → <code>{tot} mod 10 = {rem} ≠ 0</code>. O leitor rejeita o código corrompido!',
-            typoBlind: '<span style="color:var(--primary);font-weight:700;">⚠ CASO RARO DETETADO!</span> {desc}. Como |a − b| = 5, <code>5 × (3 − 1) = 10</code>, mantendo o resto mod 10 inalterado — o clássico caso limite matemático do Módulo 10!',
+            typoBlind: '<span style="color:var(--primary);font-weight:700;">⚠ CASO RARO DETETADO!</span> {desc}. Como |a − b| = 5, <code>5 × (3 − 1) = 10</code>, mantendo o resto mod 10 inalterado: o clássico caso limite matemático do Módulo 10!',
             typoDefault: 'Veja como os leitores óticos detetam erros humanos: clique num botão acima para alterar um dígito ou trocar dois dígitos vizinhos e observe o algoritmo Módulo 10 invalidar o código de imediato.',
             quizStreakLbl: 'Série',
             quizWin: '<span style="color:var(--success);font-weight:700;">✓ Exato!</span> Soma ponderada = <strong>{sum}</strong> → múltiplo de 10 seguinte é <strong>{next10}</strong> → <strong>{next10} − {sum} = {cd}</strong>.',
@@ -453,7 +453,7 @@ const LOCALES = {
         schemaHowToDesc: 'Explicación visual paso a paso del algoritmo oficial GS1 Módulo 10 para GTIN, EAN-13, UPC-A, GLN-13 y SSCC-18.',
         howToSteps: [
             { name: 'Asignar pesos alternos de derecha a izquierda', text: 'Comenzando por el último dígito del cuerpo (justo antes del dígito de control), asigne pesos alternos de 3 y 1 avanzando de derecha a izquierda.' },
-            { name: 'Multiplicar y sumar los productos', text: 'Multiplique cada dígito por su peso (3 o 1) y sume todos los productos — o sume primero los dígitos con peso ×3, multiplique el subtotal por 3 y añada los dígitos ×1.' },
+            { name: 'Multiplicar y sumar los productos', text: 'Multiplique cada dígito por su peso (3 o 1) y sume todos los productos: o sume primero los dígitos con peso ×3, multiplique el subtotal por 3 y añada los dígitos ×1.' },
             { name: 'Calcular la distancia al siguiente múltiplo de 10', text: 'Reste la suma ponderada al múltiplo de 10 igual o inmediatamente superior: Dígito de Control = (10 - (Suma % 10)) % 10.' }
         ],
         h1Pre: 'LABORATORIO VISUAL · ',
@@ -483,7 +483,7 @@ const LOCALES = {
         btnStudio: 'Generar Código de Barras / Etiqueta',
         btnCopy: 'Copiar Código Completo',
         btnCopied: '¡Copiado!',
-        quizTitle: '🧠 Reto Práctico — ¡Calcule el Dígito de Control!',
+        quizTitle: '🧠 Reto Práctico: ¡Calcule el Dígito de Control!',
         quizStreak: 'Racha',
         quizIntro: 'Utilice los bloques <strong>×3</strong> (ámbar) y <strong>×1</strong> (cian) inferiores, halle la distancia al siguiente múltiplo de 10 y pulse su respuesta:',
         btnHint: 'Pista',
@@ -499,7 +499,7 @@ const LOCALES = {
         b1Head: '● GRUPO PESO ×1 (POSICIONES PARES DESDE LA DERECHA)',
         gaugeTitle: 'Salto Visual Módulo 10 al Siguiente Múltiplo de 10',
         gaugeAria: 'Recta numérica Módulo 10 que muestra la distancia desde la suma ponderada al siguiente múltiplo de 10',
-        typoTitle: '🧪 Por Qué Importa el Dígito de Control — Simulador de Detección de Errores',
+        typoTitle: '🧪 Por Qué Importa el Dígito de Control: Simulador de Detección de Errores',
         typoSingle: 'Simular Error de 1 Dígito',
         typoSwap: 'Simular Intercambio Adyacente',
         typoReset: 'Restablecer',
@@ -529,15 +529,15 @@ const LOCALES = {
         convPlaceholder: 'Pegue un código UPC-A, EAN-13 o GTIN-14...',
         convIndLabel: 'Indicador GTIN-14:',
         convIndOptions: [
-            '0 — Unidad base (mismo DC)',
-            '1 — Caja / Embalaje Nivel 1',
-            '2 — Caja / Embalaje Nivel 2',
-            '3 — Caja / Embalaje Nivel 3',
-            '4 — Caja / Embalaje Nivel 4',
-            '5 — Caja / Embalaje Nivel 5',
-            '6 — Caja / Embalaje Nivel 6',
-            '7 — Caja / Embalaje Nivel 7',
-            '8 — Caja / Embalaje Nivel 8'
+            '0: Unidad base (mismo DC)',
+            '1: Caja / Embalaje Nivel 1',
+            '2: Caja / Embalaje Nivel 2',
+            '3: Caja / Embalaje Nivel 3',
+            '4: Caja / Embalaje Nivel 4',
+            '5: Caja / Embalaje Nivel 5',
+            '6: Caja / Embalaje Nivel 6',
+            '7: Caja / Embalaje Nivel 7',
+            '8: Caja / Embalaje Nivel 8'
         ],
         refAria: 'Tabla de referencia de longitudes y pesos de las claves GS1',
         refHeaders: ['Clave GS1', 'Dígitos Totales', 'Cuerpo (Payload)', 'Peso en Posición 1', 'Uso Principal'],
@@ -549,7 +549,7 @@ const LOCALES = {
             ['GTIN-14 (ITF-14)', '14', '13', '×3', 'Cajas, agrupaciones y unidades de expedición'],
             ['SSCC-18', '18', '17', '×3', 'Palés logísticos y etiquetas GS1-128']
         ],
-        faqHeading: '5. Preguntas Frecuentes — Dígito de Control GS1 y Conversión GTIN',
+        faqHeading: '5. Preguntas Frecuentes: Dígito de Control GS1 y Conversión GTIN',
         faqs: [
             {
                 q: '¿Cómo se calcula el dígito de control (dígito verificador) GS1 para GTIN, EAN, UPC, GLN o SSCC?',
@@ -607,10 +607,10 @@ const LOCALES = {
             even: 'par',
             quizHintHidden: 'Pista oculta en modo Quiz',
             shareSum: '{share}% de la suma ponderada ({sum})',
-            b3Hide: 'Dígitos: ({list}) — súmelos y multiplique por <strong>3</strong>',
-            b1Hide: 'Dígitos: ({list}) — súmelos directamente (<strong>×1</strong>)',
+            b3Hide: 'Dígitos: ({list}): súmelos y multiplique por <strong>3</strong>',
+            b1Hide: 'Dígitos: ({list}): súmelos directamente (<strong>×1</strong>)',
             gaugeQuizEq: '¡Resuelva el quiz superior para revelar el salto Módulo 10!',
-            gaugeQuizSvg: 'Modo Quiz — Recta numérica oculta hasta responder o revelar',
+            gaugeQuizSvg: 'Modo Quiz: Recta numérica oculta hasta responder o revelar',
             gaugeEq: '{target} − {sum} = {cd}  (Dígito de Control)',
             gaugePlus: '+{cd} (Control)',
             gaugeZero: 'Ya es múltiplo de 10 → DC = 0',
@@ -624,7 +624,7 @@ const LOCALES = {
             typoChanged: 'Cambió P{p} de <strong>{orig}</strong> → <strong style="color:var(--danger);">{mut}</strong>',
             typoSwapped: 'Intercambió P{p1} y P{p2}: <strong>{a}{b}</strong> → <strong style="color:var(--danger);">{b}{a}</strong>',
             typoCaught: '<span style="color:#fca5a5;font-weight:700;">✗ ¡ERROR DETECTADO AL INSTANTE!</span> {desc}.<br>Nueva suma ponderada ({newSum}) + dígito de control original ({cd}) = <strong>{tot}</strong> → <code>{tot} mod 10 = {rem} ≠ 0</code>. ¡El escáner rechaza el código corrupto!',
-            typoBlind: '<span style="color:var(--primary);font-weight:700;">⚠ ¡EXCEPCIÓN MATEMÁTICA ENCONTRADA!</span> {desc}. Como |a − b| = 5, <code>5 × (3 − 1) = 10</code>, dejando mod 10 sin cambios — ¡el clásico caso límite del algoritmo Módulo 10!',
+            typoBlind: '<span style="color:var(--primary);font-weight:700;">⚠ ¡EXCEPCIÓN MATEMÁTICA ENCONTRADA!</span> {desc}. Como |a − b| = 5, <code>5 × (3 − 1) = 10</code>, dejando mod 10 sin cambios: ¡el clásico caso límite del algoritmo Módulo 10!',
             typoDefault: 'Compruebe cómo los escáneres detectan fallos humanos: pulse un botón superior para alterar un dígito o intercambiar dos dígitos contiguos y observe cómo falla el control Módulo 10 al instante.',
             quizStreakLbl: 'Racha',
             quizWin: '<span style="color:var(--success);font-weight:700;">✓ ¡Exacto!</span> Suma ponderada = <strong>{sum}</strong> → siguiente múltiplo de 10 es <strong>{next10}</strong> → <strong>{next10} − {sum} = {cd}</strong>.',
@@ -662,7 +662,7 @@ const LOCALES = {
         schemaHowToDesc: 'Explication visuelle étape par étape du calcul officiel de la clé de contrôle GS1 Modulo 10 pour GTIN, EAN-13, UPC-A, GLN-13 et SSCC-18.',
         howToSteps: [
             { name: 'Attribuer des poids alternés de droite à gauche', text: 'En partant du dernier chiffre utile (juste avant la clé de contrôle), attribuez des poids alternés de 3 et 1 en progressant de droite à gauche.' },
-            { name: 'Multiplier et additionner les produits', text: 'Multipliez chaque chiffre par son poids (3 ou 1) puis additionnez tous les produits — ou additionnez d’abord tous les chiffres ×3, multipliez par 3, puis ajoutez les chiffres ×1.' },
+            { name: 'Multiplier et additionner les produits', text: 'Multipliez chaque chiffre par son poids (3 ou 1) puis additionnez tous les produits, ou additionnez d’abord tous les chiffres ×3, multipliez par 3, puis ajoutez les chiffres ×1.' },
             { name: 'Calculer l’écart jusqu’au multiple de 10 suivant', text: 'Soustrayez la somme pondérée au multiple de 10 égal ou immédiatement supérieur : Clé de contrôle = (10 - (Somme % 10)) % 10.' }
         ],
         h1Pre: 'LABORATOIRE VISUEL · ',
@@ -692,7 +692,7 @@ const LOCALES = {
         btnStudio: 'Générer Code-Barres / Étiquette',
         btnCopy: 'Copier le Code Complet',
         btnCopied: 'Copié !',
-        quizTitle: '🧠 Défi Pratique — Calculez la Clé de Contrôle !',
+        quizTitle: '🧠 Défi Pratique: Calculez la Clé de Contrôle !',
         quizStreak: 'Série',
         quizIntro: 'Utilisez les tuiles <strong>×3</strong> (ambre) et <strong>×1</strong> (cyan) ci-dessous, trouvez l’écart jusqu’au multiple de 10 suivant et choisissez votre réponse :',
         btnHint: 'Indice',
@@ -708,7 +708,7 @@ const LOCALES = {
         b1Head: '● GROUPE POIDS ×1 (RANGS PAIRS DEPUIS LA DROITE)',
         gaugeTitle: 'Saut Visuel Modulo 10 vers le Multiple de 10 Suivant',
         gaugeAria: 'Droite numérique Modulo 10 montrant la distance entre la somme pondérée et le multiple de 10 suivant',
-        typoTitle: '🧪 Pourquoi une Clé de Contrôle ? — Test Interactif de Détection d’Erreurs',
+        typoTitle: '🧪 Pourquoi une Clé de Contrôle ?: Test Interactif de Détection d’Erreurs',
         typoSingle: 'Simuler 1 Erreur de Saisie',
         typoSwap: 'Simuler une Inversion',
         typoReset: 'Réinitialiser',
@@ -738,15 +738,15 @@ const LOCALES = {
         convPlaceholder: 'Collez un code UPC-A, EAN-13 ou GTIN-14...',
         convIndLabel: 'Indicateur GTIN-14 :',
         convIndOptions: [
-            '0 — Unité de base (clé inchangée)',
-            '1 — Colis / Carton Niveau 1',
-            '2 — Colis / Carton Niveau 2',
-            '3 — Colis / Carton Niveau 3',
-            '4 — Colis / Carton Niveau 4',
-            '5 — Colis / Carton Niveau 5',
-            '6 — Colis / Carton Niveau 6',
-            '7 — Colis / Carton Niveau 7',
-            '8 — Colis / Carton Niveau 8'
+            '0: Unité de base (clé inchangée)',
+            '1: Colis / Carton Niveau 1',
+            '2: Colis / Carton Niveau 2',
+            '3: Colis / Carton Niveau 3',
+            '4: Colis / Carton Niveau 4',
+            '5: Colis / Carton Niveau 5',
+            '6: Colis / Carton Niveau 6',
+            '7: Colis / Carton Niveau 7',
+            '8: Colis / Carton Niveau 8'
         ],
         refAria: 'Tableau de référence des longueurs et poids des clés GS1',
         refHeaders: ['Clé GS1', 'Chiffres Totaux', 'Base Utile', 'Poids en Position 1', 'Usage Principal'],
@@ -758,7 +758,7 @@ const LOCALES = {
             ['GTIN-14 (ITF-14)', '14', '13', '×3', 'Colis, cartons et unités commerciales'],
             ['SSCC-18', '18', '17', '×3', 'Palettes logistiques et étiquettes GS1-128']
         ],
-        faqHeading: '5. Foire aux Questions — Clé de Contrôle GS1 et Conversion GTIN',
+        faqHeading: '5. Foire aux Questions: Clé de Contrôle GS1 et Conversion GTIN',
         faqs: [
             {
                 q: 'Comment calculer une clé de contrôle GS1 pour un GTIN, EAN-13, UPC, GLN ou SSCC ?',
@@ -816,10 +816,10 @@ const LOCALES = {
             even: 'pair',
             quizHintHidden: 'Indice masqué en mode Quiz',
             shareSum: '{share} % de la somme pondérée ({sum})',
-            b3Hide: 'Chiffres : ({list}) — additionnez-les puis multipliez par <strong>3</strong>',
-            b1Hide: 'Chiffres : ({list}) — additionnez-les directement (<strong>×1</strong>)',
+            b3Hide: 'Chiffres : ({list}): additionnez-les puis multipliez par <strong>3</strong>',
+            b1Hide: 'Chiffres : ({list}): additionnez-les directement (<strong>×1</strong>)',
             gaugeQuizEq: 'Résolvez le quiz ci-dessus pour révéler le saut Modulo 10 !',
-            gaugeQuizSvg: 'Mode Quiz — Droite numérique masquée jusqu’à votre réponse',
+            gaugeQuizSvg: 'Mode Quiz: Droite numérique masquée jusqu’à votre réponse',
             gaugeEq: '{target} − {sum} = {cd}  (Clé de Contrôle)',
             gaugePlus: '+{cd} (Clé)',
             gaugeZero: 'Déjà multiple de 10 → Clé = 0',
@@ -833,7 +833,7 @@ const LOCALES = {
             typoChanged: 'P{p} modifié de <strong>{orig}</strong> → <strong style="color:var(--danger);">{mut}</strong>',
             typoSwapped: 'P{p1} et P{p2} inversés : <strong>{a}{b}</strong> → <strong style="color:var(--danger);">{b}{a}</strong>',
             typoCaught: '<span style="color:#fca5a5;font-weight:700;">✗ ERREUR INTERCEPTÉE INSTANTANÉMENT !</span> {desc}.<br>Nouvelle somme pondérée ({newSum}) + clé d’origine ({cd}) = <strong>{tot}</strong> → <code>{tot} mod 10 = {rem} ≠ 0</code>. Le scanner rejette le code corrompu !',
-            typoBlind: '<span style="color:var(--primary);font-weight:700;">⚠ CAS LIMITE MATHÉMATIQUE !</span> {desc}. Comme |a − b| = 5, <code>5 × (3 − 1) = 10</code>, ce qui laisse mod 10 inchangé — l’exception classique du Modulo 10 !',
+            typoBlind: '<span style="color:var(--primary);font-weight:700;">⚠ CAS LIMITE MATHÉMATIQUE !</span> {desc}. Comme |a − b| = 5, <code>5 × (3 − 1) = 10</code>, ce qui laisse mod 10 inchangé: l’exception classique du Modulo 10 !',
             typoDefault: 'Voyez comment les lecteurs optiques interceptent les erreurs humaines : cliquez ci-dessus pour modifier un chiffre ou inverser deux chiffres voisins et observer la rupture immédiate du contrôle Modulo 10.',
             quizStreakLbl: 'Série',
             quizWin: '<span style="color:var(--success);font-weight:700;">✓ Parfait !</span> Somme pondérée = <strong>{sum}</strong> → multiple de 10 suivant : <strong>{next10}</strong> → <strong>{next10} − {sum} = {cd}</strong>.',
@@ -871,7 +871,7 @@ const LOCALES = {
         schemaHowToDesc: 'Visuelle Schritt-für-Schritt-Anleitung für das offizielle GS1 Modulo-10-Prüfziffernverfahren für GTIN, EAN-13, UPC-A, GLN und SSCC/NVE.',
         howToSteps: [
             { name: 'Gewichtung abwechselnd von rechts nach links zuweisen', text: 'Beginnend mit der letzten Nutzziffer (unmittelbar vor der Prüfziffer) weisen Sie von rechts nach links abwechselnd die Gewichte 3 und 1 zu.' },
-            { name: 'Produkte multiplizieren und addieren', text: 'Multiplizieren Sie jede Ziffer mit ihrem Gewicht (3 oder 1) und addieren Sie alle Produkte — oder summieren Sie zuerst alle ×3-Ziffern, multiplizieren die Summe mit 3 und addieren alle ×1-Ziffern.' },
+            { name: 'Produkte multiplizieren und addieren', text: 'Multiplizieren Sie jede Ziffer mit ihrem Gewicht (3 oder 1) und addieren Sie alle Produkte: oder summieren Sie zuerst alle ×3-Ziffern, multiplizieren die Summe mit 3 und addieren alle ×1-Ziffern.' },
             { name: 'Differenz zum nächsten Vielfachen von 10 bestimmen', text: 'Subtrahieren Sie die gewichtete Summe vom nächsthöheren oder gleichen Vielfachen von 10: Prüfziffer = (10 - (Summe % 10)) % 10.' }
         ],
         h1Pre: 'GS1 ',
@@ -901,7 +901,7 @@ const LOCALES = {
         btnStudio: 'Barcode / Palettenetikett erstellen',
         btnCopy: 'Vollständigen Code kopieren',
         btnCopied: 'Kopiert!',
-        quizTitle: '🧠 Praxis-Test — Berechnen Sie die Prüfziffer selbst!',
+        quizTitle: '🧠 Praxis-Test: Berechnen Sie die Prüfziffer selbst!',
         quizStreak: 'Serie',
         quizIntro: 'Nutzen Sie die <strong>×3</strong>- (Bernstein) und <strong>×1</strong>-Kacheln (Cyan) unten, bestimmen Sie die Differenz zum nächsten Vielfachen von 10 und wählen Sie Ihre Antwort:',
         btnHint: 'Hinweis',
@@ -917,11 +917,11 @@ const LOCALES = {
         b1Head: '● ×1-GEWICHTSGRUPPE (GERADE VON RECHTS)',
         gaugeTitle: 'Visueller Modulo-10-Sprung zum nächsten Vielfachen von 10',
         gaugeAria: 'Modulo-10-Zahlenstrahl mit Abstand von der gewichteten Summe zum nächsten Vielfachen von 10',
-        typoTitle: '🧪 Warum Prüfziffern entscheidend sind — Interaktiver Fehlererkennungstest',
+        typoTitle: '🧪 Warum Prüfziffern entscheidend sind: Interaktiver Fehlererkennungstest',
         typoSingle: '1-Ziffer-Tippfehler simulieren',
         typoSwap: 'Zahlendreher simulieren',
         typoReset: 'Zurücksetzen',
-        typoDefault: 'Testen Sie, wie Scanner Eingabefehler abfangen: Klicken Sie oben auf eine Simulation, um eine Ziffer zu ändern oder zwei Nachbarziffern zu vertauschen — die Modulo-10-Prüfsumme schlägt sofort an.',
+        typoDefault: 'Testen Sie, wie Scanner Eingabefehler abfangen: Klicken Sie oben auf eine Simulation, um eine Ziffer zu ändern oder zwei Nachbarziffern zu vertauschen: die Modulo-10-Prüfsumme schlägt sofort an.',
         classicSummary: 'Klassische Rechentabelle anzeigen (P1..Pn)',
         ctaTitle: 'GS1-128 & 2D-QR-Barcodes, Zebra ZPL oder komplette Palettenetiketten erzeugen',
         ctaDesc: 'Exportieren Sie eigenständige SSCC/NVE-Barcodes (<code>SVG</code>, <code>300 DPI PNG</code>, <code>ZPL-II</code>) oder vollständige GS1-Palettenetiketten (A5 / 4×6") im Web-Studio oder über unsere Cloud-REST-API (25 kostenlose Etiketten inklusive · Pro-Pakete ab 5 €).',
@@ -947,15 +947,15 @@ const LOCALES = {
         convPlaceholder: 'UPC-A, EAN-13 oder GTIN-14 einfügen...',
         convIndLabel: 'GTIN-14 Indikator:',
         convIndOptions: [
-            '0 — Basiseinheit (gleiche PZ)',
-            '1 — Karton / Verpackungsebene 1',
-            '2 — Karton / Verpackungsebene 2',
-            '3 — Karton / Verpackungsebene 3',
-            '4 — Karton / Verpackungsebene 4',
-            '5 — Karton / Verpackungsebene 5',
-            '6 — Karton / Verpackungsebene 6',
-            '7 — Karton / Verpackungsebene 7',
-            '8 — Karton / Verpackungsebene 8'
+            '0: Basiseinheit (gleiche PZ)',
+            '1: Karton / Verpackungsebene 1',
+            '2: Karton / Verpackungsebene 2',
+            '3: Karton / Verpackungsebene 3',
+            '4: Karton / Verpackungsebene 4',
+            '5: Karton / Verpackungsebene 5',
+            '6: Karton / Verpackungsebene 6',
+            '7: Karton / Verpackungsebene 7',
+            '8: Karton / Verpackungsebene 8'
         ],
         refAria: 'Referenztabelle für GS1-Schlüssellängen und Gewichte',
         refHeaders: ['GS1-Schlüssel', 'Gesamtlänge', 'Nutzziffern', 'Gewicht Pos. 1', 'Haupteinsatz'],
@@ -967,7 +967,7 @@ const LOCALES = {
             ['GTIN-14 (ITF-14)', '14', '13', '×3', 'Kartons, Umverpackungen & Handelseinheiten'],
             ['SSCC-18 (NVE)', '18', '17', '×3', 'Logistikpaletten & GS1-128-Etiketten']
         ],
-        faqHeading: '5. Häufige Fragen — GS1 Prüfziffer & GTIN-Konvertierung',
+        faqHeading: '5. Häufige Fragen: GS1 Prüfziffer & GTIN-Konvertierung',
         faqs: [
             {
                 q: 'Wie berechnet man eine GS1 Prüfziffer für GTIN, EAN-13, UPC, GLN oder SSCC/NVE?',
@@ -991,8 +991,8 @@ const LOCALES = {
             },
             {
                 q: 'Kann man eine GTIN-14 oder EAN-13 wieder in einen 12-stelligen UPC-A umrechnen?',
-                aText: 'Ja — beginnt eine EAN-13 mit 0 oder eine GTIN-14 mit 00, liefert das Entfernen der führenden Nullen den exakten 12-stelligen UPC-A mit identischer Prüfziffer. Beginnt eine GTIN-14 mit einem Indikator 1 bis 8 gefolgt von 0, entfernen Sie die ersten beiden Ziffern und berechnen die Prüfziffer für die 11 Nutzziffern neu.',
-                aHtml: 'Ja — beginnt eine EAN-13 mit <code>0</code> oder eine GTIN-14 mit <code>00</code>, liefert das Entfernen der führenden Nullen den exakten 12-stelligen UPC-A mit identischer Prüfziffer. Beginnt eine GTIN-14 mit einem Indikator <code>1</code>–<code>8</code> gefolgt von <code>0</code>, entfernen Sie die ersten beiden Ziffern und berechnen die Prüfziffer für die 11 Nutzziffern neu.'
+                aText: 'Ja: beginnt eine EAN-13 mit 0 oder eine GTIN-14 mit 00, liefert das Entfernen der führenden Nullen den exakten 12-stelligen UPC-A mit identischer Prüfziffer. Beginnt eine GTIN-14 mit einem Indikator 1 bis 8 gefolgt von 0, entfernen Sie die ersten beiden Ziffern und berechnen die Prüfziffer für die 11 Nutzziffern neu.',
+                aHtml: 'Ja: beginnt eine EAN-13 mit <code>0</code> oder eine GTIN-14 mit <code>00</code>, liefert das Entfernen der führenden Nullen den exakten 12-stelligen UPC-A mit identischer Prüfziffer. Beginnt eine GTIN-14 mit einem Indikator <code>1</code>–<code>8</code> gefolgt von <code>0</code>, entfernen Sie die ersten beiden Ziffern und berechnen die Prüfziffer für die 11 Nutzziffern neu.'
             }
         ],
         footerGuide: 'GS1-Leitfaden',
@@ -1012,7 +1012,7 @@ const LOCALES = {
             s2: '<strong>Gruppen-Abkürzung:</strong> Summe aller <strong style="color:var(--primary);">×3-Ziffern</strong> ({sum3d}) × 3 = <strong>{sum3t}</strong>, plus alle <strong style="color:var(--cyan);">×1-Ziffern</strong> = <strong>{sum1t}</strong> → Gewichtete Gesamtsumme = <strong>{sum}</strong>.',
             s3Quiz: '<strong>Modulo-10-Sprung:</strong> Bestimmen Sie die kleinste Ziffer (0–9), die Ihre gewichtete Summe auf ein Vielfaches von 10 ergänzt.',
             s3Show: '<strong>Sprung zum nächsten Vielfachen von 10:</strong> Ab <strong>{sum}</strong> ist das nächsthöhere oder gleiche Vielfache von 10 genau <strong>{next10}</strong>. Differenz: <code>{next10} − {sum} = </code><strong style="color:var(--success);">{cd}</strong>{exact}',
-            s3Exact: ' (bereits ein Vielfaches von 10 — Prüfziffer ist 0!)',
+            s3Exact: ' (bereits ein Vielfaches von 10: Prüfziffer ist 0!)',
             s4: '<strong>Prüfen &amp; Fehler abfangen:</strong> Mit angehängter Prüfziffer <strong>{cd}</strong> (Gewicht ×1) ergibt der volle Code <strong>{next10}</strong> (<code>{next10} mod 10 = 0</code>). Testen Sie unten den violetten <strong>Fehlererkennungstest</strong> für Tippfehler oder Zahlendreher!',
             tileTitle: 'Position P{p} (#{rtl} von rechts): {d} × {w} = {prod}',
             cdTileTitle: 'Abschließende GS1-Prüfziffer (Gewicht ×1 bei Vollprüfung)',
@@ -1025,10 +1025,10 @@ const LOCALES = {
             even: 'gerade',
             quizHintHidden: 'Hinweis im Quiz-Modus ausgeblendet',
             shareSum: '{share} % der gewichteten Summe ({sum})',
-            b3Hide: 'Ziffern: ({list}) — addieren, dann mit <strong>3</strong> multiplizieren',
-            b1Hide: 'Ziffern: ({list}) — direkt addieren (<strong>×1</strong>)',
+            b3Hide: 'Ziffern: ({list}): addieren, dann mit <strong>3</strong> multiplizieren',
+            b1Hide: 'Ziffern: ({list}): direkt addieren (<strong>×1</strong>)',
             gaugeQuizEq: 'Lösen Sie das Quiz oben, um den Modulo-10-Sprung anzuzeigen!',
-            gaugeQuizSvg: 'Quiz-Modus — Zahlenstrahl bis zur Antwort ausgeblendet',
+            gaugeQuizSvg: 'Quiz-Modus: Zahlenstrahl bis zur Antwort ausgeblendet',
             gaugeEq: '{target} − {sum} = {cd}  (Prüfziffer)',
             gaugePlus: '+{cd} (Prüfziffer)',
             gaugeZero: 'Bereits Vielfaches von 10 → PZ = 0',
@@ -1042,8 +1042,8 @@ const LOCALES = {
             typoChanged: 'P{p} geändert von <strong>{orig}</strong> → <strong style="color:var(--danger);">{mut}</strong>',
             typoSwapped: 'P{p1} &amp; P{p2} vertauscht: <strong>{a}{b}</strong> → <strong style="color:var(--danger);">{b}{a}</strong>',
             typoCaught: '<span style="color:#fca5a5;font-weight:700;">✗ FEHLER SOFORT ERKANNT!</span> {desc}.<br>Neue gewichtete Summe ({newSum}) + ursprüngliche Prüfziffer ({cd}) = <strong>{tot}</strong> → <code>{tot} mod 10 = {rem} ≠ 0</code>. Scanner weist den fehlerhaften Code ab!',
-            typoBlind: '<span style="color:var(--primary);font-weight:700;">⚠ SELTENER GRENZFALL ENTDECKT!</span> {desc}. Da |a − b| = 5 gilt <code>5 × (3 − 1) = 10</code>, sodass mod 10 unverändert bleibt — der klassische mathematische Sonderfall von Modulo 10!',
-            typoDefault: 'Testen Sie, wie Scanner Eingabefehler abfangen: Klicken Sie oben auf eine Simulation, um eine Ziffer zu ändern oder zwei Nachbarziffern zu vertauschen — die Modulo-10-Prüfsumme schlägt sofort an.',
+            typoBlind: '<span style="color:var(--primary);font-weight:700;">⚠ SELTENER GRENZFALL ENTDECKT!</span> {desc}. Da |a − b| = 5 gilt <code>5 × (3 − 1) = 10</code>, sodass mod 10 unverändert bleibt: der klassische mathematische Sonderfall von Modulo 10!',
+            typoDefault: 'Testen Sie, wie Scanner Eingabefehler abfangen: Klicken Sie oben auf eine Simulation, um eine Ziffer zu ändern oder zwei Nachbarziffern zu vertauschen: die Modulo-10-Prüfsumme schlägt sofort an.',
             quizStreakLbl: 'Serie',
             quizWin: '<span style="color:var(--success);font-weight:700;">✓ Volltreffer!</span> Gewichtete Summe = <strong>{sum}</strong> → nächstes Vielfaches von 10 ist <strong>{next10}</strong> → <strong>{next10} − {sum} = {cd}</strong>.',
             quizLose: '<span style="color:#fca5a5;">✗ Nicht {guess}.</span> Tipp: Klicken Sie auf <strong>Hinweis</strong> für die ×3- und ×1-Zwischensummen und bestimmen Sie den Abstand zum nächsten Zehner.',
@@ -1080,7 +1080,7 @@ const LOCALES = {
         schemaHowToDesc: 'Visuele stap-voor-stap uitleg van de officiële GS1 Modulo 10 controlecijferberekening voor GTIN, EAN-13, UPC-A, GLN en SSCC.',
         howToSteps: [
             { name: 'Wisselende weging van rechts naar links toekennen', text: 'Begin bij het meest rechtse basiscijfer (direct vóór het controlecijfer) en ken van rechts naar links afwisselend de weegfactoren 3 en 1 toe.' },
-            { name: 'Vermenigvuldigen en optellen', text: 'Vermenigvuldig elk cijfer met zijn weegfactor (3 of 1) en tel alle uitkomsten op — of tel eerst alle ×3-cijfers op, vermenigvuldig dat subtotaal met 3 en tel de ×1-cijfers erbij op.' },
+            { name: 'Vermenigvuldigen en optellen', text: 'Vermenigvuldig elk cijfer met zijn weegfactor (3 of 1) en tel alle uitkomsten op: of tel eerst alle ×3-cijfers op, vermenigvuldig dat subtotaal met 3 en tel de ×1-cijfers erbij op.' },
             { name: 'Verschil tot het volgende tienvoud bepalen', text: 'Trek de gewogen som af van het gelijke of eerstvolgende veelvoud van 10: Controlecijfer = (10 - (Som % 10)) % 10.' }
         ],
         h1Pre: 'GS1 ',
@@ -1110,7 +1110,7 @@ const LOCALES = {
         btnStudio: 'Barcode / Palletlabel maken',
         btnCopy: 'Volledige code kopiëren',
         btnCopied: 'Gekopieerd!',
-        quizTitle: '🧠 Oefenuitdaging — Bereken zelf het controlecijfer!',
+        quizTitle: '🧠 Oefenuitdaging: Bereken zelf het controlecijfer!',
         quizStreak: 'Reeks',
         quizIntro: 'Gebruik de <strong>×3</strong>- (amber) en <strong>×1</strong>-tegels (cyaan) hieronder, bepaal de sprong naar het volgende tienvoud en klik op je antwoord:',
         btnHint: 'Hint',
@@ -1126,11 +1126,11 @@ const LOCALES = {
         b1Head: '● ×1-WEEGGROEP (EVEN VANAF RECHTS)',
         gaugeTitle: 'Visuele Modulo 10-sprong naar het volgende veelvoud van 10',
         gaugeAria: 'Modulo 10 getallenlijn met afstand van de gewogen som tot het volgende tienvoud',
-        typoTitle: '🧪 Waarom controlecijfers onmisbaar zijn — Interactieve foutdetectietest',
+        typoTitle: '🧪 Waarom controlecijfers onmisbaar zijn: Interactieve foutdetectietest',
         typoSingle: 'Simuleer 1 typefout',
         typoSwap: 'Simuleer cijferwissel',
         typoReset: 'Herstellen',
-        typoDefault: 'Zie hoe scanners menselijke fouten onderscheppen: klik hierboven om één cijfer te wijzigen of twee aangrenzende cijfers om te wisselen — de Modulo 10-controle slaat direct aan.',
+        typoDefault: 'Zie hoe scanners menselijke fouten onderscheppen: klik hierboven om één cijfer te wijzigen of twee aangrenzende cijfers om te wisselen: de Modulo 10-controle slaat direct aan.',
         classicSummary: 'Klassieke rekentabel tonen (P1..Pn)',
         ctaTitle: 'Genereer GS1-128 & 2D QR-barcodes, Zebra ZPL of complete palletlabels',
         ctaDesc: 'Exporteer losse SSCC-barcodes (<code>SVG</code>, <code>300 DPI PNG</code>, <code>ZPL-II</code>) of volledige GS1-palletlabels (A5 / 4×6") in de Web Studio of via onze Cloud REST API (25 gratis labels inbegrepen · Pro-pakketten vanaf 5 €).',
@@ -1156,15 +1156,15 @@ const LOCALES = {
         convPlaceholder: 'Plak een UPC-A, EAN-13 of GTIN-14 code...',
         convIndLabel: 'GTIN-14 Indicator:',
         convIndOptions: [
-            '0 — Basiseenheid (zelfde CC)',
-            '1 — Doos / Verpakkingsniveau 1',
-            '2 — Doos / Verpakkingsniveau 2',
-            '3 — Doos / Verpakkingsniveau 3',
-            '4 — Doos / Verpakkingsniveau 4',
-            '5 — Doos / Verpakkingsniveau 5',
-            '6 — Doos / Verpakkingsniveau 6',
-            '7 — Doos / Verpakkingsniveau 7',
-            '8 — Doos / Verpakkingsniveau 8'
+            '0: Basiseenheid (zelfde CC)',
+            '1: Doos / Verpakkingsniveau 1',
+            '2: Doos / Verpakkingsniveau 2',
+            '3: Doos / Verpakkingsniveau 3',
+            '4: Doos / Verpakkingsniveau 4',
+            '5: Doos / Verpakkingsniveau 5',
+            '6: Doos / Verpakkingsniveau 6',
+            '7: Doos / Verpakkingsniveau 7',
+            '8: Doos / Verpakkingsniveau 8'
         ],
         refAria: 'Referentietabel met lengtes en weging van GS1-sleutels',
         refHeaders: ['GS1-sleutel', 'Totaal cijfers', 'Basiscijfers', 'Weging Pos. 1', 'Hoofdgebruik'],
@@ -1176,7 +1176,7 @@ const LOCALES = {
             ['GTIN-14 (ITF-14)', '14', '13', '×3', 'Omdozen, kratten & handelseenheden'],
             ['SSCC-18', '18', '17', '×3', 'Logistieke pallets & GS1-128-labels']
         ],
-        faqHeading: '5. Veelgestelde vragen — GS1 Controlecijfer & GTIN-conversie',
+        faqHeading: '5. Veelgestelde vragen: GS1 Controlecijfer & GTIN-conversie',
         faqs: [
             {
                 q: 'Hoe bereken je een GS1 controlecijfer voor GTIN, EAN-13, UPC, GLN of SSCC?',
@@ -1234,10 +1234,10 @@ const LOCALES = {
             even: 'even',
             quizHintHidden: 'Hint verborgen in quizmodus',
             shareSum: '{share}% van de gewogen som ({sum})',
-            b3Hide: 'Cijfers: ({list}) — tel ze op en vermenigvuldig met <strong>3</strong>',
-            b1Hide: 'Cijfers: ({list}) — tel ze direct op (<strong>×1</strong>)',
+            b3Hide: 'Cijfers: ({list}): tel ze op en vermenigvuldig met <strong>3</strong>',
+            b1Hide: 'Cijfers: ({list}): tel ze direct op (<strong>×1</strong>)',
             gaugeQuizEq: 'Los de quiz hierboven op om de Modulo 10-sprong te tonen!',
-            gaugeQuizSvg: 'Quizmodus — Getallenlijn verborgen tot je een antwoord kiest',
+            gaugeQuizSvg: 'Quizmodus: Getallenlijn verborgen tot je een antwoord kiest',
             gaugeEq: '{target} − {sum} = {cd}  (Controlecijfer)',
             gaugePlus: '+{cd} (Controlecijfer)',
             gaugeZero: 'Al een tienvoud → CC = 0',
@@ -1251,8 +1251,8 @@ const LOCALES = {
             typoChanged: 'P{p} gewijzigd van <strong>{orig}</strong> → <strong style="color:var(--danger);">{mut}</strong>',
             typoSwapped: 'P{p1} &amp; P{p2} verwisseld: <strong>{a}{b}</strong> → <strong style="color:var(--danger);">{b}{a}</strong>',
             typoCaught: '<span style="color:#fca5a5;font-weight:700;">✗ FOUT DIRECT ONDERSCHEPT!</span> {desc}.<br>Nieuwe gewogen som ({newSum}) + oorspronkelijk controlecijfer ({cd}) = <strong>{tot}</strong> → <code>{tot} mod 10 = {rem} ≠ 0</code>. Scanner weigert de foutieve code!',
-            typoBlind: '<span style="color:var(--primary);font-weight:700;">⚠ ZELDZAAM RANDGEVAL GEVONDEN!</span> {desc}. Omdat |a − b| = 5 geldt <code>5 × (3 − 1) = 10</code>, waardoor mod 10 gelijk blijft — de bekende wiskundige uitzondering van Modulo 10!',
-            typoDefault: 'Zie hoe scanners menselijke fouten onderscheppen: klik hierboven om één cijfer te wijzigen of twee aangrenzende cijfers om te wisselen — de Modulo 10-controle slaat direct aan.',
+            typoBlind: '<span style="color:var(--primary);font-weight:700;">⚠ ZELDZAAM RANDGEVAL GEVONDEN!</span> {desc}. Omdat |a − b| = 5 geldt <code>5 × (3 − 1) = 10</code>, waardoor mod 10 gelijk blijft: de bekende wiskundige uitzondering van Modulo 10!',
+            typoDefault: 'Zie hoe scanners menselijke fouten onderscheppen: klik hierboven om één cijfer te wijzigen of twee aangrenzende cijfers om te wisselen: de Modulo 10-controle slaat direct aan.',
             quizStreakLbl: 'Reeks',
             quizWin: '<span style="color:var(--success);font-weight:700;">✓ Precies goed!</span> Gewogen som = <strong>{sum}</strong> → volgend tienvoud is <strong>{next10}</strong> → <strong>{next10} − {sum} = {cd}</strong>.',
             quizLose: '<span style="color:#fca5a5;">✗ Niet {guess}.</span> Tip: klik op <strong>Hint</strong> om de ×3- en ×1-subtotalen te tonen en bepaal het verschil tot het volgende tienvoud.',
@@ -1483,7 +1483,7 @@ ${typeButtons}
 
             <div class="calc-input-box">
                 <label>
-                    <span id="type-label">${t.types.sscc.label} — ${t.inputExcl}</span>
+                    <span id="type-label">${t.types.sscc.label}: ${t.inputExcl}</span>
                     <span id="len-label" style="color:var(--primary);">17 ${t.digitsUnit}</span>
                 </label>
                 <div class="input-row">
@@ -1746,7 +1746,7 @@ function setType(btnEl, type, reqLen, typeName, sampleVal) {
     document.querySelectorAll('.type-btn').forEach(btn => btn.classList.remove('active'));
     if (btnEl) btnEl.classList.add('active');
 
-    document.getElementById('type-label').textContent = typeName + ' — ' + I18N.excl;
+    document.getElementById('type-label').textContent = typeName + ': ' + I18N.excl;
     document.getElementById('len-label').textContent = reqLen + ' ' + I18N.digits;
     document.getElementById('calc-input').value = sampleVal;
     focusedIndex = null;

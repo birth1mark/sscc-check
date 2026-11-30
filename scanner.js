@@ -137,7 +137,7 @@ async function startScanner() {
                 beep();
                 triggerScanVisualFlash();
 
-                setStatus(`✓ Scanned #${sessionScanCount}: (00) …${sscc.slice(-8)} — Point at next pallet`);
+                setStatus(`✓ Scanned #${sessionScanCount}: (00) …${sscc.slice(-8)}, Point at next pallet`);
 
                 if (typeof process === 'function') process(true);
                 if (typeof showToast === 'function') {

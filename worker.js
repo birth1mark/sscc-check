@@ -1,6 +1,6 @@
 /**
- * SSCCAPI — REST API
- * Cloudflare Worker — v1.2.2
+ * SSCCAPI: REST API
+ * Cloudflare Worker: v1.2.2
  *
  * Fusão da versão 1.2.0 com os patches de segurança 1.0.1.
  *
@@ -16,7 +16,7 @@
  * ─── Mudanças desde v1.2.1 ───────────────────────────────────────────────────
  *   • Prefixos 200-299, 758, 950-952, 977-984, 990-999 com entrada própria
  *     (deixam de aparecer como "Unknown" / "❓"). Range 759 = Venezuela, preservado.
- *   • NON_COUNTRY_RANGES removido — uma única fonte de verdade (GS1_COUNTRIES).
+ *   • NON_COUNTRY_RANGES removido, uma única fonte de verdade (GS1_COUNTRIES).
  *   • Endpoint /robots.txt dedicado (antes caía no default e devolvia JSON).
  *   • console.error no catch global para visibilidade em CF Workers Logs.
  * ─────────────────────────────────────────────────────────────────────────────
@@ -552,17 +552,17 @@ async function handleExtract(request) {
         return error('Could not read request body');
     }
 
-    // Revalidação após leitura — Content-Length pode mentir.
+    // Revalidação após leitura: Content-Length pode mentir.
     if (text.length > MAX_BODY_BYTES) {
         return error(`Payload too large: max ${MAX_BODY_BYTES} bytes`, 413);
     }
 
     if (!text || !text.trim()) {
-        return error('Empty body — send the file content as plain text in the request body');
+        return error('Empty body: send the file content as plain text in the request body');
     }
 
     if (looksBinary(text)) {
-        return error('Binary content detected — send EDIFACT/XML/CSV/TXT as plain text', 415);
+        return error('Binary content detected: send EDIFACT/XML/CSV/TXT as plain text', 415);
     }
 
     const { format, results } = parseText(text);
@@ -593,7 +593,7 @@ export default {
             const rateLimited = await checkRateLimit(request, env);
             if (rateLimited) return rateLimited;
 
-            // POST /extract — único endpoint POST.
+            // POST /extract: único endpoint POST.
             if (request.method === 'POST') {
                 if (url.pathname === '/extract') return handleExtract(request);
                 return error('Method not allowed. Use GET (or POST for /extract).', 405);

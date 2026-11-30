@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!dot) return;
         if (navigator.onLine) {
             dot.style.background = 'var(--success)';
-            dot.title = 'Online — PWA ready';
+            dot.title = 'Online: PWA ready';
         } else {
             dot.style.background = '#f59e0b';
             dot.title = 'Offline Mode Active (Local cache)';

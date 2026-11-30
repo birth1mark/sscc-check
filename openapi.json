@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "SSCCAPI — Validation, EDI & GS1 Pallet Label API",
+    "title": "SSCCAPI: Validation, EDI & GS1 Pallet Label API",
     "version": "5.11.0",
     "description": "High-performance Cloudflare Edge REST API for Serial Shipping Container Code (SSCC-18) validation,\ncheck digit calculation (GS1 Modulo 10), range expansion, country/company prefix lookup,\nmulti-format file extraction (UN/EDIFACT, SAP IDoc, XML, CSV, TXT), and Dual 1D GS1-128 + 2D QR\nDigital Link pallet labels & Zebra ZPL-II generation.\n",
     "contact": {
@@ -17,15 +17,15 @@
   "servers": [
     {
       "url": "https://ssccapi.com",
-      "description": "Primary Unified Edge API — Validation, EDI Extraction, Barcodes, ZPL & Pallet Labels"
+      "description": "Primary Unified Edge API: Validation, EDI Extraction, Barcodes, ZPL & Pallet Labels"
     },
     {
       "url": "https://sscc-labels.birth1mark.workers.dev",
-      "description": "Direct Edge Mirror — Pallet Labels, ZPL & 2D QR Digital Link API"
+      "description": "Direct Edge Mirror: Pallet Labels, ZPL & 2D QR Digital Link API"
     },
     {
       "url": "https://sscc.birth1mark.workers.dev",
-      "description": "Direct Edge Mirror — Free Validation & EDI Extraction API"
+      "description": "Direct Edge Mirror: Free Validation & EDI Extraction API"
     }
   ],
   "paths": {

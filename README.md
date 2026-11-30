@@ -1,4 +1,4 @@
-# 📦 SSCCAPI — GS1-128 & 2D QR Barcode Generator, ZPL Pallet Label Studio & REST API
+# 📦 SSCCAPI | GS1-128 & 2D QR Barcode Generator, ZPL Pallet Label Studio & REST API
 
 **Enterprise-grade SSCC-18 validator, standalone GS1-128 & 2D QR Digital Link barcode generator (`SVG`, `300 DPI PNG`, `Zebra ZPL-II`), A5/4×6" pallet label studio, EDIFACT/SAP IDoc extractor, and Cloudflare Edge REST API.**
 
@@ -26,7 +26,7 @@
 | 🖼️ **4 Industrial Output Formats** | Export as **Print / Vector PDF**, **Zebra ZPL-II (`.zpl`)** (`^BCN` + `^BQN`), **Pure Vector (`.svg`)**, or **High-Resolution 300 DPI (`.png`)** |
 | 📦 **Multi-AI Trade Item Barcodes** | Optional secondary GS1-128 barcode & Digital Link enrichment for **Content GTIN (`AI 02`)**, **Best Before (`AI 15`)**, **Count (`AI 37`)**, and **Batch/Lot (`AI 10`)** |
 | ✅ **Instant SSCC-18 Validation & Auto-Fix** | Real-time Modulo 10 validation, **Duplicate SSCC detection (`DUP ×N`)**, and **1-click invalid check digit auto-fixer (`🔧 Fix → X`)** |
-| 📂 **EDIFACT & SAP IDoc Extraction** | Drag-and-drop any **UN/EDIFACT** (`GIN+BJ`, `RFF+SI`), **SAP IDoc** (`E1EDL44` / `EXIDV`), **XML**, or **CSV** file — 100% client-side |
+| 📂 **EDIFACT & SAP IDoc Extraction** | Drag-and-drop any **UN/EDIFACT** (`GIN+BJ`, `RFF+SI`), **SAP IDoc** (`E1EDL44` / `EXIDV`), **XML**, or **CSV** file: 100% client-side |
 | 📷 **Continuous Batch Camera & Laser Wedge** | Scan pallet after pallet continuously via smartphone camera (ZXing) or USB/Bluetooth HID hardware laser scanners |
 | 🔌 **Dual Cloudflare Edge REST APIs** | **Server 1 (`sscc.birth1mark.workers.dev`)** for free validation/extraction + **Server 2 (`sscc-labels.birth1mark.workers.dev`)** for high-volume ZPL, SVG & 2D QR generation |
 
@@ -93,7 +93,7 @@ curl -s -X POST "https://ssccapi.com/v1/labels" \
 
 ## 📖 Technical Guide
 
-Complete guide to SSCC validation — structure, check digit algorithm, JavaScript implementation and EDIFACT parsing:
+Complete guide to SSCC validation: structure, check digit algorithm, JavaScript implementation and EDIFACT parsing:
 
 🔗 **[ssccapi.com/guide](https://ssccapi.com/guide)**
 
@@ -103,7 +103,7 @@ Complete guide to SSCC validation — structure, check digit algorithm, JavaScri
 
 ```
 sscc-check/
-├── index.html            # App shell — HTML + CSS, zero inline JS
+├── index.html            # App shell: HTML + CSS, zero inline JS
 ├── app.js                # SSCC logic: validation, generation, range expansion, UX
 ├── scanner.js            # Camera: ZXing engine, device selection, debounce, beep
 ├── parser.js             # File parser: EDIFACT, IDoc SAP, XML, CSV, generic
@@ -125,11 +125,11 @@ sscc-check/
 
 | Input | Action |
 |---|---|
-| `35601234560000001` | 17 digits — generate check digit |
-| `356012345600000016` | 18 digits — validate |
-| `(00)356012345600000016` | With AI prefix — validate |
-| `356012345600000016-356012345600000050` | Range — generate all SSCCs |
-| EDIFACT / IDoc / XML / CSV / TXT file | Upload — extract and validate all SSCCs |
+| `35601234560000001` | 17 digits: generate check digit |
+| `356012345600000016` | 18 digits: validate |
+| `(00)356012345600000016` | With AI prefix: validate |
+| `356012345600000016-356012345600000050` | Range: generate all SSCCs |
+| EDIFACT / IDoc / XML / CSV / TXT file | Upload: extract and validate all SSCCs |
 
 ---
 
@@ -144,20 +144,20 @@ Drop or browse any file to extract all SSCCs automatically:
 | **XML** | `<?xml` header | Known logistics tags + regex fallback |
 | **CSV / TXT** | Generic fallback | Regex scan for 17/18/20-digit patterns |
 
-Everything runs **100% client-side** — no file is ever uploaded to a server.
+Everything runs **100% client-side**, no file is ever uploaded to a server.
 
 ---
 
 ## 🛠 Tech Stack
 
-- **GS1-128 Vector Engine** — Native client-side SVG Code 128 Subset C with FNC1 start pattern + Zebra ZPL-II generator
-- **Vanilla JS** — no frameworks, no build step
-- **[ZXing](https://github.com/zxing-js/library)** — Code 128 / GS1-128 barcode scanning
-- **[Lucide Icons](https://lucide.dev)** — lightweight SVG icon set
-- **Web Audio API** — scan beep, no external audio files
-- **PWA** — manifest + service worker for offline support and home screen install
-- **Cloudflare Workers** — REST API runtime
-- **GS1 General Specifications 2025** — check digit algorithm and prefix table
+- **GS1-128 Vector Engine**: Native client-side SVG Code 128 Subset C with FNC1 start pattern + Zebra ZPL-II generator
+- **Vanilla JS**, no frameworks, no build step
+- **[ZXing](https://github.com/zxing-js/library)**: Code 128 / GS1-128 barcode scanning
+- **[Lucide Icons](https://lucide.dev)**: lightweight SVG icon set
+- **Web Audio API**: scan beep, no external audio files
+- **PWA**: manifest + service worker for offline support and home screen install
+- **Cloudflare Workers**: REST API runtime
+- **GS1 General Specifications 2025**: check digit algorithm and prefix table
 
 ---
 
@@ -169,11 +169,11 @@ Everything runs **100% client-side** — no file is ever uploaded to a server.
 | **v5.7.0** | Unified 2-tab workspace (Validate & Extract vs. Pallet Labels & ZPL Studio), real-time zero-click validation, interactive sample presets, GS1 anatomy legend & EDI file extraction feedback banner |
 | **v5.6.0** | Batch GS1 Pallet Label printing & multi-label ZPL export (A5, A6, 4x6" thermal), Universal GS1 Check Digit Calculator, Offline Session History, Laser Scanner Wedge listener & Serverless URL sharing |
 | **v5.5.5** | UI refinement, professional copy feedback, and GS1 label generator baseline |
-| **v5.5.3** | Free REST API on Cloudflare Workers — validate, generate, range, extract |
+| **v5.5.3** | Free REST API on Cloudflare Workers: validate, generate, range, extract |
 | **v5.5.2** | GS1 2025 prefix table, fixed-width ERP file support, binary file rejection |
-| **v5.5** | File upload — EDIFACT, IDoc, XML, CSV, TXT with smart format detection |
+| **v5.5** | File upload: EDIFACT, IDoc, XML, CSV, TXT with smart format detection |
 | **v5.4** | Copy per row, CSV export, beep on scan, Lucide icons |
-| **v5.3** | Range expansion — generate all SSCCs between two codes |
+| **v5.3** | Range expansion: generate all SSCCs between two codes |
 | **v5.2** | JS split into `app.js` / `scanner.js` / `parser.js`, PWA support |
 | **v5.1** | Fix GS1-128 AI `(00)` prefix extraction, debounce |
 | **v5.0** | Replaced QuaggaJS with ZXing for reliable scanning |
@@ -181,7 +181,9 @@ Everything runs **100% client-side** — no file is ever uploaded to a server.
 
 ---
 
-## ☕ Support
+## ☕ Author & Support
+
+Maintained by **[birth1mark](https://birth1mark.com/)** ([hi@birth1mark.com](mailto:hi@birth1mark.com) | [github.com/birth1mark](https://github.com/birth1mark)).
 
 If SSCCAPI saves you time or helps your logistics workflow, consider [buying me a coffee](https://donate.stripe.com/14AfZh8sC6bagMa0dte3e00). Contributions help maintain the project open-source, fast and ad-free!
 

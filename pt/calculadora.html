@@ -66,7 +66,7 @@
                 {
                     "@type": "HowToStep",
                     "name": "Multiplicar e somar os produtos",
-                    "text": "Multiplique cada dígito pelo respetivo peso (3 ou 1) e some todos os produtos — ou some primeiro todos os dígitos com peso ×3, multiplique o total por 3 e adicione a soma dos dígitos ×1."
+                    "text": "Multiplique cada dígito pelo respetivo peso (3 ou 1) e some todos os produtos, ou some primeiro todos os dígitos com peso ×3, multiplique o total por 3 e adicione a soma dos dígitos ×1."
                 },
                 {
                     "@type": "HowToStep",
@@ -116,7 +116,7 @@
                     "name": "É possível converter um GTIN-14 ou EAN-13 de volta para UPC-A (12 dígitos)?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Sim — sempre que um EAN-13 começa por 0 ou um GTIN-14 começa por 00, basta remover os zeros iniciais para recuperar o UPC-A de 12 dígitos com o mesmo dígito de controlo. Se o GTIN-14 começar por um indicador de 1 a 8 seguido de 0, remova os dois primeiros dígitos e recalcule o dígito de controlo sobre o corpo UPC de 11 dígitos."
+                        "text": "Sim: sempre que um EAN-13 começa por 0 ou um GTIN-14 começa por 00, basta remover os zeros iniciais para recuperar o UPC-A de 12 dígitos com o mesmo dígito de controlo. Se o GTIN-14 começar por um indicador de 1 a 8 seguido de 0, remova os dois primeiros dígitos e recalcule o dígito de controlo sobre o corpo UPC de 11 dígitos."
                     }
                 }
             ]
@@ -1207,7 +1207,7 @@
 
             <div class="calc-input-box">
                 <label>
-                    <span id="type-label">SSCC-18 (Paletes) — sem o dígito de controlo final:</span>
+                    <span id="type-label">SSCC-18 (Paletes): sem o dígito de controlo final:</span>
                     <span id="len-label" style="color:var(--primary);">17 dígitos</span>
                 </label>
                 <div class="input-row">
@@ -1252,7 +1252,7 @@
                 <!-- Practice Quiz Panel -->
                 <div id="quiz-box" class="quiz-box">
                     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-                        <span style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--success);">🧠 Desafio Prático — Calcule o Dígito de Controlo!</span>
+                        <span style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--success);">🧠 Desafio Prático: Calcule o Dígito de Controlo!</span>
                         <span id="quiz-streak" style="font-family:var(--font-mono);font-size:11px;color:var(--primary);font-weight:700;">Série: 0</span>
                     </div>
                     <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">Use os blocos <strong>×3</strong> (âmbar) e <strong>×1</strong> (ciano) abaixo, encontre a distância até ao múltiplo de 10 seguinte e selecione a sua resposta:</p>
@@ -1334,7 +1334,7 @@
                 <!-- Step 4: Interactive Error-Detection / Typo Simulator -->
                 <div class="typo-box" id="typo-box">
                     <div class="typo-head">
-                        <span class="typo-title">🧪 Porque Existem Dígitos de Controlo — Simulador de Deteção de Erros</span>
+                        <span class="typo-title">🧪 Porque Existem Dígitos de Controlo: Simulador de Deteção de Erros</span>
                         <div class="typo-actions">
                             <button type="button" class="typo-btn" onclick="simulateTypo('single')">Simular Erro de 1 Dígito</button>
                             <button type="button" class="typo-btn" onclick="simulateTypo('swap')">Simular Troca Adjacente</button>
@@ -1400,15 +1400,15 @@
                     <input type="text" id="conv-input" class="conv-input" inputmode="numeric" value="012345678905" placeholder="Cole um código UPC-A, EAN-13 ou GTIN-14..." oninput="updateGtinConverter()">
                     <label for="conv-ind" style="font-family:var(--font-mono);font-size:11.5px;color:var(--text-muted);">Indicador GTIN-14:</label>
                     <select id="conv-ind" class="conv-select" onchange="updateGtinConverter()">
-                        <option value="0" selected>0 — Unidade base (mesmo DC)</option>
-                        <option value="1">1 — Caixa / Embalagem Nível 1</option>
-                        <option value="2">2 — Caixa / Embalagem Nível 2</option>
-                        <option value="3">3 — Caixa / Embalagem Nível 3</option>
-                        <option value="4">4 — Caixa / Embalagem Nível 4</option>
-                        <option value="5">5 — Caixa / Embalagem Nível 5</option>
-                        <option value="6">6 — Caixa / Embalagem Nível 6</option>
-                        <option value="7">7 — Caixa / Embalagem Nível 7</option>
-                        <option value="8">8 — Caixa / Embalagem Nível 8</option>
+                        <option value="0" selected>0: Unidade base (mesmo DC)</option>
+                        <option value="1">1: Caixa / Embalagem Nível 1</option>
+                        <option value="2">2: Caixa / Embalagem Nível 2</option>
+                        <option value="3">3: Caixa / Embalagem Nível 3</option>
+                        <option value="4">4: Caixa / Embalagem Nível 4</option>
+                        <option value="5">5: Caixa / Embalagem Nível 5</option>
+                        <option value="6">6: Caixa / Embalagem Nível 6</option>
+                        <option value="7">7: Caixa / Embalagem Nível 7</option>
+                        <option value="8">8: Caixa / Embalagem Nível 8</option>
                     </select>
                 </div>
                 <div class="conv-grid" id="conv-results"></div>
@@ -1431,7 +1431,7 @@
             </section>
 
             <section class="faq-list" aria-labelledby="faq-heading">
-                <h2 id="faq-heading" style="margin-bottom:4px;">5. Perguntas Frequentes — Dígito de Controlo GS1 e Conversão GTIN</h2>
+                <h2 id="faq-heading" style="margin-bottom:4px;">5. Perguntas Frequentes: Dígito de Controlo GS1 e Conversão GTIN</h2>
                 <details class="faq-item" open>
                     <summary>Como se calcula o dígito de controlo (dígito verificador) GS1 para GTIN, EAN, UPC, GLN ou SSCC?</summary>
                     <p>A partir do dígito mais à direita antes do dígito de controlo, atribua pesos alternados de <strong>3</strong> e <strong>1</strong> avançando para a esquerda. Some todos os produtos ponderados e determine a distância até ao múltiplo de 10 seguinte através da fórmula <code>DC = (10 − (Soma mod 10)) mod 10</code>.</p>
@@ -1450,7 +1450,7 @@
                 </details>
                 <details class="faq-item">
                     <summary>É possível converter um GTIN-14 ou EAN-13 de volta para UPC-A (12 dígitos)?</summary>
-                    <p>Sim — sempre que um EAN-13 começa por <code>0</code> ou um GTIN-14 começa por <code>00</code>, basta remover os zeros iniciais para recuperar o UPC-A de 12 dígitos com o mesmo dígito de controlo. Se o GTIN-14 começar por um indicador de <code>1</code> a <code>8</code> seguido de <code>0</code>, remova os dois primeiros dígitos e recalcule o dígito de controlo sobre o corpo UPC de 11 dígitos.</p>
+                    <p>Sim: sempre que um EAN-13 começa por <code>0</code> ou um GTIN-14 começa por <code>00</code>, basta remover os zeros iniciais para recuperar o UPC-A de 12 dígitos com o mesmo dígito de controlo. Se o GTIN-14 começar por um indicador de <code>1</code> a <code>8</code> seguido de <code>0</code>, remova os dois primeiros dígitos e recalcule o dígito de controlo sobre o corpo UPC de 11 dígitos.</p>
                 </details>
             </section>
         </article>
@@ -1473,7 +1473,7 @@
 
 <script src="https://unpkg.com/lucide@0.453.0/dist/umd/lucide.min.js"></script>
 <script>
-const I18N = {"excl":"sem o dígito de controlo final:","digits":"dígitos","lenNote":"Nota: introduziu {len} dígitos (o corpo padrão de {type} tem {exp} dígitos).","badge0":"VISÃO GERAL","badge1":"PASSO 1 / 4","badge2":"PASSO 2 / 4","badge3":"PASSO 3 / 4","badge4":"PASSO 4 / 4","s0Quiz":"<strong>Quiz Ativo:</strong> Os pesos alternam entre <strong>×3</strong> (âmbar) e <strong>×1</strong> (ciano) da direita para a esquerda. Some os produtos e encontre quanto falta até ao múltiplo de 10 seguinte!","s0Show":"<strong>Demonstração Completa:</strong> Multiplique cada dígito da direita para a esquerda por pesos alternados <strong>×3</strong> e <strong>×1</strong> → soma ponderada = <strong>{sum}</strong> → distância até ao múltiplo de 10 seguinte (<strong>{next10}</strong>) resulta no dígito de controlo <strong style=\"color:var(--success);\">{cd}</strong>.","s1":"<strong>Atribuir Pesos da Direita para a Esquerda (←):</strong> Comece no último dígito do corpo <strong>P{n}</strong> com <strong style=\"color:var(--primary);\">×3</strong>, alternando depois <strong style=\"color:var(--cyan);\">×1</strong>, <strong style=\"color:var(--primary);\">×3</strong>… É por isso que o mesmo algoritmo funciona em chaves GS1 de 8, 12, 13, 14 e 18 dígitos!","s2":"<strong>Atalho de Agrupamento:</strong> Soma dos dígitos <strong style=\"color:var(--primary);\">×3</strong> ({sum3d}) × 3 = <strong>{sum3t}</strong>, mais a soma dos dígitos <strong style=\"color:var(--cyan);\">×1</strong> = <strong>{sum1t}</strong> → Soma Ponderada Total = <strong>{sum}</strong>.","s3Quiz":"<strong>Salto Módulo 10:</strong> Calcule a soma ponderada e encontre o menor dígito (0–9) necessário para atingir um múltiplo de 10.","s3Show":"<strong>Salto para o Múltiplo de 10 Seguinte:</strong> A partir de <strong>{sum}</strong>, o múltiplo de 10 igual ou superior mais próximo é <strong>{next10}</strong>. Subtraia: <code>{next10} − {sum} = </code><strong style=\"color:var(--success);\">{cd}</strong>{exact}","s3Exact":" (já é múltiplo de 10, logo o dígito de controlo é 0!)","s4":"<strong>Validar e Detetar Erros:</strong> Com o dígito de controlo <strong>{cd}</strong> anexado (peso ×1), o código completo soma <strong>{next10}</strong> (<code>{next10} mod 10 = 0</code>). Experimente o <strong>Simulador de Erros</strong> a roxo abaixo para alterar um dígito ou trocar dois vizinhos!","tileTitle":"Posição P{p} (#{rtl} da direita): {d} × {w} = {prod}","cdTileTitle":"Dígito de Controlo GS1 final (peso ×1 na validação do código completo)","cdTileTop":"CONTROLO","cdTileShort":"DC","cdGuess":"descubra","inspTip":"<span><strong>Dica:</strong> Passe o cursor ou toque em qualquer dígito acima para inspecionar a posição, o peso e a contribuição para a soma.</span><span style=\"color:var(--cyan);\">Último dígito do corpo P{p} = <strong>{d} × 3 = {prod}</strong></span>","inspFocus":"<span>A inspecionar <strong>Posição P{p}</strong> (#{rtl} da direita → casa {parity}): dígito <strong>{d}</strong> × peso <strong style=\"color:{col};\">{w}</strong> = <strong>{prod}</strong></span><span style=\"color:var(--text-dim);\">{right}</span>","odd":"ímpar","even":"par","quizHintHidden":"Dica oculta em modo Quiz","shareSum":"{share}% da soma ponderada ({sum})","b3Hide":"Dígitos: ({list}) — some-os e multiplique por <strong>3</strong>","b1Hide":"Dígitos: ({list}) — some-os diretamente (<strong>×1</strong>)","gaugeQuizEq":"Resolva o quiz acima para revelar o salto Módulo 10!","gaugeQuizSvg":"Modo Quiz — Reta numérica oculta até responder ou revelar","gaugeEq":"{target} − {sum} = {cd}  (Dígito de Controlo)","gaugePlus":"+{cd} (Controlo)","gaugeZero":"Já é múltiplo de 10 → DC = 0","gaugeSum":"Soma={sum}","tblPos":"Pos","tblDig":"Dígito","tblW":"Peso (×)","tblProd":"Produto","play":"Demonstração","stop":"Parar","typoChanged":"Alterou P{p} de <strong>{orig}</strong> → <strong style=\"color:var(--danger);\">{mut}</strong>","typoSwapped":"Trocou P{p1} e P{p2}: <strong>{a}{b}</strong> → <strong style=\"color:var(--danger);\">{b}{a}</strong>","typoCaught":"<span style=\"color:#fca5a5;font-weight:700;\">✗ ERRO DETETADO DE IMEDIATO!</span> {desc}.<br>Nova soma ponderada ({newSum}) + dígito de controlo original ({cd}) = <strong>{tot}</strong> → <code>{tot} mod 10 = {rem} ≠ 0</code>. O leitor rejeita o código corrompido!","typoBlind":"<span style=\"color:var(--primary);font-weight:700;\">⚠ CASO RARO DETETADO!</span> {desc}. Como |a − b| = 5, <code>5 × (3 − 1) = 10</code>, mantendo o resto mod 10 inalterado — o clássico caso limite matemático do Módulo 10!","typoDefault":"Veja como os leitores óticos detetam erros humanos: clique num botão acima para alterar um dígito ou trocar dois dígitos vizinhos e observe o algoritmo Módulo 10 invalidar o código de imediato.","quizStreakLbl":"Série","quizWin":"<span style=\"color:var(--success);font-weight:700;\">✓ Exato!</span> Soma ponderada = <strong>{sum}</strong> → múltiplo de 10 seguinte é <strong>{next10}</strong> → <strong>{next10} − {sum} = {cd}</strong>.","quizLose":"<span style=\"color:#fca5a5;\">✗ Não é {guess}.</span> Dica: clique em <strong>Dica</strong> para revelar os subtotais ×3 e ×1 e calcule o que falta até ao múltiplo de 10 seguinte.","copyBtn":"Copiar Código Completo","copied":"Copiado!","convEmpty":"Introduza 11 a 14 dígitos (UPC-A, EAN-13 ou GTIN-14) para ver as conversões automáticas.","convNotUpc":"Fora do intervalo UPC-A","convUpcMeta":"12 dígitos · Retalho América do Norte","convNonUpcMeta":"Prefixo EAN ≠ 0 (prefixo fora do intervalo UPC)","convEanMeta":"13 dígitos · Código de retalho global","convG14Title":"GTIN-14 (Indicador {ind})","convG14Same":"Unidade base · dígito de controlo inalterado","convG14Recalc":"Caixa logística · dígito de controlo recalculado","convCopy":"Copiar","convInspect":"Inspecionar ↑","resLabelTop":"CÓDIGO COMPLETO VERIFICADO:","resLabelQuiz":"DESAFIO (DESCUBRA O ?):","prefix":"560","typeLabels":{"gtin12":"GTIN-12 / UPC-A","gtin13":"GTIN-13 / EAN-13","gtin14":"GTIN-14 (Caixas)"}};
+const I18N = {"excl":"sem o dígito de controlo final:","digits":"dígitos","lenNote":"Nota: introduziu {len} dígitos (o corpo padrão de {type} tem {exp} dígitos).","badge0":"VISÃO GERAL","badge1":"PASSO 1 / 4","badge2":"PASSO 2 / 4","badge3":"PASSO 3 / 4","badge4":"PASSO 4 / 4","s0Quiz":"<strong>Quiz Ativo:</strong> Os pesos alternam entre <strong>×3</strong> (âmbar) e <strong>×1</strong> (ciano) da direita para a esquerda. Some os produtos e encontre quanto falta até ao múltiplo de 10 seguinte!","s0Show":"<strong>Demonstração Completa:</strong> Multiplique cada dígito da direita para a esquerda por pesos alternados <strong>×3</strong> e <strong>×1</strong> → soma ponderada = <strong>{sum}</strong> → distância até ao múltiplo de 10 seguinte (<strong>{next10}</strong>) resulta no dígito de controlo <strong style=\"color:var(--success);\">{cd}</strong>.","s1":"<strong>Atribuir Pesos da Direita para a Esquerda (←):</strong> Comece no último dígito do corpo <strong>P{n}</strong> com <strong style=\"color:var(--primary);\">×3</strong>, alternando depois <strong style=\"color:var(--cyan);\">×1</strong>, <strong style=\"color:var(--primary);\">×3</strong>… É por isso que o mesmo algoritmo funciona em chaves GS1 de 8, 12, 13, 14 e 18 dígitos!","s2":"<strong>Atalho de Agrupamento:</strong> Soma dos dígitos <strong style=\"color:var(--primary);\">×3</strong> ({sum3d}) × 3 = <strong>{sum3t}</strong>, mais a soma dos dígitos <strong style=\"color:var(--cyan);\">×1</strong> = <strong>{sum1t}</strong> → Soma Ponderada Total = <strong>{sum}</strong>.","s3Quiz":"<strong>Salto Módulo 10:</strong> Calcule a soma ponderada e encontre o menor dígito (0–9) necessário para atingir um múltiplo de 10.","s3Show":"<strong>Salto para o Múltiplo de 10 Seguinte:</strong> A partir de <strong>{sum}</strong>, o múltiplo de 10 igual ou superior mais próximo é <strong>{next10}</strong>. Subtraia: <code>{next10} − {sum} = </code><strong style=\"color:var(--success);\">{cd}</strong>{exact}","s3Exact":" (já é múltiplo de 10, logo o dígito de controlo é 0!)","s4":"<strong>Validar e Detetar Erros:</strong> Com o dígito de controlo <strong>{cd}</strong> anexado (peso ×1), o código completo soma <strong>{next10}</strong> (<code>{next10} mod 10 = 0</code>). Experimente o <strong>Simulador de Erros</strong> a roxo abaixo para alterar um dígito ou trocar dois vizinhos!","tileTitle":"Posição P{p} (#{rtl} da direita): {d} × {w} = {prod}","cdTileTitle":"Dígito de Controlo GS1 final (peso ×1 na validação do código completo)","cdTileTop":"CONTROLO","cdTileShort":"DC","cdGuess":"descubra","inspTip":"<span><strong>Dica:</strong> Passe o cursor ou toque em qualquer dígito acima para inspecionar a posição, o peso e a contribuição para a soma.</span><span style=\"color:var(--cyan);\">Último dígito do corpo P{p} = <strong>{d} × 3 = {prod}</strong></span>","inspFocus":"<span>A inspecionar <strong>Posição P{p}</strong> (#{rtl} da direita → casa {parity}): dígito <strong>{d}</strong> × peso <strong style=\"color:{col};\">{w}</strong> = <strong>{prod}</strong></span><span style=\"color:var(--text-dim);\">{right}</span>","odd":"ímpar","even":"par","quizHintHidden":"Dica oculta em modo Quiz","shareSum":"{share}% da soma ponderada ({sum})","b3Hide":"Dígitos: ({list}): some-os e multiplique por <strong>3</strong>","b1Hide":"Dígitos: ({list}): some-os diretamente (<strong>×1</strong>)","gaugeQuizEq":"Resolva o quiz acima para revelar o salto Módulo 10!","gaugeQuizSvg":"Modo Quiz: Reta numérica oculta até responder ou revelar","gaugeEq":"{target} − {sum} = {cd}  (Dígito de Controlo)","gaugePlus":"+{cd} (Controlo)","gaugeZero":"Já é múltiplo de 10 → DC = 0","gaugeSum":"Soma={sum}","tblPos":"Pos","tblDig":"Dígito","tblW":"Peso (×)","tblProd":"Produto","play":"Demonstração","stop":"Parar","typoChanged":"Alterou P{p} de <strong>{orig}</strong> → <strong style=\"color:var(--danger);\">{mut}</strong>","typoSwapped":"Trocou P{p1} e P{p2}: <strong>{a}{b}</strong> → <strong style=\"color:var(--danger);\">{b}{a}</strong>","typoCaught":"<span style=\"color:#fca5a5;font-weight:700;\">✗ ERRO DETETADO DE IMEDIATO!</span> {desc}.<br>Nova soma ponderada ({newSum}) + dígito de controlo original ({cd}) = <strong>{tot}</strong> → <code>{tot} mod 10 = {rem} ≠ 0</code>. O leitor rejeita o código corrompido!","typoBlind":"<span style=\"color:var(--primary);font-weight:700;\">⚠ CASO RARO DETETADO!</span> {desc}. Como |a − b| = 5, <code>5 × (3 − 1) = 10</code>, mantendo o resto mod 10 inalterado: o clássico caso limite matemático do Módulo 10!","typoDefault":"Veja como os leitores óticos detetam erros humanos: clique num botão acima para alterar um dígito ou trocar dois dígitos vizinhos e observe o algoritmo Módulo 10 invalidar o código de imediato.","quizStreakLbl":"Série","quizWin":"<span style=\"color:var(--success);font-weight:700;\">✓ Exato!</span> Soma ponderada = <strong>{sum}</strong> → múltiplo de 10 seguinte é <strong>{next10}</strong> → <strong>{next10} − {sum} = {cd}</strong>.","quizLose":"<span style=\"color:#fca5a5;\">✗ Não é {guess}.</span> Dica: clique em <strong>Dica</strong> para revelar os subtotais ×3 e ×1 e calcule o que falta até ao múltiplo de 10 seguinte.","copyBtn":"Copiar Código Completo","copied":"Copiado!","convEmpty":"Introduza 11 a 14 dígitos (UPC-A, EAN-13 ou GTIN-14) para ver as conversões automáticas.","convNotUpc":"Fora do intervalo UPC-A","convUpcMeta":"12 dígitos · Retalho América do Norte","convNonUpcMeta":"Prefixo EAN ≠ 0 (prefixo fora do intervalo UPC)","convEanMeta":"13 dígitos · Código de retalho global","convG14Title":"GTIN-14 (Indicador {ind})","convG14Same":"Unidade base · dígito de controlo inalterado","convG14Recalc":"Caixa logística · dígito de controlo recalculado","convCopy":"Copiar","convInspect":"Inspecionar ↑","resLabelTop":"CÓDIGO COMPLETO VERIFICADO:","resLabelQuiz":"DESAFIO (DESCUBRA O ?):","prefix":"560","typeLabels":{"gtin12":"GTIN-12 / UPC-A","gtin13":"GTIN-13 / EAN-13","gtin14":"GTIN-14 (Caixas)"}};
 function fmt(tpl, vars) {
     return String(tpl).replace(/\{(\w+)\}/g, (_, k) => (k in vars ? vars[k] : ''));
 }
@@ -1517,7 +1517,7 @@ function setType(btnEl, type, reqLen, typeName, sampleVal) {
     document.querySelectorAll('.type-btn').forEach(btn => btn.classList.remove('active'));
     if (btnEl) btnEl.classList.add('active');
 
-    document.getElementById('type-label').textContent = typeName + ' — ' + I18N.excl;
+    document.getElementById('type-label').textContent = typeName + ': ' + I18N.excl;
     document.getElementById('len-label').textContent = reqLen + ' ' + I18N.digits;
     document.getElementById('calc-input').value = sampleVal;
     focusedIndex = null;

@@ -1,7 +1,7 @@
 // ─── File Parser (v5.8.0) ─────────────────────────────────────────────────────
 // Extracts and validates SSCCs from uploaded files with duplicate detection.
 // Supports: EDIFACT, IDoc SAP, XML, CSV, TXT (generic fallback)
-// Everything runs client-side — no data leaves the browser.
+// Everything runs client-side, no data leaves the browser.
 
 function escapeHTML(str) {
     return String(str)
@@ -321,7 +321,7 @@ function handleFile(file) {
     if (BINARY_EXTENSIONS.has(ext)) {
         if (banner && content) {
             content.innerHTML = `<span class="file-banner-name">📄 ${escapeHTML(file.name)}</span>
-                <span class="file-banner-info" style="color:var(--danger)">Binary format not supported — use EDIFACT, XML, IDoc, CSV or TXT</span>`;
+                <span class="file-banner-info" style="color:var(--danger)">Binary format not supported, use EDIFACT, XML, IDoc, CSV or TXT</span>`;
             banner.style.display = 'flex';
         }
         return;

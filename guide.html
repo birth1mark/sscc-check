@@ -18,14 +18,14 @@
     <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://ssccapi.com/guide">
-    <meta property="og:title" content="SSCCAPI — SSCC &amp; GS1 Pallet Label Interactive Roadmap">
+    <meta property="og:title" content="SSCCAPI | SSCC &amp; GS1 Pallet Label Interactive Roadmap">
     <meta property="og:description" content="Master SSCC-18, GS1 barcode types, 3-zone pallet label anatomy, Modulo 10 math, EDIFACT, SAP IDocs &amp; Zebra ZPL-II in 6 structured modules.">
     <meta property="og:image" content="https://ssccapi.com/og-image.png">
     <meta property="og:site_name" content="SSCCAPI">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="SSCCAPI — SSCC &amp; GS1 Pallet Label Interactive Roadmap">
+    <meta name="twitter:title" content="SSCCAPI: SSCC &amp; GS1 Pallet Label Interactive Roadmap">
     <meta name="twitter:description" content="Interactive 6-module guide to SSCC-18 codes, GS1 pallet labels, Sunrise 2027 2D QR, EDIFACT, SAP IDocs &amp; Zebra ZPL-II.">
     <meta name="twitter:image" content="https://ssccapi.com/og-image.png">
 
@@ -36,7 +36,7 @@
       "@graph": [
         {
           "@type": "TechArticle",
-          "headline": "SSCC & GS1 Logistics Roadmap — Barcode Types, Pallet Label Anatomy, Algorithm, EDIFACT & ZPL-II",
+          "headline": "SSCC & GS1 Logistics Roadmap | Barcode Types, Pallet Label Anatomy, Algorithm, EDIFACT & ZPL-II",
           "description": "Structured 6-module guide and interactive roadmap covering SSCC-18, GTIN vs SSCC, GS1-128 and 2D QR Digital Link barcodes, 3-zone pallet labels, Modulo 10 check digit code, EDIFACT DESADV, SAP IDocs, and retailer compliance.",
           "url": "https://ssccapi.com/guide",
           "author": { "@type": "Organization", "name": "SSCCAPI" },
@@ -1049,19 +1049,19 @@
                 <button type="button" class="btn-mark-done" data-complete-step="1" onclick="toggleStepDone(1)">○ Mark Complete</button>
             </div>
 
-            <p>Supply chain teams often confuse product barcodes with pallet barcodes. In the GS1 system, <strong>each key identifies a different real-world entity</strong> — and the <strong>SSCC</strong> is the unique "license plate" of a physical logistics unit (pallet, carton, roll cage, or parcel).</p>
+            <p>Supply chain teams often confuse product barcodes with pallet barcodes. In the GS1 system, <strong>each key identifies a different real-world entity</strong>, and the <strong>SSCC</strong> is the unique "license plate" of a physical logistics unit (pallet, carton, roll cage, or parcel).</p>
 
             <div class="key-grid">
                 <div class="key-card highlight">
-                    <div class="key-tag"><span>SSCC · AI (00) — Logistics Unit</span><span class="digits">18 digits</span></div>
+                    <div class="key-tag"><span>SSCC · AI (00): Logistics Unit</span><span class="digits">18 digits</span></div>
                     <p>Uniquely identifies <strong>one specific physical pallet or shipment unit</strong>. Never repeated on another pallet (like a vehicle license plate). Used in EDI <code>DESADV</code> and warehouse receiving gates.</p>
                 </div>
                 <div class="key-card">
-                    <div class="key-tag"><span>GTIN · AI (01) / (02) — Trade Item</span><span class="digits">8 / 12 / 13 / 14</span></div>
+                    <div class="key-tag"><span>GTIN · AI (01) / (02): Trade Item</span><span class="digits">8 / 12 / 13 / 14</span></div>
                     <p>Identifies a <strong>product SKU</strong> (e.g. "Box of 12 Olive Oil Bottles"). Every identical box carries the same GTIN. On pallet labels, <code>AI (02)</code> tells the WMS what GTIN is packed inside the pallet.</p>
                 </div>
                 <div class="key-card">
-                    <div class="key-tag"><span>GLN · AI (410) / (414) — Location</span><span class="digits">13 digits</span></div>
+                    <div class="key-tag"><span>GLN · AI (410) / (414): Location</span><span class="digits">13 digits</span></div>
                     <p>Identifies a <strong>company, warehouse, or loading dock</strong> (e.g. Sonae Azambuja Hub). Used in EDI <code>NAD+CZ</code> / <code>NAD+SU</code> headers to route shipments accurately.</p>
                 </div>
                 <div class="key-card">
@@ -1101,7 +1101,7 @@
                             <td><strong>EAN-13 / ITF-14</strong></td>
                             <td>Retail POS / Corrugated Case</td>
                             <td><code>5601234567892</code></td>
-                            <td>Only encodes a static GTIN (no SSCC, no expiry, no lot). Used on consumer retail units and outer cardboard cartons — <em>not</em> for SSCC pallet labels.</td>
+                            <td>Only encodes a static GTIN (no SSCC, no expiry, no lot). Used on consumer retail units and outer cardboard cartons: <em>not</em> for SSCC pallet labels.</td>
                         </tr>
                     </tbody>
                 </table>
@@ -1165,7 +1165,7 @@
             </ul>
 
             <div class="callout">
-                <strong>Important:</strong> The GS1 prefix identifies the organisation that <em>issued</em> the company prefix — <strong>not</strong> the country of manufacture or origin of the goods.
+                <strong>Important:</strong> The GS1 prefix identifies the organisation that <em>issued</em> the company prefix: <strong>not</strong> the country of manufacture or origin of the goods.
             </div>
         </section>
 
@@ -1187,7 +1187,7 @@
                     <div class="mock-zone">
                         <span class="zone-pill z1">Zone 1 · Free Format</span>
                         <div style="font-size:9px;color:#475569;font-weight:700;">FROM: LOGISTICS DISPATCH LTD</div>
-                        <div style="font-size:11px;font-weight:800;margin-top:2px;">TO: SONAE MC — HUB AZAMBUJA</div>
+                        <div style="font-size:11px;font-weight:800;margin-top:2px;">TO: SONAE MC | HUB AZAMBUJA</div>
                         <div style="font-size:9px;color:#334155;margin-top:2px;">ORDER: PO-2026-994 · WEIGHT: 450 KG</div>
                     </div>
                     <div class="mock-zone">
@@ -1214,15 +1214,15 @@
                 <!-- Explanations of the 3 Zones -->
                 <div class="zone-explain-list">
                     <div class="zone-explain-item z-blue">
-                        <h4>Zone 1 (Top) — Company &amp; Routing Info</h4>
+                        <h4>Zone 1 (Top): Company &amp; Routing Info</h4>
                         <p>Human-readable header: Consignor (FROM), Consignee (TO), Purchase Order reference, gross weight, and pallet count (e.g. <em>Pallet 1 of 24</em>).</p>
                     </div>
                     <div class="zone-explain-item">
-                        <h4>Zone 2 (Middle) — Trade Details &amp; Secondary Multi-AI</h4>
+                        <h4>Zone 2 (Middle): Trade Details &amp; Secondary Multi-AI</h4>
                         <p>Required by most European supermarket chains for homogeneous pallets. Combines <code>(02)</code> GTIN + <code>(15)</code> Expiry + <code>(37)</code> Quantity + <code>(10)</code> Lot in one GS1-128 barcode, plus optional Sunrise 2027 <strong>2D QR Digital Link</strong>.</p>
                     </div>
                     <div class="zone-explain-item z-green">
-                        <h4>Zone 3 (Bottom) — Mandatory SSCC-18 Barcode</h4>
+                        <h4>Zone 3 (Bottom): Mandatory SSCC-18 Barcode</h4>
                         <p>Always at the <strong>very bottom</strong> of the label so forklift scanners read it cleanly. Minimum bar height: <strong>32 mm</strong>. Mandatory white <strong>Quiet Zones ≥ 10X</strong> on both left and right edges.</p>
                     </div>
                 </div>
@@ -1230,7 +1230,7 @@
 
             <h3>Physical Placement Rules on the Pallet (GS1 Standard)</h3>
             <ul>
-                <li><strong>Two Adjacent Faces:</strong> Apply <strong>2 identical labels</strong> on adjacent sides (one short side + one long side) — or all 4 sides for Amazon LTL pallets.</li>
+                <li><strong>Two Adjacent Faces:</strong> Apply <strong>2 identical labels</strong> on adjacent sides (one short side + one long side), or all 4 sides for Amazon LTL pallets.</li>
                 <li><strong>Height from Floor:</strong> Place between <strong>400 mm and 800 mm</strong> from the base of the pallet so automated conveyor scanners never miss the barcode.</li>
                 <li><strong>Edge Clearance:</strong> Keep at least <strong>50 mm</strong> away from vertical pallet edges (never wrap a barcode around a corner!).</li>
                 <li><strong>Stretch-Wrap Contrast:</strong> Apply over or cleanly beneath clear, non-wrinkled stretch film; wrinkled film causes laser refraction errors.</li>
@@ -1345,7 +1345,7 @@
             <ul>
                 <li><strong>Keeping the leading <code>00</code> AI:</strong> Laser scanners output 20 digits (<code>00</code> + 18-digit SSCC). Always strip <code>00</code> before storing in SAP <code>EXIDV</code> or computing the check digit.</li>
                 <li><strong>Excel scientific notation corruption:</strong> Opening an SSCC CSV in Excel turns <code>356012345000000012</code> into <code>3.56012E+17</code> and zeroes out the final digits! Always store SSCCs as text strings (never float/int64 in spreadsheets).</li>
-                <li><strong>Forgetting FNC1 (<code>&gt;8</code>) in Zebra ZPL:</strong> Without <code>&gt;8</code>, Zebra prints plain Code 128 instead of GS1-128 — retail dock scanners will reject the pallet.</li>
+                <li><strong>Forgetting FNC1 (<code>&gt;8</code>) in Zebra ZPL:</strong> Without <code>&gt;8</code>, Zebra prints plain Code 128 instead of GS1-128: retail dock scanners will reject the pallet.</li>
                 <li><strong>Reusing serial numbers too early:</strong> GS1 rules prohibit reusing an SSCC within 12 months (best practice: never reuse).</li>
             </ul>
         </section>
@@ -1423,7 +1423,7 @@
                 <button type="button" class="btn-mark-done" data-complete-step="6" onclick="toggleStepDone(6)">○ Mark Complete</button>
             </div>
 
-            <p>Major European retail hubs enforce strict pallet specs — non-compliant labels cause dock rejections or chargebacks. All 5 profiles below are pre-built into <a href="/#labels">SSCCAPI Pallet Label Studio</a>:</p>
+            <p>Major European retail hubs enforce strict pallet specs: non-compliant labels cause dock rejections or chargebacks. All 5 profiles below are pre-built into <a href="/#labels">SSCCAPI Pallet Label Studio</a>:</p>
 
             <div class="table-wrap">
                 <table class="data-table">
@@ -1464,7 +1464,7 @@
                 <div class="quiz-q" data-answer="b">
                     <p>1. Your laser scanner outputs <code>00356012345000000012</code> (20 digits). What should you store as the SSCC in SAP <code>EXIDV</code>?</p>
                     <div class="quiz-opts">
-                        <button type="button" class="quiz-btn" onclick="answerQuiz(this, false, 'Keep all 20 digits — actually 00 is the AI header, not part of the 18-digit SSCC.')">All 20 digits</button>
+                        <button type="button" class="quiz-btn" onclick="answerQuiz(this, false, 'Keep all 20 digits: actually 00 is the AI header, not part of the 18-digit SSCC.')">All 20 digits</button>
                         <button type="button" class="quiz-btn" onclick="answerQuiz(this, true, 'Correct! Strip the leading AI (00) so you store the exact 18-digit SSCC.')">356012345000000012 (18 digits)</button>
                         <button type="button" class="quiz-btn" onclick="answerQuiz(this, false, 'Stripping the last digit removes the Modulo 10 check digit.')">First 17 digits</button>
                     </div>
@@ -1505,7 +1505,7 @@
                 </details>
                 <details>
                     <summary>Is the SSCC check digit algorithm identical to GTIN-13 / GTIN-14?</summary>
-                    <div class="faq-answer"><p>Yes — every GS1 numeric key uses the exact same Modulo 10 (alternating weights 3 and 1 from right to left).</p></div>
+                    <div class="faq-answer"><p>Yes, every GS1 numeric key uses the exact same Modulo 10 (alternating weights 3 and 1 from right to left).</p></div>
                 </details>
                 <details>
                     <summary>Can I reuse an SSCC number?</summary>
@@ -1517,7 +1517,7 @@
         <!-- Final CTA -->
         <section class="cta-box" id="tool">
             <h3>Ready to Put It Into Practice?</h3>
-            <p>Validate batches, deconstruct Multi-AI scans, export EDIFACT/SAP IDocs, lint Zebra ZPL-II, or print compliant A5/4×6" pallet labels — in the Studio or via Cloud REST API.</p>
+            <p>Validate batches, deconstruct Multi-AI scans, export EDIFACT/SAP IDocs, lint Zebra ZPL-II, or print compliant A5/4×6" pallet labels: in the Studio or via Cloud REST API.</p>
             <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
                 <a class="cta-btn" href="/">Open SSCCAPI Studio →</a>
                 <a class="cta-btn outline" href="/calculator">Check Digit Calculator</a>

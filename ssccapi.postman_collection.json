@@ -1,7 +1,7 @@
 {
   "info": {
     "_postman_id": "a7b4f902-5c21-4d8e-9b14-55cc18a91001",
-    "name": "SSCCAPI — Validation, EDI & GS1 Pallet Label API",
+    "name": "SSCCAPI | Validation, EDI & GS1 Pallet Label API",
     "description": "Official Postman Collection v2.1 for SSCCAPI (https://ssccapi.com).\n\nIncludes:\n- Core Validation & EDI Extraction (Free: /validate, /generate, /range, /prefix, /extract)\n- GS1 Pallet Labels, Standalone Barcodes (1D GS1-128 & 2D QR Digital Link) and Zebra ZPL-II (/v1/labels, /v1/barcode, /v1/qr, /v1/quota)\n- Discovery & Health (/api)\n\nSet the collection variable `apiKey` with your Pro Key (`sscc_pro_...`) when printing beyond the 25 free evaluation labels.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
@@ -182,7 +182,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"gcp\": \"{{sampleGcp}}\",\n  \"startSerial\": 1001,\n  \"quantity\": 2,\n  \"symbology\": \"dual\",\n  \"paperSize\": \"thermal\",\n  \"sender\": \"LOGISTICS DISPATCH LTD\",\n  \"recipient\": \"SONAE MC — HUB AZAMBUJA\",\n  \"orderNo\": \"PO-2026-994\",\n  \"gtin\": \"05601234567892\",\n  \"unitCount\": \"48\",\n  \"batchNo\": \"LOT-26PT\",\n  \"expiryDate\": \"2026-12-31\",\n  \"weight\": \"450 KG\",\n  \"format\": \"zpl\"\n}"
+              "raw": "{\n  \"gcp\": \"{{sampleGcp}}\",\n  \"startSerial\": 1001,\n  \"quantity\": 2,\n  \"symbology\": \"dual\",\n  \"paperSize\": \"thermal\",\n  \"sender\": \"LOGISTICS DISPATCH LTD\",\n  \"recipient\": \"SONAE MC | HUB AZAMBUJA\",\n  \"orderNo\": \"PO-2026-994\",\n  \"gtin\": \"05601234567892\",\n  \"unitCount\": \"48\",\n  \"batchNo\": \"LOT-26PT\",\n  \"expiryDate\": \"2026-12-31\",\n  \"weight\": \"450 KG\",\n  \"format\": \"zpl\"\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/v1/labels",

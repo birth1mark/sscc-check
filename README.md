@@ -183,7 +183,7 @@ Everything runs **100% client-side**, no file is ever uploaded to a server.
 
 ## ☕ Author & Support
 
-Maintained by **[birth1mark](https://birth1mark.com/)** ([hi@birth1mark.com](mailto:hi@birth1mark.com) | [github.com/birth1mark](https://github.com/birth1mark)).
+Maintained by **[birth1mark](https://birth1mark.com/)** ([github.com/birth1mark](https://github.com/birth1mark)).
 
 If SSCCAPI saves you time or helps your logistics workflow, consider [buying me a coffee](https://donate.stripe.com/14AfZh8sC6bagMa0dte3e00). Contributions help maintain the project open-source, fast and ad-free!
 

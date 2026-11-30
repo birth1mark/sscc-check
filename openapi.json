@@ -6,7 +6,6 @@
     "description": "High-performance Cloudflare Edge REST API for Serial Shipping Container Code (SSCC-18) validation,\ncheck digit calculation (GS1 Modulo 10), range expansion, country/company prefix lookup,\nmulti-format file extraction (UN/EDIFACT, SAP IDoc, XML, CSV, TXT), and Dual 1D GS1-128 + 2D QR\nDigital Link pallet labels & Zebra ZPL-II generation.\n",
     "contact": {
       "name": "birth1mark",
-      "email": "hi@birth1mark.com",
       "url": "https://ssccapi.com/"
     },
     "license": {

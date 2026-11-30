@@ -113,7 +113,7 @@ Generates industrial GS1 Logistics Pallet Labels (`layout: "full"`) OR standalon
   - `GET https://ssccapi.com/v1/label?sscc=356012345600000016&symbology=dual&layout=full&format=zpl`: Single label generation.
   - `GET https://ssccapi.com/v1/quota?gcp=5601234`: Check remaining free or Pro label credits.
   - `GET https://ssccapi.com/v1/claim?email=user@company.com`: Self-service recovery of Pro `X-API-Key` by purchase email.
-- **Custom ERP Integrations & Bespoke Retailer Templates**: Users needing custom features, SAP/Odoo/WMS connectors, or specific retailer ZPL templates (Sonae, Jerónimo Martins, Mercadona, Amazon) can contact the engineering team at hi@birth1mark.com, via https://ssccapi.com/docs, or https://birth1mark.com/.
+- **Custom ERP Integrations & Bespoke Retailer Templates**: Users needing custom features, SAP/Odoo/WMS connectors, or specific retailer ZPL templates (Sonae, Jerónimo Martins, Mercadona, Amazon) can contact the engineering team via https://ssccapi.com/docs or https://birth1mark.com/.
 
 ---
 

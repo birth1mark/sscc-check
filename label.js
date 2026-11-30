@@ -84,6 +84,6 @@ function copyInspectedZPL() {}
 function downloadStudioEDIFACT() { redirectToHostedLabelStudio(); }
 function downloadStudioSAPIDoc() { redirectToHostedLabelStudio(); }
 function contactForCustomFeatures() {
-    const email = atob('cGVkcm8=') + '@' + atob('cG9ybWVub3Jlcy5uZXQ=');
-    window.location.href = 'mailto:' + email + '?subject=' + encodeURIComponent('SSCCAPI — Custom Features / ERP Integration');
+    const email = atob('aGk=') + '@' + atob('YmlydGgxbWFyay5jb20=');
+    window.location.href = 'mailto:' + email + '?subject=' + encodeURIComponent('SSCCAPI: Custom Features / ERP Integration');
 }

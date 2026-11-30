@@ -1696,7 +1696,7 @@ ${faqHtml}
         <span aria-hidden="true">•</span>
         <a href="/llms.txt">/llms.txt</a>
         <span aria-hidden="true">•</span>
-        <a href="https://pormenores.net/" target="_blank" rel="noopener noreferrer">pormenores.net</a>
+        <a href="https://birth1mark.com/" target="_blank" rel="noopener noreferrer">birth1mark.com</a>
     </footer>
 </div>
 

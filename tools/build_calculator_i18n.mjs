@@ -1460,6 +1460,7 @@ ${langSwitcher}
             <nav class="header-nav">
                 <a href="/" class="nav-pill">${t.nav.studio}</a>
                 <a href="${r.path}" class="nav-pill active">${t.nav.calc}</a>
+                <a href="/zpl" class="nav-pill">ZPL</a>
                 <a href="/guide" class="nav-pill">${t.nav.guide}</a>
                 <a href="/docs" class="nav-pill">${t.nav.api}</a>
             </nav>

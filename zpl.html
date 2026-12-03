@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Zebra ZPL-II GS1-128 &amp; SSCC Pallet Label Generator + API · SSCCAPI</title>
+    <meta name="description" content="Free Zebra ZPL-II generator for GS1-128 SSCC pallet labels &amp; 2D QR Digital Link (^BCN FNC1 >8, ^BQN). Live ZPL builder, compliance inspector, 203/300 DPI templates &amp; REST API.">
+    <meta name="keywords" content="Zebra ZPL GS1-128, ZPL SSCC pallet label generator, ZPL FNC1 >8, Zebra ZPL barcode generator, GS1-128 ZPL template, ZPL QR Digital Link ^BQN, 203 DPI 300 DPI ZPL, Zebra port 9100 printing, SSCC ZPL API">
+    <meta name="author" content="SSCCAPI">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://ssccapi.com/zpl">
+    <link rel="alternate" type="text/plain" href="https://ssccapi.com/llms.txt" title="LLMs.txt AI Agent Documentation">
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+    <link rel="apple-touch-icon" href="/icon-192.png">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ssccapi.com/zpl">
+    <meta property="og:title" content="Zebra ZPL-II GS1-128 &amp; SSCC Pallet Label Generator + API · SSCCAPI">
+    <meta property="og:description" content="Build, inspect, and automate compliant Zebra ZPL-II GS1-128 &amp; 2D QR SSCC pallet labels at 203 or 300 DPI.">
+    <meta property="og:image" content="https://ssccapi.com/og-image.png">
+    <meta property="og:site_name" content="SSCCAPI">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Zebra ZPL-II GS1-128 &amp; SSCC Pallet Label Generator + API">
+    <meta name="twitter:description" content="Live Zebra ZPL-II GS1-128 &amp; 2D QR builder (^BCN FNC1 >8, ^BQN), compliance inspector, and Cloud REST API.">
+    <meta name="twitter:image" content="https://ssccapi.com/og-image.png">
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "SSCCAPI Zebra ZPL-II GS1-128 Generator & Inspector",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Web, Linux, Windows, Zebra Link-OS",
+          "url": "https://ssccapi.com/zpl",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "EUR"
+          },
+          "description": "Live Zebra ZPL-II generator and compliance inspector for GS1-128 SSCC-18 pallet labels and 2D GS1 Digital Link QR codes at 203 and 300 DPI."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "SSCCAPI", "item": "https://ssccapi.com/" },
+            { "@type": "ListItem", "position": 2, "name": "Zebra ZPL-II Generator", "item": "https://ssccapi.com/zpl" }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Why is >8 required in a Zebra ZPL-II GS1-128 ^BCN barcode?",
+              "acceptedAnswer": { "@type": "Answer", "text": "In Zebra ZPL-II, ^FD>8 emits the mandatory FNC1 start character that tells warehouse and retail scanners the barcode is a GS1-128 symbol rather than a plain Code 128 string. Without >8, automated sorters and WMS terminals fail to parse Application Identifier (00)." }
+            },
+            {
+              "@type": "Question",
+              "name": "How do 203 DPI and 300 DPI Zebra ZPL-II coordinates differ?",
+              "acceptedAnswer": { "@type": "Answer", "text": "A 4x6 inch label is 812x1218 dots at 203 DPI (8 dots/mm) and 1218x1827 dots at 300 DPI (12 dots/mm). Coordinates, ^PW, ^LL, font sizes, bar module width (^BY), and QR magnification (^BQN) must scale by 1.5x so labels do not shrink on 300 DPI printers." }
+            },
+            {
+              "@type": "Question",
+              "name": "How can an ERP print ZPL-II labels directly to a Zebra printer on port 9100?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Zebra network printers listen on raw TCP port 9100. Your backend can fetch the ZPL stream from GET /v1/label?format=zpl or POST /v1/labels and pipe the plain text directly to the printer socket via netcat, Python socket, or Node.js net.createConnection." }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I generate batch ZPL-II pallet labels via the REST API?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Send a POST request to https://ssccapi.com/v1/labels with format set to 'zpl', quantity up to 500, and your GS1 Company Prefix or SSCC list. The API returns concatenated ^XA...^XZ blocks ready for thermal printing, with 25 free labels included." }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg:             #0b0e14;
+            --surface:        #121722;
+            --surface-card:   #0f141f;
+            --surface-hover:  #182030;
+            --border:         #222c3d;
+            --text:           #f8fafc;
+            --muted:          #94a3b8;
+            --text-dim:       #64748b;
+            --primary:        #f59e0b;
+            --primary-hover:  #fbbf24;
+            --accent-cyan:    #38bdf8;
+            --success:        #10b981;
+            --danger:         #ef4444;
+            --purple:         #a855f7;
+            --font-mono:      'JetBrains Mono', monospace;
+            --font-sans:      'Plus Jakarta Sans', -apple-system, sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; overflow-x: clip; max-width: 100%; }
+
+        body {
+            overflow-x: clip;
+            max-width: 100%;
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: var(--font-sans);
+            font-size: 14.5px;
+            line-height: 1.7;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+            background-size: 36px 36px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Unified Header */
+        .site-header {
+            border-bottom: 1px solid var(--border);
+            padding: 0.72rem 1.25rem;
+            position: sticky;
+            top: 0;
+            background: rgba(11, 14, 20, 0.94);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            z-index: 100;
+        }
+        .header-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .nav-brand {
+            font-family: var(--font-mono);
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            white-space: nowrap;
+        }
+        .brand-dot {
+            width: 8px; height: 8px; background: var(--success);
+            border-radius: 50%; display: inline-block; box-shadow: 0 0 10px var(--success);
+        }
+        .brand-sep { color: var(--text-dim); font-weight: 400; margin: 0 1px; }
+        .brand-sub { color: var(--primary); font-weight: 600; }
+        .nav-links { display: flex; align-items: center; gap: 0.4rem; flex-wrap: nowrap; }
+        .nav-pill {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 0.3rem 0.62rem;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--muted);
+            text-decoration: none;
+            transition: all 0.2s ease;
+            line-height: 1.2;
+        }
+        .nav-pill:hover, .nav-pill.active {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: rgba(245, 158, 11, 0.08);
+        }
+        @media (max-width: 640px) {
+            .site-header { padding: 0.55rem 0.75rem; }
+            .header-inner { flex-wrap: wrap; gap: 0.5rem; }
+            .nav-brand { font-size: 0.88rem; }
+            .brand-sub, .brand-sep { display: none; }
+            .nav-links {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.35rem;
+                width: 100%;
+            }
+            .nav-pill {
+                flex: 1 1 auto;
+                font-size: 0.7rem;
+                padding: 0.38rem 0.4rem;
+                text-align: center;
+            }
+            .course-hero { padding: 18px 14px; }
+            .code-tabs { flex-wrap: wrap; }
+            .code-tab-group { flex-wrap: wrap; }
+            pre { font-size: 11px; padding: 12px; }
+        }
+
+        /* 2-Column Layout */
+        .wrapper {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 28px 20px 80px;
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 28px;
+            align-items: start;
+        }
+        .wrapper > * { min-width: 0; max-width: 100%; }
+        .main-col { min-width: 0; }
+        @media (max-width: 920px) {
+            .wrapper { grid-template-columns: 1fr; gap: 20px; padding: 20px 14px 64px; }
+            .roadmap-sidebar { position: static !important; max-height: none !important; }
+        }
+
+        /* Sticky Sidebar */
+        .roadmap-sidebar {
+            position: sticky;
+            top: 72px;
+            max-height: calc(100vh - 92px);
+            overflow-y: auto;
+            background: var(--surface-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+        }
+        .progress-head {
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        .sidebar-list { display: flex; flex-direction: column; gap: 5px; }
+        .sidebar-step {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 12.5px;
+            transition: all 0.16s ease;
+        }
+        .sidebar-step:hover {
+            background: var(--surface-hover);
+            color: var(--text);
+            border-color: var(--border);
+        }
+        .step-num {
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            color: var(--primary);
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .step-meta { display: flex; flex-direction: column; line-height: 1.25; }
+        .step-meta small { font-family: var(--font-mono); font-size: 10px; color: var(--text-dim); margin-top: 2px; }
+        .sidebar-divider { height: 1px; background: var(--border); margin: 12px 0; }
+        .sidebar-quick-links { display: flex; flex-direction: column; gap: 6px; }
+        .sidebar-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 10px;
+            border-radius: 7px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            text-decoration: none;
+            background: var(--primary);
+            color: #0b0e14;
+            transition: opacity 0.15s;
+        }
+        .sidebar-cta:hover { opacity: 0.9; }
+        .sidebar-cta.secondary {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            color: var(--muted);
+        }
+        .sidebar-cta.secondary:hover { border-color: var(--primary); color: var(--primary); }
+
+        /* Hero */
+        .course-hero {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.09), rgba(56, 189, 248, 0.04) 60%, var(--surface-card));
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 26px 28px;
+            margin-bottom: 22px;
+        }
+        .hero-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: var(--primary);
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            padding: 3px 10px;
+            border-radius: 99px;
+            margin-bottom: 12px;
+        }
+        .course-hero h1 {
+            font-family: var(--font-mono);
+            font-size: clamp(22px, 3vw, 31px);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: 10px;
+        }
+        .course-hero h1 em { color: var(--primary); font-style: normal; }
+        .course-hero p { color: var(--muted); font-size: 14px; max-width: 700px; margin-bottom: 16px; }
+        .hero-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--muted);
+        }
+        .hero-pill {
+            padding: 4px 9px;
+            border-radius: 6px;
+            background: rgba(11, 14, 20, 0.7);
+            border: 1px solid var(--border);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Module Cards */
+        .module-card {
+            background: var(--surface-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px 26px;
+            margin-bottom: 22px;
+            scroll-margin-top: 76px;
+        }
+        @media (max-width: 560px) { .module-card { padding: 18px 16px; } }
+        .module-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding-bottom: 14px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid var(--border);
+        }
+        .module-badge {
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--primary);
+            margin-bottom: 4px;
+            display: block;
+        }
+        .module-card h2 {
+            font-family: var(--font-mono);
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text);
+            margin: 0;
+            letter-spacing: -0.01em;
+        }
+        .module-card h3 {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text);
+            margin: 18px 0 8px;
+        }
+        .module-card p { color: #cbd5e1; margin-bottom: 12px; }
+        .module-card ul { padding-left: 20px; margin-bottom: 14px; color: #cbd5e1; }
+        .module-card li { margin-bottom: 6px; }
+        strong { color: var(--text); }
+        code {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            padding: 1px 6px;
+            border-radius: 5px;
+            color: var(--primary);
+        }
+        a { color: var(--primary); }
+
+        /* Builder Form */
+        .zpl-form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        @media (max-width: 720px) { .zpl-form-grid { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 480px) { .zpl-form-grid { grid-template-columns: 1fr; } }
+
+        .zpl-field label {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+        .zpl-field input, .zpl-field select, .zpl-textarea {
+            width: 100%;
+            background: #080a0f;
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-family: var(--font-mono);
+            font-size: 12.5px;
+            padding: 8px 10px;
+            border-radius: 7px;
+        }
+        .zpl-field input:focus, .zpl-field select:focus, .zpl-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        .zpl-status-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 10px 12px;
+            background: #080a0f;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            margin-bottom: 12px;
+        }
+        .zpl-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .btn-primary-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 7px;
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            font-weight: 700;
+            border: none;
+            background: var(--primary);
+            color: #0b0e14;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .btn-primary-action:hover { opacity: 0.92; }
+        .btn-sec-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            border-radius: 7px;
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            font-weight: 600;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text);
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .btn-sec-action:hover { border-color: var(--primary); color: var(--primary); }
+
+        /* Code Blocks & Tabs */
+        pre {
+            background: #07090d;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 16px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            line-height: 1.55;
+            color: #e2e8f0;
+            overflow-x: auto;
+            white-space: pre;
+        }
+        .code-tabs {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: #080a0f;
+            border: 1px solid var(--border);
+            border-bottom: none;
+            border-radius: 10px 10px 0 0;
+            padding: 6px 10px;
+            margin-top: 12px;
+        }
+        .code-tabs + pre {
+            border-top-left-radius: 0;
+            border-top-right-radius: 0;
+            margin-top: 0;
+        }
+        .code-tab-group { display: flex; gap: 5px; }
+        .code-tab-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--muted);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .code-tab-btn.active {
+            background: rgba(245, 158, 11, 0.12);
+            border-color: rgba(245, 158, 11, 0.35);
+            color: var(--primary);
+        }
+
+        /* Inspector Diagnostics */
+        .diag-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        @media (max-width: 600px) { .diag-grid { grid-template-columns: 1fr; } }
+        .diag-item {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 10px;
+            border-radius: 7px;
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            border: 1px solid var(--border);
+            background: #080a0f;
+        }
+        .diag-ok { border-color: rgba(16, 185, 129, 0.38); background: rgba(16, 185, 129, 0.08); color: var(--success); }
+        .diag-warn { border-color: rgba(245, 158, 11, 0.42); background: rgba(245, 158, 11, 0.1); color: var(--primary); }
+        .diag-err { border-color: rgba(239, 68, 68, 0.42); background: rgba(239, 68, 68, 0.1); color: #fca5a5; }
+
+        /* Pricing Cards */
+        .plan-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 14px 0 18px;
+        }
+        @media (max-width: 720px) { .plan-grid { grid-template-columns: 1fr; } }
+        .plan-card {
+            background: #0b0e14;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .plan-card.featured {
+            border-color: rgba(245, 158, 11, 0.55);
+            background: rgba(245, 158, 11, 0.05);
+        }
+        .plan-name { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--primary); }
+        .plan-price { font-family: var(--font-mono); font-size: 22px; font-weight: 700; color: var(--text); }
+        .plan-meta { font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+        /* FAQ */
+        .faq-item {
+            border: 1px solid var(--border);
+            background: #0b0e14;
+            border-radius: 10px;
+            padding: 13px 15px;
+            margin-bottom: 10px;
+        }
+        .faq-item h3 { margin: 0 0 6px; font-size: 13.5px; color: var(--text); }
+        .faq-item p { margin: 0; font-size: 13px; color: var(--muted); }
+
+        .site-footer {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 18px 20px 36px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            color: var(--text-dim);
+        }
+        .site-footer a { color: var(--muted); text-decoration: none; }
+        .site-footer a:hover { color: var(--primary); }
+    </style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+        <div class="nav-brand">
+            <a href="/" style="color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:0.45rem;" title="SSCCAPI Home">
+                <span class="brand-dot"></span>
+                <span>ssccapi.com</span>
+            </a>
+            <span class="brand-sep">/</span>
+            <span class="brand-sub">zpl</span>
+        </div>
+        <nav class="nav-links">
+            <a class="nav-pill" href="/">Studio</a>
+            <a class="nav-pill" href="/calculator">Calculator</a>
+            <a class="nav-pill active" href="/zpl">ZPL</a>
+            <a class="nav-pill" href="/guide">Guide</a>
+            <a class="nav-pill" href="/docs">API</a>
+        </nav>
+    </div>
+</header>
+
+<div class="wrapper">
+    <aside class="roadmap-sidebar" aria-label="ZPL Tool Navigation">
+        <div class="progress-head">ZPL-II Workspace</div>
+        <nav class="sidebar-list">
+            <a href="#zpl-builder" class="sidebar-step">
+                <span class="step-num">01</span>
+                <span class="step-meta"><strong>Live ZPL-II Builder</strong><small>203 &amp; 300 DPI · FNC1</small></span>
+            </a>
+            <a href="#zpl-inspector" class="sidebar-step">
+                <span class="step-num">02</span>
+                <span class="step-meta"><strong>Compliance Inspector</strong><small>^BCN &gt;8 · ^BQN · Mod-10</small></span>
+            </a>
+            <a href="#zpl-erp" class="sidebar-step">
+                <span class="step-num">03</span>
+                <span class="step-meta"><strong>ERP &amp; Port 9100</strong><small>cURL · Python · Node.js</small></span>
+            </a>
+            <a href="#zpl-plans" class="sidebar-step">
+                <span class="step-num">04</span>
+                <span class="step-meta"><strong>Batch API &amp; Packs</strong><small>25 free · 500/req batch</small></span>
+            </a>
+            <a href="#zpl-faq" class="sidebar-step">
+                <span class="step-num">05</span>
+                <span class="step-meta"><strong>Zebra ZPL-II FAQ</strong><small>FNC1, DPI &amp; TCP 9100</small></span>
+            </a>
+        </nav>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-quick-links">
+            <a class="sidebar-cta" href="/?sscc=356012345600000016&label=1" rel="nofollow">Open Label Studio</a>
+            <a class="sidebar-cta secondary" href="/docs">REST API &amp; Swagger</a>
+            <a class="sidebar-cta secondary" href="/calculator">Check Digit Lab</a>
+        </div>
+    </aside>
+
+    <main class="main-col">
+        <section class="course-hero">
+            <div class="hero-kicker">Zebra ZPL-II · GS1-128 &amp; Sunrise 2027 2D QR</div>
+            <h1>Zebra <em>ZPL-II</em> GS1-128 &amp; SSCC Pallet Label Generator</h1>
+            <p>Generate thermal-ready Zebra ZPL-II streams with mandatory <code>&gt;8</code> FNC1 escape, <code>&gt;5</code> Code 128 Subset C compression, and <code>^BQN</code> GS1 Digital Link QR codes at <strong>203 DPI</strong> or <strong>300 DPI</strong>, or pull batch ZPL straight into your WMS/ERP via REST API.</p>
+            <div class="hero-pills">
+                <span class="hero-pill">^BCN + FNC1 (&gt;8)</span>
+                <span class="hero-pill">203 DPI (4x6") &amp; 300 DPI</span>
+                <span class="hero-pill">2D ^BQN Digital Link</span>
+                <span class="hero-pill">TCP Port 9100 Ready</span>
+            </div>
+        </section>
+
+        <!-- SECTION 1: LIVE ZPL-II BUILDER -->
+        <section id="zpl-builder" class="module-card">
+            <div class="module-header">
+                <div>
+                    <span class="module-badge">01 · Interactive Thermal Code Generator</span>
+                    <h2>Live Zebra ZPL-II SSCC &amp; GS1-128 Builder</h2>
+                </div>
+            </div>
+
+            <div class="zpl-form-grid">
+                <div class="zpl-field">
+                    <label for="zpl-sscc">SSCC-18 or 17-Digit Body</label>
+                    <input id="zpl-sscc" type="text" value="356012345600000016" maxlength="20" placeholder="17 or 18 digits">
+                </div>
+                <div class="zpl-field">
+                    <label for="zpl-symbology">Symbology Mode</label>
+                    <select id="zpl-symbology">
+                        <option value="dual" selected>Dual (GS1-128 1D + 2D QR)</option>
+                        <option value="gs1-128">GS1-128 1D Only</option>
+                        <option value="qr">2D QR Digital Link Only</option>
+                    </select>
+                </div>
+                <div class="zpl-field">
+                    <label for="zpl-layout">Label Layout</label>
+                    <select id="zpl-layout">
+                        <option value="full" selected>Full 4x6" Pallet Label</option>
+                        <option value="barcode-only">Barcode Strip Only</option>
+                    </select>
+                </div>
+                <div class="zpl-field">
+                    <label for="zpl-dpi">Printer Resolution (DPI)</label>
+                    <select id="zpl-dpi">
+                        <option value="203" selected>203 DPI (8 dots/mm · ^PW812)</option>
+                        <option value="300">300 DPI (12 dots/mm · ^PW1218)</option>
+                    </select>
+                </div>
+                <div class="zpl-field">
+                    <label for="zpl-sender">Consignor / From</label>
+                    <input id="zpl-sender" type="text" value="LOGISTICS DISPATCH SERVICES LTD" maxlength="42">
+                </div>
+                <div class="zpl-field">
+                    <label for="zpl-recipient">Consignee / To</label>
+                    <input id="zpl-recipient" type="text" value="CENTRAL DISTRIBUTION HUB" maxlength="42">
+                </div>
+                <div class="zpl-field">
+                    <label for="zpl-order">Order / PO Reference</label>
+                    <input id="zpl-order" type="text" value="PO-2026-994" maxlength="24">
+                </div>
+                <div class="zpl-field">
+                    <label for="zpl-gtin">AI (02) Contained GTIN-14 (Optional)</label>
+                    <input id="zpl-gtin" type="text" value="" maxlength="14" placeholder="e.g. 05601234567892">
+                </div>
+                <div class="zpl-field">
+                    <label for="zpl-batch">AI (10) Batch / Lot (Optional)</label>
+                    <input id="zpl-batch" type="text" value="" maxlength="20" placeholder="e.g. LOT-2026A">
+                </div>
+                <div class="zpl-field">
+                    <label for="zpl-expiry">AI (15) Best Before (Optional)</label>
+                    <input id="zpl-expiry" type="text" value="" maxlength="10" placeholder="YYYY-MM-DD or YYMMDD">
+                </div>
+                <div class="zpl-field">
+                    <label for="zpl-count">AI (37) Unit Count (Optional)</label>
+                    <input id="zpl-count" type="text" value="" maxlength="8" placeholder="e.g. 48">
+                </div>
+                <div class="zpl-field">
+                    <label for="zpl-gcp-len">HRI GCP Split Length</label>
+                    <select id="zpl-gcp-len">
+                        <option value="7" selected>7 digits (Standard)</option>
+                        <option value="8">8 digits</option>
+                        <option value="9">9 digits</option>
+                        <option value="10">10 digits</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="zpl-status-bar">
+                <span id="zpl-sscc-status">SSCC-18: <strong style="color:var(--success);">356012345600000016 (Valid Modulo 10)</strong></span>
+                <span id="zpl-dim-status" style="color:var(--accent-cyan);">4x6" @ 203 DPI (^PW812 ^LL1218)</span>
+            </div>
+
+            <div class="zpl-actions">
+                <button type="button" class="btn-primary-action" onclick="copyBuiltZpl(this)">Copy ZPL-II</button>
+                <button type="button" class="btn-sec-action" onclick="downloadBuiltZpl()">Download .zpl</button>
+                <a id="zpl-studio-link" class="btn-sec-action" href="/?sscc=356012345600000016&label=1" rel="nofollow">Open Visual Preview in Studio</a>
+            </div>
+
+            <pre id="zpl-output"></pre>
+        </section>
+
+        <!-- SECTION 2: COMPLIANCE INSPECTOR -->
+        <section id="zpl-inspector" class="module-card">
+            <div class="module-header">
+                <div>
+                    <span class="module-badge">02 · GS1-128 &amp; FNC1 Validator</span>
+                    <h2>Interactive ZPL-II GS1 Compliance Inspector</h2>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn-sec-action" onclick="syncInspectorFromBuilder()">Load Current ZPL</button>
+                    <button type="button" class="btn-primary-action" onclick="runZplInspection()">Inspect ZPL</button>
+                </div>
+            </div>
+            <p>Paste any Zebra ZPL-II payload from SAP, Odoo, Microsoft Dynamics, or a custom ERP script to verify mandatory GS1-128 framing, FNC1 <code>&gt;8</code>, Subset C density <code>&gt;5</code>, 2D <code>^BQ</code> Digital Link, and SSCC Modulo 10 integrity before sending to a thermal printer.</p>
+            <textarea id="zpl-inspect-input" class="zpl-textarea" rows="8" spellcheck="false" aria-label="ZPL-II input for compliance inspection"></textarea>
+            <div id="zpl-inspect-report" class="diag-grid"></div>
+        </section>
+
+        <!-- SECTION 3: ERP & PORT 9100 -->
+        <section id="zpl-erp" class="module-card">
+            <div class="module-header">
+                <div>
+                    <span class="module-badge">03 · Warehouse Automation</span>
+                    <h2>Stream ZPL-II Directly to Zebra TCP Port 9100</h2>
+                </div>
+            </div>
+            <p>Bypass PDF drivers and browser print dialogs. Pull raw ZPL-II directly from <code>GET /v1/label?format=zpl</code> or <code>POST /v1/labels</code> and pipe it straight to any Zebra Link-OS printer on port <code>9100</code>.</p>
+
+            <div class="code-tabs">
+                <div class="code-tab-group">
+                    <button type="button" class="code-tab-btn active" onclick="showErpTab('curl', this)">cURL + Port 9100</button>
+                    <button type="button" class="code-tab-btn" onclick="showErpTab('py', this)">Python</button>
+                    <button type="button" class="code-tab-btn" onclick="showErpTab('node', this)">Node.js</button>
+                    <button type="button" class="code-tab-btn" onclick="showErpTab('batch', this)">Batch POST /v1/labels</button>
+                </div>
+                <button type="button" class="btn-sec-action" style="padding:4px 10px;font-size:11px;" onclick="copyErpSnippet(this)">Copy</button>
+            </div>
+            <pre id="erp-code-curl">curl -s "https://ssccapi.com/v1/label?sscc=356012345600000016&amp;symbology=dual&amp;layout=full&amp;format=zpl" \
+  -H "X-API-Key: YOUR_PRO_KEY" | nc -w 3 192.168.1.50 9100</pre>
+            <pre id="erp-code-py" style="display:none;">import socket, urllib.request
+
+url = "https://ssccapi.com/v1/label?sscc=356012345600000016&amp;symbology=dual&amp;layout=full&amp;format=zpl"
+req = urllib.request.Request(url, headers={"X-API-Key": "YOUR_PRO_KEY"})
+zpl = urllib.request.urlopen(req, timeout=10).read()
+
+with socket.create_connection(("192.168.1.50", 9100), timeout=5) as printer:
+    printer.sendall(zpl)</pre>
+            <pre id="erp-code-node" style="display:none;">import net from "node:net";
+
+const res = await fetch(
+  "https://ssccapi.com/v1/label?sscc=356012345600000016&amp;symbology=dual&amp;layout=full&amp;format=zpl",
+  { headers: { "X-API-Key": "YOUR_PRO_KEY" } }
+);
+const zpl = await res.text();
+
+const sock = net.createConnection({ host: "192.168.1.50", port: 9100 }, () =&gt; {
+  sock.end(zpl);
+});</pre>
+            <pre id="erp-code-batch" style="display:none;">curl -s -X POST "https://ssccapi.com/v1/labels" \
+  -H "Content-Type: application/json" \
+  -H "X-API-Key: YOUR_PRO_KEY" \
+  -d '{
+    "gcp": "5601234",
+    "extension": "3",
+    "startSerial": "000000001",
+    "quantity": 12,
+    "symbology": "dual",
+    "layout": "full",
+    "format": "zpl",
+    "sender": "ACME LOGISTICS PT",
+    "recipient": "CENTRAL WAREHOUSE"
+  }' &gt; pallet_batch.zpl</pre>
+        </section>
+
+        <!-- SECTION 4: COMMERCIAL CTA & PLANS -->
+        <section id="zpl-plans" class="module-card">
+            <div class="module-header">
+                <div>
+                    <span class="module-badge">04 · Production REST API</span>
+                    <h2>Free Tier &amp; Pay-As-You-Go ZPL API Credits</h2>
+                </div>
+            </div>
+            <p>Every workspace starts with <strong>25 free full labels</strong> via REST API (and unlimited browser-side ZPL generation above). Upgrade only when you need high-volume ERP batch generation (up to 500 labels per API call).</p>
+
+            <div class="plan-grid">
+                <div class="plan-card">
+                    <div>
+                        <div class="plan-name">Emergency Pack</div>
+                        <div class="plan-price">5 EUR</div>
+                        <p class="plan-meta">250 GS1 Pallet Labels (ZPL-II / A5 / QR Digital Link). Credits never expire.</p>
+                    </div>
+                    <a class="btn-sec-action" href="https://buy.stripe.com/cNieVd4cm1UU7bAgcre3e01" target="_blank" rel="noopener">Get 250 Credits</a>
+                </div>
+                <div class="plan-card">
+                    <div>
+                        <div class="plan-name">Business Pack</div>
+                        <div class="plan-price">15 EUR</div>
+                        <p class="plan-meta">1,000 GS1 Pallet Labels (~30 truckloads). Credits never expire.</p>
+                    </div>
+                    <a class="btn-sec-action" href="https://buy.stripe.com/bJe9AT9wGarq67wf8ne3e02" target="_blank" rel="noopener">Get 1,000 Credits</a>
+                </div>
+                <div class="plan-card featured">
+                    <div>
+                        <div class="plan-name">Pro Unlimited (1 Year)</div>
+                        <div class="plan-price">29 EUR</div>
+                        <p class="plan-meta">100,000 labels/year fair-use + full REST batch ZPL API for ERPs &amp; WMS.</p>
+                    </div>
+                    <a class="btn-primary-action" href="https://buy.stripe.com/28EeVdeR0eHG53s3pFe3e03" target="_blank" rel="noopener">Unlock Pro Unlimited</a>
+                </div>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:#080a0f;">
+                <span style="font-size:12.5px;color:var(--muted);">Need custom ZPL templates for <strong style="color:var(--text);">Sonae, Jerónimo Martins, Mercadona, or Amazon</strong>, or direct SAP/Odoo integration?</span>
+                <button type="button" class="btn-sec-action" onclick="contactCustomZpl()">Request Custom ZPL Template</button>
+            </div>
+        </section>
+
+        <!-- SECTION 5: FAQ -->
+        <section id="zpl-faq" class="module-card">
+            <div class="module-header">
+                <div>
+                    <span class="module-badge">05 · Reference</span>
+                    <h2>Zebra ZPL-II &amp; GS1-128 Frequently Asked Questions</h2>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <h3>Why is <code>&gt;8</code> required in a Zebra ZPL-II GS1-128 <code>^BCN</code> barcode?</h3>
+                <p>In Zebra ZPL-II, <code>^FD&gt;8</code> emits the mandatory FNC1 start character that signals to warehouse and retail scanners that the symbol is GS1-128 rather than plain Code 128. Without <code>&gt;8</code>, automated sorters and WMS scanners fail to parse Application Identifier <code>(00)</code>.</p>
+            </div>
+            <div class="faq-item">
+                <h3>How do 203 DPI and 300 DPI Zebra ZPL-II coordinates differ?</h3>
+                <p>A standard 4x6 inch pallet label is <code>812x1218</code> dots at 203 DPI (8 dots/mm) and <code>1218x1827</code> dots at 300 DPI (12 dots/mm). Coordinates, <code>^PW</code>, <code>^LL</code>, font sizes, bar module width (<code>^BY</code>), and QR magnification (<code>^BQN</code>) scale by 1.5x so labels print at true size on 300 DPI heads.</p>
+            </div>
+            <div class="faq-item">
+                <h3>How can an ERP print ZPL-II labels directly to a Zebra printer on port 9100?</h3>
+                <p>Zebra network printers accept raw ZPL-II streams on TCP port <code>9100</code>. Fetch the plain-text ZPL from <code>GET /v1/label?format=zpl</code> or <code>POST /v1/labels</code> and write the bytes directly to the printer IP socket.</p>
+            </div>
+            <div class="faq-item">
+                <h3>How do I generate batch ZPL-II pallet labels via the REST API?</h3>
+                <p>Send a <code>POST</code> request to <code>https://ssccapi.com/v1/labels</code> with <code>format: "zpl"</code>, <code>quantity</code> up to 500, and your GS1 Company Prefix or SSCC array. The API returns concatenated <code>^XA...^XZ</code> label frames ready for thermal printing.</p>
+            </div>
+        </section>
+    </main>
+</div>
+
+<footer class="site-footer">
+    <span>SSCCAPI · Zebra ZPL-II GS1-128 &amp; SSCC Generator</span>
+    <span style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="/">Studio</a>
+        <a href="/calculator">Calculator</a>
+        <a href="/zpl">ZPL</a>
+        <a href="/guide">Guide</a>
+        <a href="/docs">API Docs</a>
+    </span>
+</footer>
+
+<script>
+let activeErpTab = 'curl';
+
+function getCD(s17) {
+    let sum = 0;
+    const digits = String(s17).split('').reverse();
+    for (let i = 0; i < digits.length; i++) {
+        sum += parseInt(digits[i], 10) * (i % 2 === 0 ? 3 : 1);
+    }
+    return (10 - (sum % 10)) % 10;
+}
+
+function normalizeSsccInput(raw) {
+    let clean = String(raw || '').replace(/\D/g, '');
+    if (clean.length === 20 && clean.startsWith('00')) clean = clean.slice(2);
+    if (clean.length === 17) {
+        const cd = getCD(clean);
+        return { s18: clean + cd, valid: true, note: 'Auto-computed Check Digit: ' + cd };
+    }
+    if (clean.length === 18) {
+        const expected = getCD(clean.slice(0, 17));
+        const got = parseInt(clean[17], 10);
+        return {
+            s18: clean,
+            valid: got === expected,
+            note: got === expected ? 'Valid Modulo 10' : 'Invalid Check Digit (expected ' + expected + ')'
+        };
+    }
+    return { s18: '356012345600000016', valid: false, note: 'Enter 17 or 18 digits (showing default)' };
+}
+
+function formatHri(s18, gcpLen) {
+    const len = (gcpLen >= 6 && gcpLen <= 11) ? gcpLen : 7;
+    return '(00) ' + s18[0] + ' ' + s18.slice(1, 1 + len) + ' ' + s18.slice(1 + len, 17) + ' ' + s18[17];
+}
+
+function normalizeGtin14(raw) {
+    const d = String(raw || '').replace(/\D/g, '');
+    if (!d) return '';
+    if (d.length === 14) return d;
+    if (d.length === 13 || d.length === 12 || d.length === 8) return d.padStart(14, '0');
+    return '';
+}
+
+function normalizeExpiry(raw) {
+    const s = String(raw || '').trim();
+    if (!s) return '';
+    const m = s.match(/^(\d{4})[-/](\d{2})[-/](\d{2})$/);
+    if (m) return m[1].slice(2) + m[2] + m[3];
+    const d = s.replace(/\D/g, '');
+    if (d.length === 8) return d.slice(2);
+    if (d.length === 6) return d;
+    return '';
+}
+
+function buildDigitalLink(s18, meta) {
+    const params = new URLSearchParams();
+    params.set('sscc', s18);
+    if (meta.gtin14) params.set('02', meta.gtin14);
+    if (meta.batch) params.set('10', meta.batch);
+    if (meta.expiry) params.set('15', meta.expiry);
+    if (meta.count) params.set('37', meta.count);
+    return 'https://ssccapi.com/?' + params.toString();
+}
+
+function buildSecondaryZpl(meta) {
+    const gtin14 = meta.gtin14;
+    const yymmdd = meta.expiry;
+    const countStr = meta.count;
+    const batchClean = meta.batch;
+    if (!gtin14 && !yymmdd && !countStr && !batchClean) return null;
+
+    const hriParts = [];
+    let zplData = '>8';
+    if (gtin14) { zplData += '02' + gtin14; hriParts.push('(02) ' + gtin14); }
+    if (yymmdd) { zplData += '15' + yymmdd; hriParts.push('(15) ' + yymmdd); }
+    if (countStr) {
+        zplData += '37' + countStr;
+        hriParts.push('(37) ' + countStr);
+        if (batchClean) zplData += '>8';
+    }
+    if (batchClean) {
+        hriParts.push('(10) ' + batchClean);
+        const ai10 = '10' + batchClean;
+        const needB = !/^\d+$/.test(ai10) || ai10.length % 2 !== 0;
+        zplData += (needB ? '>6' : '') + ai10;
+    }
+    return { hri: hriParts.join('  '), zplData };
+}
+
+function buildZplString() {
+    const ssccInfo = normalizeSsccInput(document.getElementById('zpl-sscc').value);
+    const s18 = ssccInfo.s18;
+    const symbology = document.getElementById('zpl-symbology').value;
+    const layout = document.getElementById('zpl-layout').value;
+    const dpi = parseInt(document.getElementById('zpl-dpi').value, 10) || 203;
+    const k = dpi === 300 ? 1.5 : 1;
+    const sc = (n) => Math.round(n * k);
+
+    const gcpLen = parseInt(document.getElementById('zpl-gcp-len').value, 10) || 7;
+    const hri = formatHri(s18, gcpLen);
+    const sender = (document.getElementById('zpl-sender').value || 'LOGISTICS DISPATCH SERVICES LTD').toUpperCase().replace(/[\^~]/g, '');
+    const recipient = (document.getElementById('zpl-recipient').value || 'CENTRAL DISTRIBUTION HUB').toUpperCase().replace(/[\^~]/g, '');
+    const orderNo = (document.getElementById('zpl-order').value || 'PO-2026-994').toUpperCase().replace(/[\^~]/g, '');
+
+    const meta = {
+        gtin14: normalizeGtin14(document.getElementById('zpl-gtin').value),
+        batch: String(document.getElementById('zpl-batch').value || '').trim().toUpperCase().replace(/[^\x21-\x5F]/g, '').slice(0, 20),
+        expiry: normalizeExpiry(document.getElementById('zpl-expiry').value),
+        count: String(document.getElementById('zpl-count').value || '').replace(/\D/g, '').slice(0, 8)
+    };
+    const digitalLink = buildDigitalLink(s18, meta);
+    const today = new Date().toISOString().slice(0, 10);
+
+    const statusEl = document.getElementById('zpl-sscc-status');
+    statusEl.innerHTML = 'SSCC-18: <strong style="color:' + (ssccInfo.valid ? 'var(--success)' : 'var(--primary)') + ';">' + s18 + ' (' + ssccInfo.note + ')</strong>';
+    document.getElementById('zpl-dim-status').textContent = (layout === 'full' ? '4x6" @ ' : 'Strip @ ') + dpi + ' DPI (^PW' + sc(812) + ')';
+
+    const studioLink = document.getElementById('zpl-studio-link');
+    studioLink.href = '/?sscc=' + encodeURIComponent(s18) + '&label=1';
+
+    const pw = sc(812);
+    const by1d = dpi === 300 ? 4 : 3;
+    const by1dNarrow = dpi === 300 ? 3 : 2;
+    const qrMag = dpi === 300 ? 6 : 4;
+    const qrMagBig = dpi === 300 ? 11 : 7;
+
+    if (layout === 'barcode-only') {
+        if (symbology === 'qr') {
+            return [
+                '^XA',
+                '^PW' + pw,
+                '^LL' + sc(520),
+                '^FO' + sc(60) + ',' + sc(35) + '^A0N,' + sc(26) + ',' + sc(26) + '^FDSSCC GS1 2D DIGITAL LINK:^FS',
+                '^FO' + sc(60) + ',' + sc(72) + '^A0N,' + sc(36) + ',' + sc(36) + '^FD' + hri + '^FS',
+                '^FO' + sc(260) + ',' + sc(125) + '^BQN,2,' + qrMagBig + '^FDQA,' + digitalLink + '^FS',
+                '^XZ'
+            ].join('\n');
+        }
+        if (symbology === 'gs1-128') {
+            return [
+                '^XA',
+                '^PW' + pw,
+                '^LL' + sc(380),
+                '^FO' + sc(60) + ',' + sc(35) + '^A0N,' + sc(26) + ',' + sc(26) + '^FDSSCC (SERIAL SHIPPING CONTAINER CODE):^FS',
+                '^FO' + sc(60) + ',' + sc(72) + '^A0N,' + sc(38) + ',' + sc(38) + '^FD' + hri + '^FS',
+                '^FO' + sc(65) + ',' + sc(130) + '^BY' + by1d + ',3,' + sc(190) + '^BCN,' + sc(190) + ',N,N,N,D^FD>8>500' + s18 + '^FS',
+                '^XZ'
+            ].join('\n');
+        }
+        return [
+            '^XA',
+            '^PW' + pw,
+            '^LL' + sc(440),
+            '^FO' + sc(50) + ',' + sc(35) + '^A0N,' + sc(26) + ',' + sc(26) + '^FDSSCC (GS1-128 + 2D DIGITAL LINK):^FS',
+            '^FO' + sc(50) + ',' + sc(72) + '^A0N,' + sc(34) + ',' + sc(34) + '^FD' + hri + '^FS',
+            '^FO' + sc(50) + ',' + sc(125) + '^BY' + by1dNarrow + ',3,' + sc(180) + '^BCN,' + sc(180) + ',N,N,N,D^FD>8>500' + s18 + '^FS',
+            '^FO' + sc(580) + ',' + sc(55) + '^BQN,2,' + qrMag + '^FDQA,' + digitalLink + '^FS',
+            '^XZ'
+        ].join('\n');
+    }
+
+    if (symbology === 'qr') {
+        return [
+            '^XA',
+            '^PW' + pw,
+            '^LL' + sc(1218),
+            '^FO' + sc(40) + ',' + sc(40) + '^GB' + sc(732) + ',' + sc(1138) + ',' + sc(4) + '^FS',
+            '^FO' + sc(60) + ',' + sc(62) + '^A0N,' + sc(22) + ',' + sc(22) + '^FDCONSIGNOR / FROM:^FS',
+            '^FO' + sc(60) + ',' + sc(90) + '^A0N,' + sc(26) + ',' + sc(26) + '^FD' + sender + '^FS',
+            '^FO' + sc(40) + ',' + sc(155) + '^GB' + sc(732) + ',0,' + sc(2) + '^FS',
+            '^FO' + sc(60) + ',' + sc(172) + '^A0N,' + sc(22) + ',' + sc(22) + '^FDCONSIGNEE / TO:^FS',
+            '^FO' + sc(60) + ',' + sc(200) + '^A0N,' + sc(26) + ',' + sc(26) + '^FD' + recipient + '^FS',
+            '^FO' + sc(40) + ',' + sc(265) + '^GB' + sc(732) + ',0,' + sc(2) + '^FS',
+            '^FO' + sc(60) + ',' + sc(290) + '^A0N,' + sc(20) + ',' + sc(20) + '^FDDATE: ' + today + '   |   DOC: ' + orderNo + '^FS',
+            '^FO' + sc(40) + ',' + sc(380) + '^GB' + sc(732) + ',0,' + sc(4) + '^FS',
+            '^FO' + sc(60) + ',' + sc(415) + '^A0N,' + sc(28) + ',' + sc(28) + '^FDGS1 DIGITAL LINK (2D SSCC):^FS',
+            '^FO' + sc(60) + ',' + sc(455) + '^A0N,' + sc(36) + ',' + sc(36) + '^FD' + hri + '^FS',
+            '^FO' + sc(250) + ',' + sc(520) + '^BQN,2,' + (dpi === 300 ? 12 : 8) + '^FDQA,' + digitalLink + '^FS',
+            '^FO' + sc(60) + ',' + sc(920) + '^A0N,' + sc(20) + ',' + sc(20) + '^FD' + digitalLink + '^FS',
+            '^XZ'
+        ].join('\n');
+    }
+
+    const sec = buildSecondaryZpl(meta);
+    const qrBlock = symbology === 'dual'
+        ? [
+            '^FO' + sc(575) + ',' + sc(170) + '^BQN,2,' + qrMag + '^FDQA,' + digitalLink + '^FS',
+            '^FO' + sc(570) + ',' + sc(355) + '^A0N,' + sc(16) + ',' + sc(16) + '^FDGS1 2D DIGITAL LINK^FS'
+        ]
+        : [];
+
+    if (sec) {
+        return [
+            '^XA',
+            '^PW' + pw,
+            '^LL' + sc(1218),
+            '^FO' + sc(40) + ',' + sc(40) + '^GB' + sc(732) + ',' + sc(1138) + ',' + sc(4) + '^FS',
+            '^FO' + sc(60) + ',' + sc(62) + '^A0N,' + sc(22) + ',' + sc(22) + '^FDCONSIGNOR / FROM:^FS',
+            '^FO' + sc(60) + ',' + sc(90) + '^A0N,' + sc(26) + ',' + sc(26) + '^FD' + sender + '^FS',
+            '^FO' + sc(40) + ',' + sc(155) + '^GB' + sc(732) + ',0,' + sc(2) + '^FS',
+            '^FO' + sc(60) + ',' + sc(172) + '^A0N,' + sc(22) + ',' + sc(22) + '^FDCONSIGNEE / TO:^FS',
+            '^FO' + sc(60) + ',' + sc(200) + '^A0N,' + sc(26) + ',' + sc(26) + '^FD' + recipient + '^FS',
+            ...qrBlock,
+            '^FO' + sc(40) + ',' + sc(265) + '^GB' + sc(510) + ',0,' + sc(2) + '^FS',
+            '^FO' + sc(60) + ',' + sc(310) + '^A0N,' + sc(20) + ',' + sc(20) + '^FDDATE: ' + today + '   |   DOC: ' + orderNo + '^FS',
+            '^FO' + sc(40) + ',' + sc(380) + '^GB' + sc(732) + ',0,' + sc(2) + '^FS',
+            '^FO' + sc(60) + ',' + sc(398) + '^A0N,' + sc(22) + ',' + sc(22) + '^FD' + sec.hri + '^FS',
+            '^FO' + sc(65) + ',' + sc(430) + '^BY' + by1dNarrow + ',3,' + sc(125) + '^BCN,' + sc(125) + ',N,N,N,A^FD' + sec.zplData + '^FS',
+            '^FO' + sc(40) + ',' + sc(585) + '^GB' + sc(732) + ',0,' + sc(4) + '^FS',
+            '^FO' + sc(60) + ',' + sc(610) + '^A0N,' + sc(28) + ',' + sc(28) + '^FDSSCC (SERIAL SHIPPING CONTAINER CODE):^FS',
+            '^FO' + sc(60) + ',' + sc(650) + '^A0N,' + sc(36) + ',' + sc(36) + '^FD' + hri + '^FS',
+            '^FO' + sc(65) + ',' + sc(705) + '^BY' + by1d + ',3,' + sc(200) + '^BCN,' + sc(200) + ',N,N,N,D^FD>8>500' + s18 + '^FS',
+            '^XZ'
+        ].join('\n');
+    }
+
+    return [
+        '^XA',
+        '^PW' + pw,
+        '^LL' + sc(1218),
+        '^FO' + sc(40) + ',' + sc(40) + '^GB' + sc(732) + ',' + sc(1138) + ',' + sc(4) + '^FS',
+        '^FO' + sc(60) + ',' + sc(65) + '^A0N,' + sc(24) + ',' + sc(24) + '^FDCONSIGNOR / FROM:^FS',
+        '^FO' + sc(60) + ',' + sc(98) + '^A0N,' + sc(28) + ',' + sc(28) + '^FD' + sender + '^FS',
+        '^FO' + sc(40) + ',' + sc(165) + '^GB' + sc(732) + ',0,' + sc(2) + '^FS',
+        '^FO' + sc(60) + ',' + sc(185) + '^A0N,' + sc(24) + ',' + sc(24) + '^FDCONSIGNEE / TO:^FS',
+        '^FO' + sc(60) + ',' + sc(218) + '^A0N,' + sc(28) + ',' + sc(28) + '^FD' + recipient + '^FS',
+        ...qrBlock,
+        '^FO' + sc(40) + ',' + sc(295) + '^GB' + sc(510) + ',0,' + sc(2) + '^FS',
+        '^FO' + sc(60) + ',' + sc(345) + '^A0N,' + sc(22) + ',' + sc(22) + '^FDDATE: ' + today + '   |   DOC: ' + orderNo + '^FS',
+        '^FO' + sc(40) + ',' + sc(425) + '^GB' + sc(732) + ',0,' + sc(4) + '^FS',
+        '^FO' + sc(60) + ',' + sc(455) + '^A0N,' + sc(30) + ',' + sc(30) + '^FDSSCC (SERIAL SHIPPING CONTAINER CODE):^FS',
+        '^FO' + sc(60) + ',' + sc(500) + '^A0N,' + sc(38) + ',' + sc(38) + '^FD' + hri + '^FS',
+        '^FO' + sc(65) + ',' + sc(565) + '^BY' + by1d + ',3,' + sc(210) + '^BCN,' + sc(210) + ',N,N,N,D^FD>8>500' + s18 + '^FS',
+        '^XZ'
+    ].join('\n');
+}
+
+function renderBuiltZpl() {
+    const out = buildZplString();
+    document.getElementById('zpl-output').textContent = out;
+}
+
+function copyBuiltZpl(btn) {
+    const txt = document.getElementById('zpl-output').textContent;
+    if (navigator.clipboard) {
+        navigator.clipboard.writeText(txt).then(() => {
+            const old = btn.textContent;
+            btn.textContent = 'Copied ZPL-II';
+            setTimeout(() => { btn.textContent = old; }, 1600);
+        });
+    }
+}
+
+function downloadBuiltZpl() {
+    const txt = document.getElementById('zpl-output').textContent;
+    const sscc = normalizeSsccInput(document.getElementById('zpl-sscc').value).s18;
+    const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'sscc_' + sscc + '.zpl';
+    a.click();
+    URL.revokeObjectURL(a.href);
+}
+
+function syncInspectorFromBuilder() {
+    document.getElementById('zpl-inspect-input').value = document.getElementById('zpl-output').textContent;
+    runZplInspection();
+}
+
+function runZplInspection() {
+    const raw = (document.getElementById('zpl-inspect-input').value || '').trim();
+    const report = document.getElementById('zpl-inspect-report');
+    if (!raw) {
+        report.innerHTML = '<div class="diag-item diag-warn">Paste ZPL-II above or click Load Current ZPL.</div>';
+        return;
+    }
+    const hasFrame = /\^XA/i.test(raw) && /\^XZ/i.test(raw);
+    const hasBc = /\^BC/i.test(raw);
+    const hasFnc1 = />8/.test(raw);
+    const hasSubC = />5/.test(raw) || /\^BC[A-Z],[^,]*,[^,]*,[^,]*,[^,]*,D/i.test(raw);
+    const hasQr = /\^BQ/i.test(raw);
+    const ssccMatch = raw.match(/(?:>8)?(?:>5)?00(\d{18})/);
+
+    let ssccOk = false;
+    let ssccMsg = 'No AI (00) 18-digit SSCC found in ^FD stream';
+    if (ssccMatch) {
+        const s18 = ssccMatch[1];
+        const exp = getCD(s18.slice(0, 17));
+        const got = parseInt(s18[17], 10);
+        ssccOk = exp === got;
+        ssccMsg = ssccOk
+            ? 'SSCC (00) ' + s18 + ' Modulo 10 valid (' + got + ')'
+            : 'SSCC (00) ' + s18 + ' invalid check digit (got ' + got + ', expected ' + exp + ')';
+    }
+
+    const row = (cls, msg) => '<div class="diag-item ' + cls + '">' + msg + '</div>';
+    report.innerHTML = [
+        row(hasFrame ? 'diag-ok' : 'diag-err', hasFrame ? 'OK: ^XA ... ^XZ label frame' : 'ERR: Missing ^XA or ^XZ frame'),
+        row(hasBc && hasFnc1 ? 'diag-ok' : (hasBc ? 'diag-err' : 'diag-warn'), hasBc && hasFnc1 ? 'OK: ^BC Code 128 + FNC1 (>8)' : (hasBc ? 'ERR: ^BC missing >8 FNC1 escape' : 'INFO: No 1D ^BC barcode block')),
+        row(hasSubC || !hasBc ? 'diag-ok' : 'diag-warn', hasSubC ? 'OK: Code 128 Subset C (>5 / mode D)' : 'WARN: Subset C (>5) not set'),
+        row(hasQr ? 'diag-ok' : 'diag-warn', hasQr ? 'OK: 2D QR (^BQN) Sunrise 2027' : 'INFO: 1D only (no ^BQ QR block)'),
+        row(ssccOk ? 'diag-ok' : 'diag-err', ssccMsg)
+    ].join('');
+}
+
+function showErpTab(id, btn) {
+    activeErpTab = id;
+    document.querySelectorAll('#zpl-erp .code-tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    ['curl', 'py', 'node', 'batch'].forEach(k => {
+        document.getElementById('erp-code-' + k).style.display = (k === id) ? 'block' : 'none';
+    });
+}
+
+function copyErpSnippet(btn) {
+    const pre = document.getElementById('erp-code-' + activeErpTab);
+    if (pre && navigator.clipboard) {
+        navigator.clipboard.writeText(pre.textContent).then(() => {
+            const old = btn.textContent;
+            btn.textContent = 'Copied';
+            setTimeout(() => { btn.textContent = old; }, 1500);
+        });
+    }
+}
+
+function contactCustomZpl() {
+    const addr = atob('aGk=') + String.fromCharCode(64) + atob('YmlydGgxbWFyay5jb20=');
+    const subj = encodeURIComponent('SSCCAPI: Custom Retailer ZPL-II Template / ERP Integration');
+    if (navigator.clipboard) navigator.clipboard.writeText(addr).catch(() => {});
+    window.location.href = 'mailto:' + addr + '?subject=' + subj;
+}
+
+document.querySelectorAll('#zpl-builder input, #zpl-builder select').forEach(el => {
+    el.addEventListener('input', renderBuiltZpl);
+    el.addEventListener('change', renderBuiltZpl);
+});
+
+renderBuiltZpl();
+syncInspectorFromBuilder();
+</script>
+</body>
+</html>

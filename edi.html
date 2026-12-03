@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EDIFACT DESADV &amp; SAP IDoc EXIDV SSCC Extractor + API · SSCCAPI</title>
+    <meta name="description" content="Free client-side &amp; REST API extractor for SSCC-18 pallet codes in UN/EDIFACT DESADV (GIN+BJ), SAP IDoc DELVRY07 (E1EDL37/E1EDL44 EXIDV), XML &amp; CSV with Modulo 10 validation.">
+    <meta name="keywords" content="EDIFACT DESADV SSCC extractor, GIN+BJ SSCC, SAP IDoc E1EDL44 EXIDV, SAP E1EDL37 EXIDV, DELVRY07 SSCC parser, EDI SSCC validator, DESADV01 NVE extractor, POST /extract SSCC API">
+    <meta name="author" content="SSCCAPI">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://ssccapi.com/edi">
+    <link rel="alternate" type="text/plain" href="https://ssccapi.com/llms.txt" title="LLMs.txt AI Agent Documentation">
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+    <link rel="apple-touch-icon" href="/icon-192.png">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ssccapi.com/edi">
+    <meta property="og:title" content="EDIFACT DESADV &amp; SAP IDoc EXIDV SSCC Extractor + API · SSCCAPI">
+    <meta property="og:description" content="Extract, deduplicate, and Modulo-10 validate SSCC-18 pallet codes from UN/EDIFACT DESADV (GIN+BJ), SAP IDoc EXIDV, XML &amp; CSV directly in your browser or via zero-auth REST API.">
+    <meta property="og:image" content="https://ssccapi.com/og-image.png">
+    <meta property="og:site_name" content="SSCCAPI">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="EDIFACT DESADV &amp; SAP IDoc EXIDV SSCC Extractor + API">
+    <meta name="twitter:description" content="Free browser-side &amp; REST API parser for SSCC-18 pallet numbers in UN/EDIFACT DESADV (GIN+BJ), SAP IDoc DELVRY07 EXIDV, XML, and CSV.">
+    <meta name="twitter:image" content="https://ssccapi.com/og-image.png">
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "SSCCAPI EDIFACT DESADV & SAP IDoc EXIDV Extractor",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Web, Linux, Windows, SAP, EDI Middleware",
+          "url": "https://ssccapi.com/edi",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "EUR"
+          },
+          "description": "Zero-upload browser parser and zero-auth REST API endpoint (POST /extract) for extracting and Modulo-10 validating SSCC-18 codes in UN/EDIFACT DESADV, SAP IDoc DELVRY03/07, XML, and CSV."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "SSCCAPI", "item": "https://ssccapi.com/" },
+            { "@type": "ListItem", "position": 2, "name": "EDIFACT & SAP IDoc Extractor", "item": "https://ssccapi.com/edi" }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Where is the SSCC stored in UN/EDIFACT DESADV messages?",
+              "acceptedAnswer": { "@type": "Answer", "text": "In UN/EDIFACT DESADV (Despatch Advice), each pallet or logistic handling unit SSCC-18 is transmitted in segment GIN with qualifier BJ (for example GIN+BJ+356012345600000016'), and occasionally inside RFF+SI, RFF+AAK, or PAC segments." }
+            },
+            {
+              "@type": "Question",
+              "name": "Which SAP IDoc segments and fields contain the SSCC?",
+              "acceptedAnswer": { "@type": "Answer", "text": "In SAP DELVRY03, DELVRY07, and DESADV01 IDocs, the 18-digit SSCC (or 20-digit zero-padded NVE) is stored in field EXIDV (and EXIDV2) inside handling unit segments E1EDL37 (header) and E1EDL44 (item)." }
+            },
+            {
+              "@type": "Question",
+              "name": "Does the extractor support custom UN/EDIFACT UNA service string advice delimiters?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Yes. Both the browser extractor and POST https://ssccapi.com/extract inspect the 6-character UNA header (when present) to automatically resolve custom component, element, and segment terminator characters." }
+            },
+            {
+              "@type": "Question",
+              "name": "How can I automate EDI SSCC validation in CI or middleware using POST /extract?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Send raw EDIFACT, SAP IDoc XML, or CSV payloads (up to 1 MB) as text/plain or JSON to POST https://ssccapi.com/extract with no API key required (free tier: 500 requests/hour per IP)." }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg:             #0b0e14;
+            --surface:        #121722;
+            --surface-card:   #0f141f;
+            --surface-hover:  #182030;
+            --border:         #222c3d;
+            --text:           #f8fafc;
+            --muted:          #94a3b8;
+            --text-dim:       #64748b;
+            --primary:        #f59e0b;
+            --primary-hover:  #fbbf24;
+            --accent-cyan:    #38bdf8;
+            --success:        #10b981;
+            --danger:         #ef4444;
+            --purple:         #a855f7;
+            --font-mono:      'JetBrains Mono', monospace;
+            --font-sans:      'Plus Jakarta Sans', -apple-system, sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; overflow-x: clip; max-width: 100%; }
+
+        body {
+            overflow-x: clip;
+            max-width: 100%;
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: var(--font-sans);
+            font-size: 14.5px;
+            line-height: 1.7;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+            background-size: 36px 36px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .site-header {
+            border-bottom: 1px solid var(--border);
+            padding: 0.72rem 1.25rem;
+            position: sticky;
+            top: 0;
+            background: rgba(11, 14, 20, 0.94);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            z-index: 100;
+        }
+        .header-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .nav-brand {
+            font-family: var(--font-mono);
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            white-space: nowrap;
+        }
+        .brand-dot {
+            width: 8px; height: 8px; background: var(--success);
+            border-radius: 50%; display: inline-block; box-shadow: 0 0 10px var(--success);
+        }
+        .brand-sep { color: var(--text-dim); font-weight: 400; margin: 0 1px; }
+        .brand-sub { color: var(--primary); font-weight: 600; }
+        .nav-links { display: flex; align-items: center; gap: 0.4rem; flex-wrap: nowrap; }
+        .nav-pill {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 0.3rem 0.62rem;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--muted);
+            text-decoration: none;
+            transition: all 0.2s ease;
+            line-height: 1.2;
+        }
+        .nav-pill:hover, .nav-pill.active {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: rgba(245, 158, 11, 0.08);
+        }
+        @media (max-width: 640px) {
+            .site-header { padding: 0.55rem 0.75rem; }
+            .header-inner { flex-wrap: wrap; gap: 0.5rem; }
+            .nav-brand { font-size: 0.88rem; }
+            .brand-sub, .brand-sep { display: none; }
+            .nav-links {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.35rem;
+                width: 100%;
+            }
+            .nav-pill {
+                flex: 1 1 auto;
+                font-size: 0.7rem;
+                padding: 0.38rem 0.35rem;
+                text-align: center;
+            }
+            .course-hero { padding: 18px 14px; }
+            .code-tabs { flex-wrap: wrap; }
+            .code-tab-group { flex-wrap: wrap; }
+            pre { font-size: 11px; padding: 12px; }
+        }
+
+        .wrapper {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 28px 20px 80px;
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 28px;
+            align-items: start;
+        }
+        .wrapper > * { min-width: 0; max-width: 100%; }
+        .main-col { min-width: 0; }
+        @media (max-width: 920px) {
+            .wrapper { grid-template-columns: 1fr; gap: 20px; padding: 20px 14px 64px; }
+            .roadmap-sidebar { position: static !important; max-height: none !important; }
+        }
+
+        .roadmap-sidebar {
+            position: sticky;
+            top: 72px;
+            max-height: calc(100vh - 92px);
+            overflow-y: auto;
+            background: var(--surface-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+        }
+        .progress-head {
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        .sidebar-list { display: flex; flex-direction: column; gap: 5px; }
+        .sidebar-step {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 12.5px;
+            transition: all 0.16s ease;
+        }
+        .sidebar-step:hover {
+            background: var(--surface-hover);
+            color: var(--text);
+            border-color: var(--border);
+        }
+        .step-num {
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            color: var(--primary);
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .step-meta { display: flex; flex-direction: column; line-height: 1.25; }
+        .step-meta small { font-family: var(--font-mono); font-size: 10px; color: var(--text-dim); margin-top: 2px; }
+        .sidebar-divider { height: 1px; background: var(--border); margin: 12px 0; }
+        .sidebar-quick-links { display: flex; flex-direction: column; gap: 6px; }
+        .sidebar-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 10px;
+            border-radius: 7px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            text-decoration: none;
+            background: var(--primary);
+            color: #0b0e14;
+            transition: opacity 0.15s;
+        }
+        .sidebar-cta:hover { opacity: 0.9; }
+        .sidebar-cta.secondary {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            color: var(--muted);
+        }
+        .sidebar-cta.secondary:hover { border-color: var(--primary); color: var(--primary); }
+
+        .course-hero {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(245, 158, 11, 0.05) 60%, var(--surface-card));
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 26px 28px;
+            margin-bottom: 22px;
+        }
+        .hero-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: var(--accent-cyan);
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 3px 10px;
+            border-radius: 99px;
+            margin-bottom: 12px;
+        }
+        .course-hero h1 {
+            font-family: var(--font-mono);
+            font-size: clamp(22px, 3vw, 31px);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: 10px;
+        }
+        .course-hero h1 em { color: var(--primary); font-style: normal; }
+        .course-hero p { color: var(--muted); font-size: 14px; max-width: 720px; margin-bottom: 16px; }
+        .hero-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--muted);
+        }
+        .hero-pill {
+            padding: 4px 9px;
+            border-radius: 6px;
+            background: rgba(11, 14, 20, 0.7);
+            border: 1px solid var(--border);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .module-card {
+            background: var(--surface-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px 26px;
+            margin-bottom: 22px;
+            scroll-margin-top: 76px;
+        }
+        @media (max-width: 560px) { .module-card { padding: 18px 16px; } }
+        .module-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding-bottom: 14px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid var(--border);
+        }
+        .module-badge {
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--primary);
+            margin-bottom: 4px;
+            display: block;
+        }
+        .module-card h2 {
+            font-family: var(--font-mono);
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text);
+            margin: 0;
+            letter-spacing: -0.01em;
+        }
+        .module-card p { color: #cbd5e1; margin-bottom: 12px; }
+        strong { color: var(--text); }
+        code {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            padding: 1px 6px;
+            border-radius: 5px;
+            color: var(--primary);
+        }
+        a { color: var(--primary); }
+
+        .edi-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .btn-primary-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 7px;
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            font-weight: 700;
+            border: none;
+            background: var(--primary);
+            color: #0b0e14;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .btn-primary-action:hover { opacity: 0.92; }
+        .btn-sec-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 7px;
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            font-weight: 600;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text);
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .btn-sec-action:hover { border-color: var(--primary); color: var(--primary); }
+
+        .edi-textarea {
+            width: 100%;
+            background: #080a0f;
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            line-height: 1.5;
+            padding: 12px;
+            border-radius: 9px;
+            margin-bottom: 14px;
+        }
+        .edi-textarea:focus { outline: none; border-color: var(--primary); }
+
+        .summary-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+        }
+        .stat-pill {
+            padding: 5px 10px;
+            border-radius: 7px;
+            background: #080a0f;
+            border: 1px solid var(--border);
+            color: var(--muted);
+        }
+        .stat-pill.ok { border-color: rgba(16, 185, 129, 0.4); color: var(--success); }
+        .stat-pill.err { border-color: rgba(239, 68, 68, 0.4); color: #fca5a5; }
+        .stat-pill.warn { border-color: rgba(245, 158, 11, 0.4); color: var(--primary); }
+        .stat-pill.info { border-color: rgba(56, 189, 248, 0.4); color: var(--accent-cyan); }
+
+        .table-wrap { overflow-x: auto; margin: 12px 0 16px; }
+        table.data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+        }
+        table.data-table th {
+            text-align: left;
+            padding: 9px 11px;
+            background: #0b0e14;
+            border: 1px solid var(--border);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--muted);
+        }
+        table.data-table td {
+            padding: 9px 11px;
+            border: 1px solid var(--border);
+            color: #cbd5e1;
+            vertical-align: middle;
+        }
+        .badge-valid {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--success);
+        }
+        .badge-invalid {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            color: #fca5a5;
+        }
+        .badge-dup {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            padding: 1px 5px;
+            border-radius: 4px;
+            background: rgba(245, 158, 11, 0.14);
+            color: var(--primary);
+            margin-left: 5px;
+        }
+
+        pre {
+            background: #07090d;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 16px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            line-height: 1.55;
+            color: #e2e8f0;
+            overflow-x: auto;
+            white-space: pre;
+        }
+        .code-tabs {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: #080a0f;
+            border: 1px solid var(--border);
+            border-bottom: none;
+            border-radius: 10px 10px 0 0;
+            padding: 6px 10px;
+            margin-top: 12px;
+        }
+        .code-tabs + pre {
+            border-top-left-radius: 0;
+            border-top-right-radius: 0;
+            margin-top: 0;
+        }
+        .code-tab-group { display: flex; gap: 5px; }
+        .code-tab-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--muted);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .code-tab-btn.active {
+            background: rgba(245, 158, 11, 0.12);
+            border-color: rgba(245, 158, 11, 0.35);
+            color: var(--primary);
+        }
+
+        .faq-item {
+            border: 1px solid var(--border);
+            background: #0b0e14;
+            border-radius: 10px;
+            padding: 13px 15px;
+            margin-bottom: 10px;
+        }
+        .faq-item h3 { margin: 0 0 6px; font-family: var(--font-mono); font-size: 13.5px; color: var(--text); }
+        .faq-item p { margin: 0; font-size: 13px; color: var(--muted); }
+
+        .site-footer {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 18px 20px 36px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            color: var(--text-dim);
+        }
+        .site-footer a { color: var(--muted); text-decoration: none; }
+        .site-footer a:hover { color: var(--primary); }
+    </style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+        <div class="nav-brand">
+            <a href="/" style="color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:0.45rem;" title="SSCCAPI Home">
+                <span class="brand-dot"></span>
+                <span>ssccapi.com</span>
+            </a>
+            <span class="brand-sep">/</span>
+            <span class="brand-sub">edi</span>
+        </div>
+        <nav class="nav-links">
+            <a class="nav-pill" href="/">Studio</a>
+            <a class="nav-pill" href="/calculator">Calculator</a>
+            <a class="nav-pill" href="/zpl">ZPL</a>
+            <a class="nav-pill active" href="/edi">EDI</a>
+            <a class="nav-pill" href="/guide">Guide</a>
+            <a class="nav-pill" href="/docs">API</a>
+        </nav>
+    </div>
+</header>
+
+<div class="wrapper">
+    <aside class="roadmap-sidebar" aria-label="EDI Tool Navigation">
+        <div class="progress-head">EDI &amp; IDoc Workspace</div>
+        <nav class="sidebar-list">
+            <a href="#edi-extractor" class="sidebar-step">
+                <span class="step-num">01</span>
+                <span class="step-meta"><strong>Live SSCC Extractor</strong><small>Zero-upload browser parser</small></span>
+            </a>
+            <a href="#edi-reference" class="sidebar-step">
+                <span class="step-num">02</span>
+                <span class="step-meta"><strong>EDI &amp; SAP Mapping</strong><small>GIN+BJ · E1EDL44 EXIDV</small></span>
+            </a>
+            <a href="#edi-api" class="sidebar-step">
+                <span class="step-num">03</span>
+                <span class="step-meta"><strong>POST /extract API</strong><small>Zero-auth · 1 MB payload</small></span>
+            </a>
+            <a href="#edi-faq" class="sidebar-step">
+                <span class="step-num">04</span>
+                <span class="step-meta"><strong>EDIFACT &amp; SAP FAQ</strong><small>UNA · NVE · ASN 856</small></span>
+            </a>
+        </nav>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-quick-links">
+            <a class="sidebar-cta" href="/zpl">Zebra ZPL-II Builder</a>
+            <a class="sidebar-cta secondary" href="/">Label Studio</a>
+            <a class="sidebar-cta secondary" href="/docs">OpenAPI 3.1 Docs</a>
+        </div>
+    </aside>
+
+    <main class="main-col">
+        <section class="course-hero">
+            <div class="hero-kicker">UN/EDIFACT DESADV · SAP IDoc DELVRY07 · XML &amp; CSV</div>
+            <h1>EDIFACT <em>DESADV</em> &amp; SAP IDoc <em>EXIDV</em> SSCC Extractor</h1>
+            <p>Extract, deduplicate, and Modulo-10 validate every SSCC-18 pallet code inside <strong>UN/EDIFACT DESADV</strong> (<code>GIN+BJ</code>, <code>RFF+SI</code>), <strong>SAP IDoc</strong> (<code>E1EDL37</code> / <code>E1EDL44</code> <code>EXIDV</code>), XML, and CSV files. Runs 100% locally in your browser or via zero-auth <code>POST /extract</code>.</p>
+            <div class="hero-pills">
+                <span class="hero-pill">100% Client-Side Privacy</span>
+                <span class="hero-pill">UNA Delimiter Aware</span>
+                <span class="hero-pill">SAP EXIDV / NVE Ready</span>
+                <span class="hero-pill">Zero-Auth REST API</span>
+            </div>
+        </section>
+
+        <!-- SECTION 1: LIVE EXTRACTOR -->
+        <section id="edi-extractor" class="module-card">
+            <div class="module-header">
+                <div>
+                    <span class="module-badge">01 · Client-Side Parser (Zero Data Uploaded)</span>
+                    <h2>Live EDIFACT, SAP IDoc XML &amp; CSV Extractor</h2>
+                </div>
+            </div>
+
+            <div class="edi-toolbar">
+                <button type="button" class="btn-sec-action" onclick="loadSample('edifact')">Load EDIFACT DESADV</button>
+                <button type="button" class="btn-sec-action" onclick="loadSample('idoc')">Load SAP IDoc XML (DELVRY07)</button>
+                <button type="button" class="btn-sec-action" onclick="loadSample('errors')">Load Mixed Errors Sample</button>
+                <label class="btn-sec-action" style="cursor:pointer;">
+                    Upload File
+                    <input type="file" id="edi-file-input" accept=".edi,.txt,.xml,.csv,.idoc" style="display:none;" onchange="handleFileUpload(this)">
+                </label>
+                <button type="button" class="btn-sec-action" onclick="clearEdiInput()">Clear</button>
+            </div>
+
+            <textarea id="edi-input" class="edi-textarea" rows="9" spellcheck="false" placeholder="Paste UN/EDIFACT DESADV, SAP IDoc XML (DELVRY03/07), ASN XML, or CSV here..."></textarea>
+
+            <div id="edi-summary" class="summary-pills"></div>
+
+            <div class="edi-toolbar">
+                <button type="button" class="btn-primary-action" onclick="copyValidSsccs(this)">Copy Valid SSCCs</button>
+                <button type="button" class="btn-sec-action" onclick="exportEdi('csv')">Download CSV</button>
+                <button type="button" class="btn-sec-action" onclick="exportEdi('json')">Download JSON</button>
+            </div>
+
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>SSCC-18</th>
+                            <th>Status</th>
+                            <th>Source Segment / Tag</th>
+                            <th>GS1 Country</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="edi-results-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECTION 2: MAPPING REFERENCE -->
+        <section id="edi-reference" class="module-card">
+            <div class="module-header">
+                <div>
+                    <span class="module-badge">02 · Segment Reference</span>
+                    <h2>Where SSCC-18 Lives Across Logistics Standards</h2>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Standard / Message</th>
+                            <th>Segment / XML Element</th>
+                            <th>Qualifier / Field</th>
+                            <th>Example Payload</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>UN/EDIFACT DESADV</strong></td>
+                            <td><code>GIN</code> (Goods Identity Number)</td>
+                            <td><code>BJ</code> (Serial Shipping Container Code)</td>
+                            <td><code>GIN+BJ+356012345600000016'</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>UN/EDIFACT DESADV</strong></td>
+                            <td><code>RFF</code> / <code>PAC</code></td>
+                            <td><code>RFF+SI</code>, <code>RFF+AAK</code></td>
+                            <td><code>RFF+SI:356012345600000016'</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>SAP IDoc DELVRY03 / 07</strong></td>
+                            <td><code>E1EDL37</code> / <code>E1EDL44</code></td>
+                            <td><code>&lt;EXIDV&gt;</code>, <code>&lt;EXIDV2&gt;</code></td>
+                            <td><code>&lt;EXIDV&gt;00356012345600000016&lt;/EXIDV&gt;</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>ANSI X12 856 ASN</strong></td>
+                            <td><code>MAN</code> (Marks and Numbers)</td>
+                            <td><code>GM</code> (SSCC-18 + AI 00)</td>
+                            <td><code>MAN*GM*00356012345600000016~</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>GS1-128 / 2D QR Label</strong></td>
+                            <td>AI <code>(00)</code></td>
+                            <td>20 digits (<code>00</code> + 18-digit SSCC)</td>
+                            <td><code>(00) 3 5601234 560000001 6</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECTION 3: REST API -->
+        <section id="edi-api" class="module-card">
+            <div class="module-header">
+                <div>
+                    <span class="module-badge">03 · Zero-Auth REST Automation</span>
+                    <h2>Validate EDI Payloads in Pipelines via <code>POST /extract</code></h2>
+                </div>
+            </div>
+            <p>Send raw EDIFACT, SAP IDoc XML, or CSV payloads up to <strong>1 MB</strong> to <code>https://ssccapi.com/extract</code> with no API key required (free tier: 500 requests/hour per IP). Returns detected format, counts, duplicate flags, and per-SSCC check digit diagnostics.</p>
+
+            <div class="code-tabs">
+                <div class="code-tab-group">
+                    <button type="button" class="code-tab-btn active" onclick="showApiTab('curl-edi', this)">cURL (EDIFACT)</button>
+                    <button type="button" class="code-tab-btn" onclick="showApiTab('curl-idoc', this)">cURL (SAP IDoc)</button>
+                    <button type="button" class="code-tab-btn" onclick="showApiTab('py', this)">Python</button>
+                    <button type="button" class="code-tab-btn" onclick="showApiTab('node', this)">Node.js</button>
+                </div>
+                <button type="button" class="btn-sec-action" style="padding:4px 10px;font-size:11px;" onclick="copyApiSnippet(this)">Copy</button>
+            </div>
+            <pre id="api-code-curl-edi">curl -s -X POST "https://ssccapi.com/extract" \
+  -H "Content-Type: text/plain" \
+  -d "UNA:+.? 'UNB+UNOC:3+SENDER+RECEIVER+261203:1200+1'GIN+BJ+356012345600000016'"</pre>
+            <pre id="api-code-curl-idoc" style="display:none;">curl -s -X POST "https://ssccapi.com/extract" \
+  -H "Content-Type: text/plain" \
+  --data-binary @delvry07_idoc.xml</pre>
+            <pre id="api-code-py" style="display:none;">import json, urllib.request
+
+with open("desadv.edi", "rb") as f:
+    payload = f.read()
+
+req = urllib.request.Request(
+    "https://ssccapi.com/extract",
+    data=payload,
+    headers={"Content-Type": "text/plain"},
+    method="POST",
+)
+res = json.loads(urllib.request.urlopen(req, timeout=10).read())
+print(res["summary"], res["results"])</pre>
+            <pre id="api-code-node" style="display:none;">import fs from "node:fs";
+
+const payload = fs.readFileSync("delvry07_idoc.xml", "utf8");
+const res = await fetch("https://ssccapi.com/extract", {
+  method: "POST",
+  headers: { "Content-Type": "text/plain" },
+  body: payload,
+});
+const data = await res.json();
+console.log(data.summary, data.results);</pre>
+        </section>
+
+        <!-- SECTION 4: FAQ -->
+        <section id="edi-faq" class="module-card">
+            <div class="module-header">
+                <div>
+                    <span class="module-badge">04 · Reference</span>
+                    <h2>EDIFACT DESADV &amp; SAP IDoc FAQ</h2>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <h3>Where is the SSCC stored in UN/EDIFACT DESADV messages?</h3>
+                <p>Each pallet or shipping container SSCC-18 appears in <code>GIN+BJ+&lt;SSCC&gt;'</code> inside the CPS/PAC packaging loop, and occasionally in <code>RFF+SI</code> or <code>RFF+AAK</code>.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Which SAP IDoc segments and fields contain the SSCC?</h3>
+                <p>In SAP <code>DELVRY03</code>, <code>DELVRY07</code>, and <code>DESADV01</code> IDocs, the 18-digit SSCC (or 20-digit <code>00</code>-prefixed NVE) lives in <code>&lt;EXIDV&gt;</code> and <code>&lt;EXIDV2&gt;</code> inside <code>E1EDL37</code> and <code>E1EDL44</code>.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Does the extractor support custom UN/EDIFACT <code>UNA</code> service string delimiters?</h3>
+                <p>Yes. When a message begins with the 6-character <code>UNA</code> advice header, both the browser parser and <code>POST /extract</code> automatically use your custom component, element, and segment terminator characters.</p>
+            </div>
+            <div class="faq-item">
+                <h3>How can I automate EDI SSCC validation in middleware using <code>POST /extract</code>?</h3>
+                <p>POST raw text payloads up to 1 MB directly to <code>https://ssccapi.com/extract</code> with no API key required (free limit: 500 requests/hour per IP) to catch Modulo-10 typos or duplicate SSCCs before dispatching an ASN.</p>
+            </div>
+        </section>
+    </main>
+</div>
+
+<footer class="site-footer">
+    <span>SSCCAPI · EDIFACT DESADV &amp; SAP IDoc EXIDV Extractor</span>
+    <span style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="/">Studio</a>
+        <a href="/calculator">Calculator</a>
+        <a href="/zpl">ZPL</a>
+        <a href="/edi">EDI</a>
+        <a href="/guide">Guide</a>
+        <a href="/docs">API Docs</a>
+    </span>
+</footer>
+
+<script>
+const GS1_COUNTRIES = [
+    [[0,19],'US','US/CA'], [[30,39],'US','US'], [[60,139],'US','US/CA'],
+    [[300,379],'FR','France'], [[380,380],'BG','Bulgaria'], [[383,383],'SI','Slovenia'],
+    [[385,385],'HR','Croatia'], [[387,387],'BA','Bosnia'], [[400,440],'DE','Germany'],
+    [[450,459],'JP','Japan'], [[490,499],'JP','Japan'], [[460,469],'RU','Russia'],
+    [[500,509],'GB','United Kingdom'], [[520,521],'GR','Greece'], [[539,539],'IE','Ireland'],
+    [[540,549],'BE','Belgium/Lux'], [[560,560],'PT','Portugal'], [[570,579],'DK','Denmark'],
+    [[590,590],'PL','Poland'], [[594,594],'RO','Romania'], [[599,599],'HU','Hungary'],
+    [[640,649],'FI','Finland'], [[690,699],'CN','China'], [[700,709],'NO','Norway'],
+    [[730,739],'SE','Sweden'], [[750,750],'MX','Mexico'], [[760,769],'CH','Switzerland'],
+    [[800,839],'IT','Italy'], [[840,849],'ES','Spain'], [[858,858],'SK','Slovakia'],
+    [[859,859],'CZ','Czechia'], [[870,879],'NL','Netherlands'], [[880,880],'KR','South Korea'],
+    [[890,890],'IN','India'], [[900,919],'AT','Austria'], [[930,939],'AU','Australia']
+];
+
+const SAMPLES = {
+    edifact: "UNA:+.? '\nUNB+UNOC:3+5601234000018:14+8412345000012:14+261203:1200+1042'\nUNH+1+DESADV:D:96A:UN:EAN005'\nBGM+351+ASN-2026-881+9'\nCPS+1'\nPAC+1++201'\nGIN+BJ+356012345600000016'\nCPS+2'\nPAC+1++201'\nGIN+BJ+356012345600000023'\nCPS+3'\nPAC+1++201'\nGIN+BJ+003841234500000018'\nUNT+12+1'\nUNZ+1+1042'",
+    idoc: "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<DELVRY07>\n  <IDOC BEGIN=\"1\">\n    <EDI_DC40><IDOCTYP>DELVRY07</IDOCTYP><MESTYP>DESADV</MESTYP></EDI_DC40>\n    <E1EDL20>\n      <VBELN>0080041290</VBELN>\n      <E1EDL37>\n        <EXIDV>00356012345600000016</EXIDV>\n        <VHILM>EUROPAL</VHILM>\n        <E1EDL44><POSNR>000010</POSNR><MATNR>SKU-1042</MATNR></E1EDL44>\n      </E1EDL37>\n      <E1EDL37>\n        <EXIDV>340123450000000013</EXIDV>\n        <VHILM>EUROPAL</VHILM>\n        <E1EDL44><POSNR>000020</POSNR><MATNR>SKU-2090</MATNR></E1EDL44>\n      </E1EDL37>\n    </E1EDL20>\n  </IDOC>\n</DELVRY07>",
+    errors: "UNA:+.? '\nGIN+BJ+356012345600000016'\nGIN+BJ+356012345600000019'\nGIN+BJ+356012345600000016'\nRFF+SI:384123450000000015'"
+};
+
+let lastExtracted = [];
+let lastFormat = 'edifact';
+let activeApiTab = 'curl-edi';
+
+function esc(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function getCD(s17) {
+    let sum = 0;
+    const d = String(s17).split('').reverse();
+    for (let i = 0; i < d.length; i++) sum += parseInt(d[i], 10) * (i % 2 === 0 ? 3 : 1);
+    return (10 - (sum % 10)) % 10;
+}
+
+function lookupCountry(s18) {
+    const p = parseInt(s18.slice(1, 4), 10);
+    for (const [[lo, hi], code, name] of GS1_COUNTRIES) {
+        if (p >= lo && p <= hi) return code + ' (' + p + ') · ' + name;
+    }
+    return 'Prefix ' + p;
+}
+
+function detectFormat(text) {
+    const t = text.trimStart();
+    if (/^UNA|^UNB\+/.test(t)) return 'UN/EDIFACT';
+    if (/<\?xml|<ORDERS|<DESADV|<IDOC|<EDI_DC|<DELVRY/i.test(t)) return 'SAP IDoc / XML';
+    if (/^[A-Z]{3}\+/.test(t)) return 'UN/EDIFACT';
+    return 'Generic CSV/TXT';
+}
+
+function extractSsccs(text) {
+    const fmt = detectFormat(text);
+    const items = [];
+    const seen = new Set();
+
+    const addCandidate = (raw, source) => {
+        const clean = String(raw || '').replace(/\D/g, '');
+        let s18 = null;
+        if (clean.length === 18) s18 = clean;
+        else if (clean.length === 20 && clean.startsWith('00')) s18 = clean.slice(2);
+        else return;
+
+        const provided = parseInt(s18[17], 10);
+        const expected = getCD(s18.slice(0, 17));
+        const valid = provided === expected;
+        const duplicate = seen.has(s18);
+        seen.add(s18);
+        items.push({
+            sscc: s18,
+            valid,
+            provided,
+            expected,
+            duplicate,
+            source,
+            country: lookupCountry(s18)
+        });
+    };
+
+    if (fmt === 'UN/EDIFACT') {
+        let compSep = ':';
+        let elemSep = '+';
+        let segTerm = "'";
+        const una = text.match(/^UNA(.{6})/);
+        if (una) {
+            compSep = una[1][0];
+            elemSep = una[1][1];
+            segTerm = una[1][5];
+        }
+        const segs = text.replace(/\r?\n/g, '').split(segTerm).map(s => s.trim()).filter(Boolean);
+        segs.forEach((seg, idx) => {
+            const els = seg.split(elemSep);
+            const tag = els[0];
+            if (tag === 'GIN') {
+                const isBj = els[1] === 'BJ';
+                const rest = isBj ? els.slice(2) : els.slice(1);
+                rest.forEach(el => el.split(compSep).forEach(p => addCandidate(p, (isBj ? 'GIN+BJ' : 'GIN') + ' (seg ' + (idx + 1) + ')')));
+            } else if (tag === 'RFF') {
+                els.slice(1).forEach(el => {
+                    const parts = el.split(compSep);
+                    if ((parts[0] === 'SI' || parts[0] === 'AAK') && parts[1]) {
+                        addCandidate(parts[1], 'RFF+' + parts[0] + ' (seg ' + (idx + 1) + ')');
+                    }
+                });
+            } else if (tag === 'PAC') {
+                els.slice(1).forEach(el => el.split(compSep).forEach(p => addCandidate(p, 'PAC (seg ' + (idx + 1) + ')')));
+            }
+        });
+    } else if (fmt === 'SAP IDoc / XML') {
+        const tags = ['EXIDV', 'EXIDV2', 'VHILM_KU', 'SSCC', 'NVE', 'GIN', 'SERIAL_SHIP', 'ShipmentContainerId', 'ContainerId', 'PackageId', 'PalletId', 'HandlingUnitId'];
+        tags.forEach(tag => {
+            const re = new RegExp('<' + tag + '[^>]*>([^<]+)</' + tag + '>', 'gi');
+            let m;
+            while ((m = re.exec(text)) !== null) {
+                addCandidate(m[1].trim(), '<' + tag + '>');
+            }
+        });
+    }
+
+    if (items.length === 0 && text.trim()) {
+        const re = /(?:\(00\)(\d{18}))|(?<!\d)(?:(00\d{18})|(\d{18})(?!\d))/g;
+        let m;
+        while ((m = re.exec(text)) !== null) {
+            const tok = m[1] || m[2] || m[3];
+            if (tok) addCandidate(tok, fmt === 'Generic CSV/TXT' ? 'Text / CSV' : fmt + ' fallback');
+        }
+    }
+
+    return { fmt, items };
+}
+
+function runExtraction() {
+    const raw = document.getElementById('edi-input').value || '';
+    const { fmt, items } = extractSsccs(raw);
+    lastExtracted = items;
+    lastFormat = fmt;
+
+    const validCount = items.filter(i => i.valid).length;
+    const invalidCount = items.length - validCount;
+    const dupCount = items.filter(i => i.duplicate).length;
+
+    document.getElementById('edi-summary').innerHTML = [
+        '<span class="stat-pill info">Format: ' + esc(fmt) + '</span>',
+        '<span class="stat-pill">Total: ' + items.length + '</span>',
+        '<span class="stat-pill ok">Valid: ' + validCount + '</span>',
+        '<span class="stat-pill ' + (invalidCount ? 'err' : '') + '">Invalid: ' + invalidCount + '</span>',
+        '<span class="stat-pill ' + (dupCount ? 'warn' : '') + '">Duplicates: ' + dupCount + '</span>'
+    ].join('');
+
+    const tbody = document.getElementById('edi-results-body');
+    if (items.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="color:var(--muted);text-align:center;">No 18-digit SSCC or 20-digit AI (00) codes detected yet.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = items.map((it, idx) => {
+        const statusHtml = it.valid
+            ? '<span class="badge-valid">VALID</span>'
+            : '<span class="badge-invalid">INVALID (exp ' + it.expected + ')</span>';
+        const dupHtml = it.duplicate ? '<span class="badge-dup">DUP</span>' : '';
+        return '<tr>' +
+            '<td>' + (idx + 1) + '</td>' +
+            '<td><code>' + esc(it.sscc) + '</code>' + dupHtml + '</td>' +
+            '<td>' + statusHtml + '</td>' +
+            '<td><code>' + esc(it.source) + '</code></td>' +
+            '<td>' + esc(it.country) + '</td>' +
+            '<td><a href="/?sscc=' + encodeURIComponent(it.sscc) + '&label=1" rel="nofollow">Studio</a></td>' +
+        '</tr>';
+    }).join('');
+}
+
+function loadSample(kind) {
+    document.getElementById('edi-input').value = SAMPLES[kind] || '';
+    runExtraction();
+}
+
+function clearEdiInput() {
+    document.getElementById('edi-input').value = '';
+    runExtraction();
+}
+
+function handleFileUpload(input) {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+        document.getElementById('edi-input').value = String(reader.result || '');
+        runExtraction();
+    };
+    reader.readAsText(file);
+}
+
+function copyValidSsccs(btn) {
+    const list = [...new Set(lastExtracted.filter(i => i.valid).map(i => i.sscc))].join('\n');
+    if (list && navigator.clipboard) {
+        navigator.clipboard.writeText(list).then(() => {
+            const old = btn.textContent;
+            btn.textContent = 'Copied Valid SSCCs';
+            setTimeout(() => { btn.textContent = old; }, 1600);
+        });
+    }
+}
+
+function exportEdi(kind) {
+    if (!lastExtracted.length) return;
+    let content = '';
+    let mime = 'text/plain;charset=utf-8';
+    let ext = kind;
+    if (kind === 'json') {
+        content = JSON.stringify({ format: lastFormat, results: lastExtracted }, null, 2);
+        mime = 'application/json;charset=utf-8';
+    } else {
+        const rows = [['index', 'sscc', 'valid', 'expected_cd', 'duplicate', 'source', 'country']];
+        lastExtracted.forEach((r, i) => rows.push([i + 1, r.sscc, r.valid, r.expected, r.duplicate, '"' + r.source.replace(/"/g, '""') + '"', '"' + r.country.replace(/"/g, '""') + '"']));
+        content = rows.map(r => r.join(',')).join('\n');
+        mime = 'text/csv;charset=utf-8';
+    }
+    const blob = new Blob([content], { type: mime });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'sscc_edi_extract.' + ext;
+    a.click();
+    URL.revokeObjectURL(a.href);
+}
+
+function showApiTab(id, btn) {
+    activeApiTab = id;
+    document.querySelectorAll('#edi-api .code-tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    ['curl-edi', 'curl-idoc', 'py', 'node'].forEach(k => {
+        document.getElementById('api-code-' + k).style.display = (k === id) ? 'block' : 'none';
+    });
+}
+
+function copyApiSnippet(btn) {
+    const pre = document.getElementById('api-code-' + activeApiTab);
+    if (pre && navigator.clipboard) {
+        navigator.clipboard.writeText(pre.textContent).then(() => {
+            const old = btn.textContent;
+            btn.textContent = 'Copied';
+            setTimeout(() => { btn.textContent = old; }, 1500);
+        });
+    }
+}
+
+document.getElementById('edi-input').addEventListener('input', runExtraction);
+loadSample('edifact');
+</script>
+</body>
+</html>

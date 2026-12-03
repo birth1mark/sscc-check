@@ -1880,7 +1880,7 @@
         var map = { 'index.html': '', 'calculator.html': 'calculator', 'guide.html': 'guide', 'sscc-api-guide.html': 'docs' };
         var clean = window.location.pathname.replace(/^\/(sscc-check|sscc)\//, '').replace(/^\//, '');
         var nice = (clean in map) ? map[clean] : clean;
-        if (window.location.hostname.includes('github.io') || window.location.hostname.includes('pormenores.net')) {
+        if (window.location.hostname.includes('github.io')) {
             window.location.replace('https://ssccapi.com/' + nice + window.location.search + window.location.hash);
         } else if (clean in map && window.history && window.history.replaceState) {
             window.history.replaceState(null, '', '/' + nice + window.location.search + window.location.hash);

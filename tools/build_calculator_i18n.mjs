@@ -231,12 +231,12 @@ const LOCALES = {
         ogLocale: 'pt_PT',
         brandSub: 'calculadora',
         nav: { studio: 'Estúdio', calc: 'Calculadora', guide: 'Guia', api: 'API' },
-        title: 'Calculadora de Dígito de Controlo GS1 (GTIN-14, EAN-13, UPC, GLN e SSCC) · SSCCAPI',
-        description: 'Calculadora gratuita de dígito de controlo / dígito verificador GS1 (GTIN-8, UPC-A, EAN-13, GTIN-14, GLN e SSCC-18) com conversor UPC↔GTIN e simulador visual Módulo 10.',
-        keywords: 'calculadora dígito de controlo GS1, dígito verificador EAN 13, calculadora GTIN 14, dígito de controlo SSCC 18, calcular GLN 13, conversor UPC para GTIN, algoritmo módulo 10 GS1, código de barras GS1-128',
-        ogTitle: 'Calculadora de Dígito de Controlo GS1 (GTIN-14, EAN-13, UPC, GLN e SSCC) · SSCCAPI',
-        ogDesc: 'Calcula, valida e aprende visualmente o algoritmo Módulo 10 GS1 para GTIN, EAN-13, UPC-A, GLN e SSCC-18, com conversor UPC↔GTIN-14 e teste de erros.',
-        twTitle: 'Calculadora de Dígito de Controlo GS1 (GTIN, EAN, UPC, GLN e SSCC)',
+        title: 'Calculadora GS1 de Dígito de Controlo (EAN-13, GTIN-14 / DUN-14, UPC, GLN e SSCC) · SSCCAPI',
+        description: 'Calculadora GS1 gratuita para verificar código de barras online e calcular o dígito de controlo (dígito verificador) EAN-13, GTIN-14 / DUN-14, UPC-A, GLN e SSCC-18 com Módulo 10 visual.',
+        keywords: 'calculadora GS1, calculadora dígito de controlo GS1, verificar código de barras online, dígito verificador EAN 13, calcular DUN-14 a partir de EAN-13, calculadora GTIN 14, dígito de controlo SSCC 18, calcular GLN 13, conversor UPC para GTIN, algoritmo módulo 10 GS1',
+        ogTitle: 'Calculadora GS1 de Dígito de Controlo (EAN-13, GTIN-14 / DUN-14, UPC, GLN e SSCC) · SSCCAPI',
+        ogDesc: 'Calculadora GS1 gratuita para verificar código de barras e calcular dígitos de controlo Módulo 10 para EAN-13, GTIN-14 / DUN-14, UPC-A, GLN e SSCC-18.',
+        twTitle: 'Calculadora GS1 de Dígito de Controlo (EAN-13, DUN-14, GTIN, GLN e SSCC)',
         twDesc: 'Calcula dígitos de controlo GS1 Módulo 10 passo a passo e converte UPC-A ↔ EAN-13 ↔ GTIN-14 instantaneamente.',
         schemaAppName: 'Calculadora de Dígito de Controlo GS1 e Conversor UPC para GTIN',
         schemaAppDesc: 'Calcula, valida, converte (UPC-A, EAN-13, GTIN-14) e visualiza passo a passo o dígito de controlo oficial GS1 Módulo 10 para GTIN-8, GTIN-12, GTIN-13, GTIN-14, GLN-13 e SSCC-18.',
@@ -259,7 +259,7 @@ const LOCALES = {
             sscc: { tab: 'SSCC-18', label: 'SSCC-18 (Paletes)' },
             gtin13: { tab: 'GTIN-13 (EAN)', label: 'GTIN-13 / EAN-13' },
             gtin12: { tab: 'GTIN-12 (UPC)', label: 'GTIN-12 / UPC-A' },
-            gtin14: { tab: 'GTIN-14', label: 'GTIN-14 (Caixas)' },
+            gtin14: { tab: 'GTIN-14 / DUN-14', label: 'GTIN-14 / DUN-14 (Caixas)' },
             gtin8: { tab: 'GTIN-8', label: 'GTIN-8 / EAN-8' },
             gln: { tab: 'GLN-13', label: 'GLN-13 (Localizações)' }
         },
@@ -315,8 +315,8 @@ const LOCALES = {
             }
         ],
         proTip: '<strong>Dica Técnica:</strong> Como os pesos são ancorados à <em>direita</em>, um SSCC-18 (17 dígitos de corpo) começa com <strong>×3</strong> na posição P1, enquanto um EAN-13 ou GLN-13 (12 dígitos de corpo) começa com <strong>×1</strong> em P1. Alterne entre os separadores acima para observar a inversão das cores!',
-        convHeading: '4. Conversor UPC-A ↔ EAN-13 ↔ GTIN-14 (Zero-Padding e Indicador Logístico)',
-        convIntro: 'Introduza qualquer código <strong>UPC-A (12)</strong>, <strong>EAN-13 (13)</strong> ou <strong>GTIN-14 (14)</strong> (com ou sem dígito de controlo) para converter entre formatos de retalho e logística com recálculo automático Módulo 10.',
+        convHeading: '4. Conversor EAN-13 para GTIN-14 / DUN-14 e UPC-A (Zero-Padding e Indicador Logístico)',
+        convIntro: 'Introduza qualquer código <strong>UPC-A (12)</strong>, <strong>EAN-13 (13)</strong> ou <strong>GTIN-14 / DUN-14 (14)</strong> (com ou sem dígito de controlo) para converter entre formatos de retalho e caixas logísticas com recálculo automático Módulo 10.',
         convPlaceholder: 'Cole um código UPC-A, EAN-13 ou GTIN-14...',
         convIndLabel: 'Indicador GTIN-14:',
         convIndOptions: [
@@ -337,7 +337,7 @@ const LOCALES = {
             ['GTIN-12 (UPC-A)', '12', '11', '×3', 'Ponto de venda América do Norte'],
             ['GTIN-13 (EAN-13)', '13', '12', '×1', 'Retalho global (POS)'],
             ['GLN-13', '13', '12', '×1', 'Armazéns, cais e entidades EDI'],
-            ['GTIN-14 (ITF-14)', '14', '13', '×3', 'Caixas, cartões e unidades comerciais'],
+            ['GTIN-14 (DUN-14 / ITF-14)', '14', '13', '×3', 'Caixas, cartões e unidades comerciais'],
             ['SSCC-18', '18', '17', '×3', 'Paletes logísticas e etiquetas GS1-128']
         ],
         faqHeading: '5. Perguntas Frequentes: Dígito de Controlo GS1 e Conversão GTIN',
@@ -366,6 +366,11 @@ const LOCALES = {
                 q: 'É possível converter um GTIN-14 ou EAN-13 de volta para UPC-A (12 dígitos)?',
                 aText: 'Sim: sempre que um EAN-13 começa por 0 ou um GTIN-14 começa por 00, basta remover os zeros iniciais para recuperar o UPC-A de 12 dígitos com o mesmo dígito de controlo. Se o GTIN-14 começar por um indicador de 1 a 8 seguido de 0, remova os dois primeiros dígitos e recalcule o dígito de controlo sobre o corpo UPC de 11 dígitos.',
                 aHtml: 'Sim: sempre que um EAN-13 começa por <code>0</code> ou um GTIN-14 começa por <code>00</code>, basta remover os zeros iniciais para recuperar o UPC-A de 12 dígitos com o mesmo dígito de controlo. Se o GTIN-14 começar por um indicador de <code>1</code> a <code>8</code> seguido de <code>0</code>, remova os dois primeiros dígitos e recalcule o dígito de controlo sobre o corpo UPC de 11 dígitos.'
+            },
+            {
+                q: 'Como calcular um DUN-14 (GTIN-14) a partir de um código de barras EAN-13?',
+                aText: 'Pegue nos primeiros 12 dígitos do EAN-13 (sem o dígito de controlo final), adicione à esquerda o indicador logístico da caixa (1 a 8, ou 0 para unidade base) formando 13 dígitos e calcule o novo dígito de controlo Módulo 10 na 14.ª posição.',
+                aHtml: 'Pegue nos primeiros 12 dígitos do <strong>EAN-13</strong> (sem o dígito de controlo final), adicione à esquerda o indicador logístico da caixa (<code>1</code> a <code>8</code>, ou <code>0</code> para unidade base) formando 13 dígitos e calcule o novo dígito de controlo Módulo 10 na 14.ª posição usando o conversor acima.'
             }
         ],
         footerGuide: 'Guia GS1',
@@ -440,13 +445,13 @@ const LOCALES = {
         ogLocale: 'es_ES',
         brandSub: 'calculadora',
         nav: { studio: 'Estudio', calc: 'Calculadora', guide: 'Guía', api: 'API' },
-        title: 'Calculadora de Dígito de Control GS1 (GTIN-14, EAN-13, UPC, GLN y SSCC) · SSCCAPI',
-        description: 'Calculadora gratuita de dígito de control / dígito verificador GS1 (GTIN-8, UPC-A, EAN-13, GTIN-14, GLN y SSCC-18) con conversor UPC↔GTIN y simulador visual Módulo 10.',
-        keywords: 'calculadora dígito de control GS1, dígito verificador EAN 13, calculadora GTIN 14, dígito de control SSCC 18, calcular GLN 13, conversor UPC a GTIN, algoritmo módulo 10 GS1, código de barras GS1-128',
-        ogTitle: 'Calculadora de Dígito de Control GS1 (GTIN-14, EAN-13, UPC, GLN y SSCC) · SSCCAPI',
-        ogDesc: 'Calcula, valida y aprende visualmente el algoritmo Módulo 10 GS1 para GTIN, EAN-13, UPC-A, GLN y SSCC-18, con conversor UPC↔GTIN-14 y simulador de errores.',
-        twTitle: 'Calculadora de Dígito de Control GS1 (GTIN, EAN, UPC, GLN y SSCC)',
-        twDesc: 'Calcula dígitos de control GS1 Módulo 10 paso a paso y convierte UPC-A ↔ EAN-13 ↔ GTIN-14 al instante.',
+        title: 'Calculadora de Dígito de Control GS1 (EAN-13, DUN-14 / GTIN-14, UPC, GLN y SSCC) · SSCCAPI',
+        description: 'Calculadora gratuita de dígito de control / dígito verificador de código de barras EAN-13, DUN-14 (GTIN-14), UPC-A, GLN y SSCC-18. Calcula DUN-14 a partir de EAN-13 con Módulo 10 visual.',
+        keywords: 'calcular DUN-14 a partir de EAN-13, calculadora dígito de control EAN 13, dígito verificador código de barras, calculadora dígito de control GS1, calculadora GTIN 14, dígito de control SSCC 18, calcular GLN 13, conversor UPC a GTIN, algoritmo módulo 10 GS1',
+        ogTitle: 'Calculadora de Dígito de Control GS1 (EAN-13, DUN-14 / GTIN-14, UPC, GLN y SSCC) · SSCCAPI',
+        ogDesc: 'Calcula el dígito de control / dígito verificador de códigos de barras EAN-13, convierte EAN-13 a DUN-14 (GTIN-14), UPC-A, GLN y SSCC-18 paso a paso con Módulo 10.',
+        twTitle: 'Calculadora de Dígito de Control GS1 (EAN-13, DUN-14, GTIN, GLN y SSCC)',
+        twDesc: 'Calcula dígitos de control EAN-13 / GS1 Módulo 10 paso a paso y convierte EAN-13 a DUN-14 (GTIN-14) al instante.',
         schemaAppName: 'Calculadora de Dígito de Control GS1 y Conversor UPC a GTIN',
         schemaAppDesc: 'Calcula, valida, convierte (UPC-A, EAN-13, GTIN-14) y visualiza paso a paso el dígito de control oficial GS1 Módulo 10 para GTIN-8, GTIN-12, GTIN-13, GTIN-14, GLN-13 y SSCC-18.',
         schemaHowToName: 'Cómo calcular el dígito de control GS1 (Módulo 10)',
@@ -468,7 +473,7 @@ const LOCALES = {
             sscc: { tab: 'SSCC-18', label: 'SSCC-18 (Palés)' },
             gtin13: { tab: 'GTIN-13 (EAN)', label: 'GTIN-13 / EAN-13' },
             gtin12: { tab: 'GTIN-12 (UPC)', label: 'GTIN-12 / UPC-A' },
-            gtin14: { tab: 'GTIN-14', label: 'GTIN-14 (Cajas)' },
+            gtin14: { tab: 'GTIN-14 / DUN-14', label: 'GTIN-14 / DUN-14 (Cajas)' },
             gtin8: { tab: 'GTIN-8', label: 'GTIN-8 / EAN-8' },
             gln: { tab: 'GLN-13', label: 'GLN-13 (Ubicaciones)' }
         },
@@ -524,8 +529,8 @@ const LOCALES = {
             }
         ],
         proTip: '<strong>Consejo Técnico:</strong> Como los pesos se anclan desde la <em>derecha</em>, un SSCC-18 (17 dígitos de cuerpo) empieza por <strong>×3</strong> en la posición P1, mientras que un EAN-13 o GLN-13 (12 dígitos de cuerpo) empieza por <strong>×1</strong> en P1. ¡Cambie de pestaña arriba para ver cómo se invierten los colores!',
-        convHeading: '4. Conversor UPC-A ↔ EAN-13 ↔ GTIN-14 (Ceros Iniciales e Indicador Logístico)',
-        convIntro: 'Introduzca cualquier código <strong>UPC-A (12)</strong>, <strong>EAN-13 (13)</strong> o <strong>GTIN-14 (14)</strong> (con o sin dígito de control) para convertir entre formatos comerciales y logísticos con recálculo automático Módulo 10.',
+        convHeading: '4. Conversor EAN-13 a DUN-14 / GTIN-14 y UPC-A (Ceros Iniciales e Indicador Logístico)',
+        convIntro: 'Introduzca cualquier código <strong>EAN-13 (13)</strong>, <strong>UPC-A (12)</strong> o <strong>DUN-14 / GTIN-14 (14)</strong> (con o sin dígito de control) para calcular un DUN-14 a partir de un EAN-13 o convertir entre formatos con recálculo automático Módulo 10.',
         convPlaceholder: 'Pegue un código UPC-A, EAN-13 o GTIN-14...',
         convIndLabel: 'Indicador GTIN-14:',
         convIndOptions: [
@@ -546,7 +551,7 @@ const LOCALES = {
             ['GTIN-12 (UPC-A)', '12', '11', '×3', 'Punto de venta en Norteamérica'],
             ['GTIN-13 (EAN-13)', '13', '12', '×1', 'Comercio minorista global (POS)'],
             ['GLN-13', '13', '12', '×1', 'Almacenes, muelles y socios EDI'],
-            ['GTIN-14 (ITF-14)', '14', '13', '×3', 'Cajas, agrupaciones y unidades de expedición'],
+            ['GTIN-14 (DUN-14 / ITF-14)', '14', '13', '×3', 'Cajas, agrupaciones y unidades de expedición'],
             ['SSCC-18', '18', '17', '×3', 'Palés logísticos y etiquetas GS1-128']
         ],
         faqHeading: '5. Preguntas Frecuentes: Dígito de Control GS1 y Conversión GTIN',
@@ -575,6 +580,11 @@ const LOCALES = {
                 q: '¿Se puede convertir un GTIN-14 o EAN-13 de vuelta a UPC-A de 12 dígitos?',
                 aText: 'Sí: cuando un EAN-13 comienza por 0 o un GTIN-14 comienza por 00, basta con eliminar los ceros iniciales para obtener el UPC-A exacto de 12 dígitos con el mismo dígito de control. Si el GTIN-14 comienza con un indicador del 1 al 8 seguido de 0, elimine los dos primeros dígitos y recalcule el dígito de control sobre los 11 dígitos del cuerpo UPC.',
                 aHtml: 'Sí: cuando un EAN-13 comienza por <code>0</code> o un GTIN-14 comienza por <code>00</code>, basta con eliminar los ceros iniciales para obtener el UPC-A exacto de 12 dígitos con el mismo dígito de control. Si el GTIN-14 comienza con un indicador del <code>1</code> al <code>8</code> seguido de <code>0</code>, elimine los dos primeros dígitos y recalcule el dígito de control sobre los 11 dígitos del cuerpo UPC.'
+            },
+            {
+                q: '¿Cómo calcular un DUN-14 (GTIN-14) a partir de un código de barras EAN-13?',
+                aText: 'Tome los primeros 12 dígitos del EAN-13 (excluyendo el dígito de control final), anteponga el indicador logístico de caja (del 1 al 8, o 0 para unidad base) para formar 13 dígitos y recalcule el nuevo dígito verificador Módulo 10 como 14.º dígito.',
+                aHtml: 'Tome los primeros 12 dígitos del <strong>EAN-13</strong> (excluyendo el dígito de control final), anteponga el indicador logístico de caja (del <code>1</code> al <code>8</code>, o <code>0</code> para unidad base) para formar 13 dígitos y recalcule el nuevo dígito verificador Módulo 10 como 14.º dígito en el conversor superior.'
             }
         ],
         footerGuide: 'Guía GS1',

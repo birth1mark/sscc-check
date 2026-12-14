@@ -13,7 +13,8 @@ const ROUTES = {
     es: { url: 'https://ssccapi.com/es/calculadora', path: '/es/calculadora', out: 'es/calculadora.html', label: 'ES', name: 'Español' },
     fr: { url: 'https://ssccapi.com/fr/calculateur', path: '/fr/calculateur', out: 'fr/calculateur.html', label: 'FR', name: 'Français' },
     de: { url: 'https://ssccapi.com/de/rechner', path: '/de/rechner', out: 'de/rechner.html', label: 'DE', name: 'Deutsch' },
-    nl: { url: 'https://ssccapi.com/nl/calculator', path: '/nl/calculator', out: 'nl/calculator.html', label: 'NL', name: 'Nederlands' }
+    nl: { url: 'https://ssccapi.com/nl/calculator', path: '/nl/calculator', out: 'nl/calculator.html', label: 'NL', name: 'Nederlands' },
+    it: { url: 'https://ssccapi.com/it/calcolatore', path: '/it/calcolatore', out: 'it/calcolatore.html', label: 'IT', name: 'Italiano' }
 };
 
 const LOCALES = {
@@ -1279,6 +1280,215 @@ const LOCALES = {
             convCopy: 'Kopiëren',
             convInspect: 'Inspecteer ↑'
         }
+    },
+
+    it: {
+        lang: 'it',
+        ogLocale: 'it_IT',
+        brandSub: 'calcolatore',
+        nav: { studio: 'Studio', calc: 'Calcolatore', guide: 'Guida', api: 'API' },
+        title: 'Calcolo Cifra di Controllo GS1 (GTIN-14, EAN-13, UPC, GLN & SSCC) · SSCCAPI',
+        description: 'Calcolatore gratuito cifra di controllo GS1 e convertitore UPC-GTIN per GTIN-8, UPC-A, EAN-13, GTIN-14, GLN-13 e SSCC-18 con guida visiva Modulo 10 e quiz.',
+        keywords: 'calcolo cifra di controllo, calcolo check digit, calcolatore cifra di controllo GS1, calcolo EAN 13, check digit GTIN 14, calcolo SSCC 18, GLN 13, convertitore UPC GTIN, algoritmo modulo 10 GS1',
+        ogTitle: 'Calcolo Cifra di Controllo GS1 (GTIN-14, EAN-13, UPC, GLN & SSCC) · SSCCAPI',
+        ogDesc: 'Calcola, verifica e impara visivamente l\'algoritmo ufficiale GS1 Modulo 10 per GTIN, EAN-13, UPC-A, GLN e SSCC-18, con convertitore UPC↔GTIN-14.',
+        twTitle: 'Calcolo Cifra di Controllo GS1 (GTIN, EAN, UPC, GLN & SSCC)',
+        twDesc: 'Calcola le cifre di controllo GS1 Modulo 10 passo dopo passo e converti UPC-A ↔ EAN-13 ↔ GTIN-14 istantaneamente.',
+        schemaAppName: 'Calcolatore Cifra di Controllo GS1 & Convertitore UPC-GTIN',
+        schemaAppDesc: 'Calcola, verifica, converti (UPC-A, EAN-13, GTIN-14) e visualizza le cifre di controllo ufficiali GS1 Modulo 10 per GTIN-8, GTIN-12, GTIN-13, GTIN-14, GLN-13 e SSCC-18.',
+        schemaHowToName: 'Come calcolare la cifra di controllo GS1 (Modulo 10)',
+        schemaHowToDesc: 'Spiegazione visiva passo dopo passo del calcolo ufficiale della cifra di controllo GS1 Modulo 10 per GTIN, EAN-13, UPC-A, GLN e SSCC.',
+        howToSteps: [
+            { name: 'Assegnare i pesi alternati da destra a sinistra', text: 'Partendo dall\'ultima cifra base (immediatamente prima della cifra di controllo), assegna pesi alternati di 3 e 1 procedendo da destra verso sinistra.' },
+            { name: 'Moltiplicare e sommare i prodotti', text: 'Moltiplica ogni cifra per il proprio peso (3 o 1) e somma tutti i prodotti; in alternativa somma prima tutte le cifre con peso 3, moltiplica per 3 e aggiungi le cifre con peso 1.' },
+            { name: 'Calcolare la distanza dal multiplo di 10 successivo', text: 'Sottrai la somma ponderata dal multiplo di 10 uguale o immediatamente superiore: Cifra di Controllo = (10 - (Somma % 10)) % 10.' }
+        ],
+        h1Pre: 'GS1 ',
+        h1Accent: 'CIFRA DI CONTROLLO',
+        h1Post: ' LAB VISIVO',
+        tagline: 'Calcola, visualizza e padroneggia l\'algoritmo ufficiale GS1 Modulo 10',
+        modeAria: 'Modalità calcolatore',
+        tabLearn: 'Tutor Visivo',
+        tabQuiz: 'Quiz Pratico',
+        samples: { sscc: '38001234560000001', gtin13: '800123456789', gtin12: '01234567890', gtin14: '1800123456789', gtin8: '8001234', gln: '800123400001', prefix: '800' },
+        types: {
+            sscc: { tab: 'SSCC-18', label: 'SSCC-18 (Pallet)' },
+            gtin13: { tab: 'GTIN-13 (EAN)', label: 'GTIN-13 / EAN-13' },
+            gtin12: { tab: 'GTIN-12 (UPC)', label: 'GTIN-12 / UPC-A' },
+            gtin14: { tab: 'GTIN-14', label: 'GTIN-14 (Cartoni)' },
+            gtin8: { tab: 'GTIN-8', label: 'GTIN-8 / EAN-8' },
+            gln: { tab: 'GLN-13', label: 'GLN-13 (Sedi)' }
+        },
+        inputExcl: 'esclusa la cifra di controllo finale:',
+        digitsUnit: 'cifre',
+        inputPlaceholder: 'Inserisci cifre...',
+        btnRandom: 'Casuale',
+        btnRandomTitle: 'Genera una sequenza valida casuale della lunghezza GS1 corrente',
+        resLabelTop: 'CODICE COMPLETO VERIFICATO:',
+        resLabelQuiz: 'SFIDA (TROVA IL ?):',
+        cdLabel: 'CIFRA DI CONTROLLO:',
+        btnStudio: 'Genera Barcode / Etichetta Pallet',
+        btnCopy: 'Copia codice completo',
+        btnCopied: 'Copiato!',
+        quizTitle: '🧠 Sfida Pratica: Calcola tu stesso la cifra di controllo!',
+        quizStreak: 'Serie',
+        quizIntro: 'Usa i riquadri <strong>×3</strong> (ambra) e <strong>×1</strong> (ciano) qui sotto, trova il salto al multiplo di 10 successivo e seleziona la risposta:',
+        btnHint: 'Aiuto',
+        btnNewCode: 'Nuovo codice',
+        steps: ['Tutti i passaggi', '1. Pesi (←)', '2. Gruppi ×3 / ×1', '3. Salto Mod-10', '4. Test Errori'],
+        btnPrev: 'Passo precedente',
+        btnNext: 'Passo successivo',
+        btnPlay: 'Guida animata',
+        btnStop: 'Stop',
+        rtlLeft: 'Clicca o passa su una cifra per ispezionarne il contributo esatto:',
+        rtlRight: '← I pesi partono SEMPRE da ×3 a destra',
+        b3Head: '● GRUPPO PESO ×3 (DISPARI DA DESTRA)',
+        b1Head: '● GRUPPO PESO ×1 (PARI DA DESTRA)',
+        gaugeTitle: 'Salto visivo Modulo 10 verso il multiplo di 10 successivo',
+        gaugeAria: 'Linea numerica Modulo 10 che mostra la distanza dalla somma ponderata al multiplo di 10 successivo',
+        typoTitle: '🧪 Perché serve la cifra di controllo: Test interattivo di rilevamento errori',
+        typoSingle: 'Simula errore di 1 cifra',
+        typoSwap: 'Simula scambio adiacente',
+        typoReset: 'Ripristina',
+        typoDefault: 'Scopri come i lettori intercettano gli errori umani: clicca un pulsante sopra per alterare una cifra o scambiare due cifre vicine e osserva il controllo Modulo 10 scattare subito.',
+        classicSummary: 'Mostra tabella classica di calcolo (P1..Pn)',
+        ctaTitle: 'Genera codici a barre GS1-128 & QR 2D, Zebra ZPL o etichette pallet complete',
+        ctaDesc: 'Esporta singoli codici SSCC (<code>SVG</code>, <code>PNG 300 DPI</code>, <code>ZPL-II</code>) o etichette logistiche GS1 complete (A5 / 4×6") nel Web Studio o tramite la nostra REST API Cloud (25 etichette gratuite incluse · Pacchetti Pro da 5 €).',
+        ctaBtn1: 'Apri Studio Etichette & Barcode',
+        ctaBtn2: 'REST API & Swagger Sandbox',
+        seoCols: [
+            {
+                h2: '1. Il metodo rapido in 3 passaggi',
+                html: '<ul><li><strong>Parti da destra:</strong> Assegna all\'ultima cifra base il peso <strong>×3</strong>, a quella alla sua sinistra <strong>×1</strong>, alternando <code>3, 1, 3, 1...</code></li><li><strong>Raggruppa e moltiplica:</strong> Somma tutte le cifre <strong>×3</strong> e moltiplica il totale per 3 una sola volta; poi aggiungi tutte le cifre <strong>×1</strong>.</li><li><strong>Arrotonda a 10:</strong> La differenza (0–9) fino al multiplo di 10 successivo è la tua cifra di controllo.</li></ul>'
+            },
+            {
+                h2: '2. Perché alternare 3 e 1?',
+                html: '<p>Una somma semplice rileva gli errori di battitura singoli, ma <em>non</em> lo scambio di cifre adiacenti (<code>47</code> vs <code>74</code>). L\'alternanza dei pesi (<strong>3</strong> e <strong>1</strong>) intercetta il <strong>100% degli errori su singola cifra</strong> e circa l\'<strong>89% delle trasposizioni adiacenti</strong>.</p>'
+            },
+            {
+                h2: '3. Formula universale GS1',
+                html: '<p>Ogni chiave GS1 (<strong>GTIN-8, 12, 13, 14, GLN-13 &amp; SSCC-18</strong>) usa esattamente la stessa equazione:</p><p><code>CD = (10 − (Somma mod 10)) mod 10</code></p>'
+            }
+        ],
+        proTip: '<strong>Consiglio pratico:</strong> Poiché i pesi partono da <em>destra</em>, un SSCC a 18 cifre (17 cifre base) inizia in posizione P1 con <strong>×3</strong>, mentre un EAN-13 o GLN-13 (12 cifre base) inizia in P1 con <strong>×1</strong>. Cambia scheda sopra per vedere i colori invertirsi!',
+        convHeading: '4. Convertitore UPC-A ↔ EAN-13 ↔ GTIN-14 (Zeri iniziali & Indicatore collo)',
+        convIntro: 'Inserisci qualsiasi codice <strong>UPC-A (12)</strong>, <strong>EAN-13 (13)</strong> o <strong>GTIN-14 (14)</strong> (con o senza cifra di controllo) per convertire tra formati retail e logistici con ricalcolo automatico Modulo 10.',
+        convPlaceholder: 'Incolla UPC-A, EAN-13 o GTIN-14...',
+        convIndLabel: 'Indicatore GTIN-14:',
+        convIndOptions: [
+            '0: Unità base (stesso check digit)',
+            '1: Cartone / Imballo livello 1',
+            '2: Cartone / Imballo livello 2',
+            '3: Cartone / Imballo livello 3',
+            '4: Cartone / Imballo livello 4',
+            '5: Cartone / Imballo livello 5',
+            '6: Cartone / Imballo livello 6',
+            '7: Cartone / Imballo livello 7',
+            '8: Cartone / Imballo livello 8'
+        ],
+        refAria: 'Tabella di riferimento lunghezze e pesi delle chiavi GS1',
+        refHeaders: ['Chiave GS1', 'Cifre totali', 'Cifre base', 'Peso Pos. 1', 'Utilizzo principale'],
+        refRows: [
+            ['GTIN-8 (EAN-8)', '8', '7', '×3', 'Piccoli articoli retail'],
+            ['GTIN-12 (UPC-A)', '12', '11', '×3', 'Retail Nord America (POS)'],
+            ['GTIN-13 (EAN-13)', '13', '12', '×1', 'Retail globale (POS)'],
+            ['GLN-13', '13', '12', '×1', 'Magazzini, baie & parti EDI'],
+            ['GTIN-14 (ITF-14)', '14', '13', '×3', 'Cartoni, colli & unità commerciali'],
+            ['SSCC-18', '18', '17', '×3', 'Pallet logistici & etichette GS1-128']
+        ],
+        faqHeading: '5. Domande Frequenti: Cifra di Controllo GS1 & Conversione GTIN',
+        faqs: [
+            {
+                q: 'Come si calcola la cifra di controllo GS1 per GTIN, EAN-13, UPC, GLN o SSCC?',
+                aText: 'Parti dall\'ultima cifra prima della cifra di controllo e assegna pesi alternati 3 e 1 da destra verso sinistra. Somma tutti i prodotti ponderati e calcola la distanza dal multiplo di 10 successivo con la formula Cifra di Controllo = (10 - (Somma mod 10)) mod 10.',
+                aHtml: 'Parti dall\'ultima cifra prima della cifra di controllo e assegna pesi alternati <strong>3</strong> e <strong>1</strong> da destra verso sinistra. Somma tutti i prodotti ponderati e calcola la distanza dal multiplo di 10 successivo con <code>CD = (10 − (Somma mod 10)) mod 10</code>.'
+            },
+            {
+                q: 'Come si converte un UPC-A a 12 cifre in EAN-13 o GTIN-14?',
+                aText: 'Aggiungi uno zero iniziale (0) a un UPC-A a 12 cifre per ottenere un EAN-13 / GTIN-13, oppure due zeri iniziali (00) per ottenere un GTIN-14 unità base. Per cartoni con indicatore di imballaggio da 1 a 8, anteponi l\'indicatore e ricalcola la cifra di controllo Modulo 10.',
+                aHtml: 'Aggiungi uno zero iniziale (<code>0</code>) a un UPC-A a 12 cifre per ottenere un <strong>EAN-13 / GTIN-13</strong>, oppure due zeri iniziali (<code>00</code>) per ottenere un <strong>GTIN-14</strong> unità base. Per cartoni con indicatore da <code>1</code> a <code>8</code>, anteponi l\'indicatore e ricalcola la cifra di controllo Modulo 10.'
+            },
+            {
+                q: 'La cifra di controllo cambia convertendo UPC-A in EAN-13 o GTIN-14?',
+                aText: 'Aggiungere zeri iniziali (indicatore 0) non cambia mai la cifra di controllo perché zero moltiplicato per qualsiasi peso resta zero. Se però assegni un indicatore GTIN-14 da 1 a 8 per un cartone, la somma cambia e la cifra di controllo va ricalcolata.',
+                aHtml: 'Aggiungere zeri iniziali (indicatore <code>0</code>) non cambia mai la cifra di controllo perché zero moltiplicato per qualsiasi peso resta zero. Se però assegni un indicatore GTIN-14 da <code>1</code> a <code>8</code> per un cartone, la somma cambia e la cifra di controllo va ricalcolata.'
+            },
+            {
+                q: 'Come si calcola la cifra di controllo di un GLN-13?',
+                aText: 'Un Global Location Number (GLN-13) utilizza esattamente le stesse 12 cifre base e la stessa ponderazione Modulo 10 di un EAN-13 / GTIN-13. Moltiplica le prime 12 cifre alternativamente per 3 e 1 da destra a sinistra, somma i prodotti e sottrai dal multiplo di 10 successivo.',
+                aHtml: 'Un Global Location Number (<strong>GLN-13</strong>) utilizza esattamente le stesse 12 cifre base e la stessa ponderazione Modulo 10 di un EAN-13 / GTIN-13. Moltiplica le prime 12 cifre alternativamente per <strong>3</strong> e <strong>1</strong> da destra a sinistra, somma i prodotti e sottrai dal multiplo di 10 successivo.'
+            },
+            {
+                q: 'Si può riconvertire un GTIN-14 o EAN-13 in un UPC-A a 12 cifre?',
+                aText: 'Sì: quando un EAN-13 inizia con 0 o un GTIN-14 inizia con 00, rimuovendo gli zeri iniziali si ottiene l\'esatto UPC-A a 12 cifre con la stessa cifra di controllo. Se un GTIN-14 inizia con un indicatore da 1 a 8 seguito da 0, rimuovi le prime due cifre e ricalcola la cifra di controllo sulle 11 cifre UPC.',
+                aHtml: 'Sì: quando un EAN-13 inizia con <code>0</code> o un GTIN-14 inizia con <code>00</code>, rimuovendo gli zeri iniziali si ottiene l\'esatto UPC-A a 12 cifre con la stessa cifra di controllo. Se un GTIN-14 inizia con un indicatore <code>1</code>–<code>8</code> seguito da <code>0</code>, rimuovi le prime due cifre e ricalcola la cifra di controllo sulle 11 cifre UPC.'
+            }
+        ],
+        footerGuide: 'Guida GS1',
+        footerApi: 'REST API',
+        js: {
+            excl: 'esclusa la cifra di controllo finale:',
+            digits: 'cifre',
+            lenNote: 'Nota: inserite {len} cifre (la lunghezza standard per {type} è {exp}).',
+            badge0: 'PANORAMICA',
+            badge1: 'PASSO 1 / 4',
+            badge2: 'PASSO 2 / 4',
+            badge3: 'PASSO 3 / 4',
+            badge4: 'PASSO 4 / 4',
+            s0Quiz: '<strong>Quiz attivo:</strong> I pesi si alternano tra <strong>×3</strong> (ambra) e <strong>×1</strong> (ciano) da destra a sinistra. Somma i prodotti e trova quanto manca al multiplo di 10 successivo!',
+            s0Show: '<strong>Dimostrazione completa:</strong> Moltiplica ogni cifra da destra a sinistra alternando i pesi <strong>×3</strong> e <strong>×1</strong> → somma = <strong>{sum}</strong> → la distanza dal multiplo di 10 successivo (<strong>{next10}</strong>) dà la cifra di controllo <strong style="color:var(--success);">{cd}</strong>.',
+            s1: '<strong>Pesi da destra a sinistra (←):</strong> Parti dall\'ultima cifra base <strong>P{n}</strong> con <strong style="color:var(--primary);">×3</strong>, poi alterna <strong style="color:var(--cyan);">×1</strong>, <strong style="color:var(--primary);">×3</strong>... Ecco perché il metodo è identico per chiavi GS1 da 8, 12, 13, 14 e 18 cifre!',
+            s2: '<strong>Scorciatoia a gruppi:</strong> Somma tutte le <strong style="color:var(--primary);">cifre ×3</strong> ({sum3d}) × 3 = <strong>{sum3t}</strong>, poi aggiungi tutte le <strong style="color:var(--cyan);">cifre ×1</strong> = <strong>{sum1t}</strong> → Somma ponderata totale = <strong>{sum}</strong>.',
+            s3Quiz: '<strong>Salto Modulo 10:</strong> Prendi la somma ponderata e trova la cifra più piccola (0–9) che la porta al multiplo di 10 successivo.',
+            s3Show: '<strong>Salto al multiplo di 10 successivo:</strong> Da <strong>{sum}</strong>, il multiplo di 10 uguale o superiore più vicino è <strong>{next10}</strong>. Sottrai: <code>{next10} − {sum} = </code><strong style="color:var(--success);">{cd}</strong>{exact}',
+            s3Exact: ' (già multiplo di 10, quindi la cifra di controllo è 0!)',
+            s4: '<strong>Verifica e rilevamento errori:</strong> Con la cifra di controllo <strong>{cd}</strong> (peso ×1), il codice completo somma a <strong>{next10}</strong> (<code>{next10} mod 10 = 0</code>). Prova il <strong>Test errori</strong> viola qui sotto per alterare una cifra o scambiarne due vicine!',
+            tileTitle: 'Posizione P{p} (#{rtl} da destra): {d} × {w} = {prod}',
+            cdTileTitle: 'Cifra di controllo GS1 finale (peso ×1 in validazione)',
+            cdTileTop: 'CHECK',
+            cdTileShort: 'CD',
+            cdGuess: 'indovina',
+            inspTip: '<span><strong>Suggerimento:</strong> Passa o tocca qualsiasi cifra sopra per vedere posizione, peso e quota sulla somma totale.</span><span style="color:var(--cyan);">Ultima cifra base P{p} = <strong>{d} × 3 = {prod}</strong></span>',
+            inspFocus: '<span>Ispezione <strong>Posizione P{p}</strong> (#{rtl} da destra → posizione {parity}): cifra <strong>{d}</strong> × peso <strong style="color:{col};">{w}</strong> = <strong>{prod}</strong></span><span style="color:var(--text-dim);">{right}</span>',
+            odd: 'dispari',
+            even: 'pari',
+            quizHintHidden: 'Aiuto nascosto in modalità quiz',
+            shareSum: '{share}% della somma ponderata ({sum})',
+            b3Hide: 'Cifre: ({list}): sommale e poi moltiplica per <strong>3</strong>',
+            b1Hide: 'Cifre: ({list}): sommale direttamente (<strong>×1</strong>)',
+            gaugeQuizEq: 'Risolvi il quiz sopra per rivelare il salto Modulo 10!',
+            gaugeQuizSvg: 'Modalità Quiz: Linea numerica nascosta fino alla risposta',
+            gaugeEq: '{target} − {sum} = {cd}  (Cifra di controllo)',
+            gaugePlus: '+{cd} (Cifra di controllo)',
+            gaugeZero: 'Già multiplo di 10 → CD = 0',
+            gaugeSum: 'Somma={sum}',
+            tblPos: 'Pos',
+            tblDig: 'Cifra',
+            tblW: 'Peso (×)',
+            tblProd: 'Prodotto',
+            play: 'Guida animata',
+            stop: 'Stop',
+            typoChanged: 'P{p} modificata da <strong>{orig}</strong> → <strong style="color:var(--danger);">{mut}</strong>',
+            typoSwapped: 'Scambiate P{p1} &amp; P{p2}: <strong>{a}{b}</strong> → <strong style="color:var(--danger);">{b}{a}</strong>',
+            typoCaught: '<span style="color:#fca5a5;font-weight:700;">✗ ERRORE INTERCETTATO ALL\'ISTANTE!</span> {desc}.<br>Nuova somma ponderata ({newSum}) + cifra di controllo originale ({cd}) = <strong>{tot}</strong> → <code>{tot} mod 10 = {rem} ≠ 0</code>. Lo scanner rifiuta il codice errato!',
+            typoBlind: '<span style="color:var(--primary);font-weight:700;">⚠ RARO CASO LIMITE RILEVATO!</span> {desc}. Poiché |a − b| = 5, <code>5 × (3 − 1) = 10</code>, lasciando mod 10 invariato: la nota eccezione matematica del Modulo 10!',
+            typoDefault: 'Scopri come i lettori intercettano gli errori umani: clicca un pulsante sopra per alterare una cifra o scambiare due cifre vicine e osserva il controllo Modulo 10 scattare subito.',
+            quizStreakLbl: 'Serie',
+            quizWin: '<span style="color:var(--success);font-weight:700;">✓ Esatto!</span> Somma ponderata = <strong>{sum}</strong> → multiplo di 10 successivo <strong>{next10}</strong> → <strong>{next10} − {sum} = {cd}</strong>.',
+            quizLose: '<span style="color:#fca5a5;">✗ Non è {guess}.</span> Suggerimento: clicca <strong>Aiuto</strong> per mostrare i subtotali ×3 e ×1 e calcola la distanza dal multiplo di 10 successivo.',
+            copyBtn: 'Copia codice completo',
+            copied: 'Copiato!',
+            convEmpty: 'Inserisci 11–14 cifre (UPC-A, EAN-13 o GTIN-14) per ottenere conversioni istantanee.',
+            convNotUpc: 'Fuori intervallo UPC-A',
+            convUpcMeta: '12 cifre · Retail Nord America',
+            convNonUpcMeta: 'Prefisso EAN ≠ 0 (non UPC)',
+            convEanMeta: '13 cifre · Codice retail globale',
+            convG14Title: 'GTIN-14 (Indicatore {ind})',
+            convG14Same: 'Unità base · cifra di controllo invariata',
+            convG14Recalc: 'Cartone / imballo · cifra di controllo ricalcolata',
+            convCopy: 'Copia',
+            convInspect: 'Ispeziona ↑'
+        }
     }
 };
 
@@ -1428,6 +1638,7 @@ ${JSON.stringify(jsonLd, null, 4)}
             'fr/calculateur.html': 'fr/calculateur',
             'de/rechner.html': 'de/rechner',
             'nl/calculator.html': 'nl/calculator',
+            'it/calcolatore.html': 'it/calcolatore',
             'guide.html': 'guide',
             'sscc-api-guide.html': 'docs'
         };

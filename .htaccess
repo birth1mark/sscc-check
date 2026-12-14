@@ -36,6 +36,9 @@
     RewriteRule ^nl/calculator(?:\.html)?/?$ https://ssccapi.com/nl/calculator [R=301,L,QSA]
 
     RewriteCond %{HTTP_USER_AGENT} !^SSCCAPI-Edge-Proxy [NC]
+    RewriteRule ^it/calcolatore(?:\.html)?/?$ https://ssccapi.com/it/calcolatore [R=301,L,QSA]
+
+    RewriteCond %{HTTP_USER_AGENT} !^SSCCAPI-Edge-Proxy [NC]
     RewriteRule ^guide(?:\.html)?/?$ https://ssccapi.com/guide [R=301,L,QSA]
 
     RewriteCond %{HTTP_USER_AGENT} !^SSCCAPI-Edge-Proxy [NC]
@@ -54,6 +57,7 @@
     RewriteRule ^fr/calculateur/?$ fr/calculateur.html [L]
     RewriteRule ^de/rechner/?$ de/rechner.html [L]
     RewriteRule ^nl/calculator/?$ nl/calculator.html [L]
+    RewriteRule ^it/calcolatore/?$ it/calcolatore.html [L]
     RewriteRule ^guide/?$ guide.html [L]
     RewriteRule ^docs/?$ sscc-api-guide.html [L]
 
